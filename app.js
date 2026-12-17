@@ -522,10 +522,12 @@ function openDrawer(f) {
   linksEl.innerHTML = btns.join('');
 
   drawer.classList.remove('hidden');
+  document.body.classList.add('drawer-open');
 }
 
 function closeDrawer() {
   drawer.classList.add('hidden');
+  document.body.classList.remove('drawer-open');
   document.querySelectorAll('.flagship-chip').forEach((c) => c.classList.remove('active'));
 }
 document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
