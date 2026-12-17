@@ -1,0 +1,450 @@
+[
+  {
+    "description": "\ud83d\udcd7 [Excel M \u00b7 OpenPyXL \u00b7 Tableau] 18-file R1-R6 MIS close | CSV/SAP/GBP'000 ingestion \u00b7 8-tab Excel Pack \u00b7 Control-Total Gate",
+    "homepageUrl": "https://pritampalit-powerquery-control-total-mis-pack.streamlit.app/",
+    "name": "powerquery-control-total-mis-pack",
+    "updatedAt": "2026-12-17T23:20:32Z",
+    "url": "https://github.com/PritamPalit-official/powerquery-control-total-mis-pack"
+  },
+  {
+    "description": "Ninjacart 4-class fresh produce CV classifier benchmarking Baseline CNN, Regularized CNN, MobileNet, ResNet50, and VGG19",
+    "homepageUrl": "https://pritampalit-official-ninjacart-cv-classification-app-8z568t.streamlit.app/",
+    "name": "Ninjacart-CV-Classification",
+    "updatedAt": "2026-12-16T16:48:25Z",
+    "url": "https://github.com/PritamPalit-official/Ninjacart-CV-Classification"
+  },
+  {
+    "description": "Porter intra-city delivery time estimation comparing Random Forest vs. TensorFlow Neural Network regression on 175k+ deliveries",
+    "homepageUrl": "https://pritampalit-official-porter-nn-regression-app-li6pat.streamlit.app/",
+    "name": "Porter-NN-Regression",
+    "updatedAt": "2026-12-16T16:48:21Z",
+    "url": "https://github.com/PritamPalit-official/Porter-NN-Regression"
+  },
+  {
+    "description": "Personalized Movie Recommendation System using Collaborative Filtering (Pearson Correlation, Cosine Similarity, KNN, Matrix Factorization SVD) on MovieLens 1M Dataset",
+    "homepageUrl": "https://pritampalit-official-movie-recommender-system-app-451hpb.streamlit.app/",
+    "name": "Movie-Recommender-System",
+    "updatedAt": "2026-12-16T16:48:16Z",
+    "url": "https://github.com/PritamPalit-official/Movie-Recommender-System"
+  },
+  {
+    "description": "Time Series Forecasting (ARIMA, SARIMAX, Prophet) for Wikipedia Page Views - Ad Placement Optimization for AdEase",
+    "homepageUrl": "https://pritampalit-official-adease-timeseries-forecasting-app-3kuzk1.streamlit.app/",
+    "name": "AdEase-TimeSeries-Forecasting",
+    "updatedAt": "2026-12-16T16:48:13Z",
+    "url": "https://github.com/PritamPalit-official/AdEase-TimeSeries-Forecasting"
+  },
+  {
+    "description": "Fixed and production-ready version of a CrewAI-based financial document analyzer. Resolved deterministic runtime bugs, eliminated unsafe prompt instructions, enforced structured JSON output, and improved reliability. Built with FastAPI and designed for accurate, grounded financial analysis of uploaded PDF reports.",
+    "homepageUrl": "https://pritampalit-official-financial-document-analyzer-deb-app-m3u3wg.streamlit.app/",
+    "name": "Financial-Document-Analyzer-Debug",
+    "updatedAt": "2026-12-16T16:48:09Z",
+    "url": "https://github.com/PritamPalit-official/Financial-Document-Analyzer-Debug"
+  },
+  {
+    "description": "Learner Profiling & Salary Benchmarking using Manual Clustering (Designation, Class, Tier) + K-Means + Hierarchical Clustering",
+    "homepageUrl": "https://pritampalit-official-scaler-clustering-app-eiinvf.streamlit.app/",
+    "name": "Scaler-Clustering",
+    "updatedAt": "2026-12-16T16:48:06Z",
+    "url": "https://github.com/PritamPalit-official/Scaler-Clustering"
+  },
+  {
+    "description": "Predicting Graduate Admission Chances using Linear Regression (OLS, Ridge, Lasso) with Full Assumption Testing (VIF, Residuals, Homoscedasticity, Normality)",
+    "homepageUrl": "https://pritampalit-official-jamboree-linear-regression-app-tmer9u.streamlit.app/",
+    "name": "Jamboree-Linear-Regression",
+    "updatedAt": "2026-12-16T16:48:02Z",
+    "url": "https://github.com/PritamPalit-official/Jamboree-Linear-Regression"
+  },
+  {
+    "description": "Driver Churn Prediction using Random Forest (Bagging) & Gradient Boosting with KNN Imputation, SMOTE, and Feature Engineering",
+    "homepageUrl": "https://pritampalit-official-ola-ensemble-learning-app-6druho.streamlit.app/",
+    "name": "OLA-Ensemble-Learning",
+    "updatedAt": "2026-12-16T16:47:58Z",
+    "url": "https://github.com/PritamPalit-official/OLA-Ensemble-Learning"
+  },
+  {
+    "description": "Multi-class NLP News Classification on 2,225 FlipItNews articles benchmarking BoW vs TF-IDF across Naive Bayes (98.03%), Random Forest, KNN, and Decision Tree.",
+    "homepageUrl": "https://pritampalit-official-flipitnews-nlp-classification-app-jydqcw.streamlit.app/",
+    "name": "FlipItNews-NLP-Classification",
+    "updatedAt": "2026-12-16T16:47:54Z",
+    "url": "https://github.com/PritamPalit-official/FlipItNews-NLP-Classification"
+  },
+  {
+    "description": "Data-Driven Analysis of Rental Demand Patterns for Yulu E-Cycles using Exploratory Analytics, Variance & Correlation Studies, and Hypothesis Testing (T-Test, ANOVA, Chi-Square, Tukey HSD) to Enable Smarter Marketing and Operational Decisions",
+    "homepageUrl": "https://pritampalit-official-yulu-bike-sharing-business-case-app-agxwhg.streamlit.app/",
+    "name": "Yulu-Bike_Sharing_BUSINESS_CASE_STUDY",
+    "updatedAt": "2026-12-16T16:47:51Z",
+    "url": "https://github.com/PritamPalit-official/Yulu-Bike_Sharing_BUSINESS_CASE_STUDY"
+  },
+  {
+    "description": "Data-Driven Customer Profiling, Spending Pattern Evaluation, and Actionable Marketing Recommendations using EDA, CLT-based Statistical Validation, and Conditional Probability Insights",
+    "homepageUrl": "https://pritampalit-official-business-case-study-walmart-app-xyxnzo.streamlit.app/",
+    "name": "BUSINESS_CASE_STUDY_WALMART",
+    "updatedAt": "2026-12-16T16:47:47Z",
+    "url": "https://github.com/PritamPalit-official/BUSINESS_CASE_STUDY_WALMART"
+  },
+  {
+    "description": "Data Exploration & Business Insights on Netflix Content Strategy Across Countries",
+    "homepageUrl": "https://pritampalit-official-business-case-study-netflix-app-54uviy.streamlit.app/",
+    "name": "BUSINESS_CASE_STUDY_NETFLIX",
+    "updatedAt": "2026-12-16T16:47:43Z",
+    "url": "https://github.com/PritamPalit-official/BUSINESS_CASE_STUDY_NETFLIX"
+  },
+  {
+    "description": "Customer Profiling & Purchase Behavior Analysis for Aerofit Treadmills",
+    "homepageUrl": "https://pritampalit-official-business-case-study-aerofit-app-fjqs1q.streamlit.app/",
+    "name": "BUSINESS_CASE_STUDY_AEROFIT",
+    "updatedAt": "2026-12-16T16:47:40Z",
+    "url": "https://github.com/PritamPalit-official/BUSINESS_CASE_STUDY_AEROFIT"
+  },
+  {
+    "description": "Credit Underwriting & Loan Default Prediction using Logistic Regression - ROC AUC, Precision-Recall, Threshold Optimization",
+    "homepageUrl": "https://pritampalit-official-loantap-logistic-regression-app-kmllbd.streamlit.app/",
+    "name": "LoanTap-Logistic-Regression",
+    "updatedAt": "2026-12-16T16:47:36Z",
+    "url": "https://github.com/PritamPalit-official/LoanTap-Logistic-Regression"
+  },
+  {
+    "description": "Feature Engineering & Business Insights for Delhivery Logistics - Data Cleaning, Aggregation, Hypothesis Testing, Outlier Treatment, Normalization",
+    "homepageUrl": "https://pritampalit-official-delhivery-feature-engineering-app-rukrlv.streamlit.app/",
+    "name": "Delhivery-Feature-Engineering",
+    "updatedAt": "2026-12-16T16:47:33Z",
+    "url": "https://github.com/PritamPalit-official/Delhivery-Feature-Engineering"
+  },
+  {
+    "description": "SQL-based E-commerce Insights & Operational Analysis on Target Brazil Orders (2016\u20132018) using BigQuery",
+    "homepageUrl": "https://pritampalit-official-target-business-case-study-app-rpragh.streamlit.app/",
+    "name": "TARGET_BUSINESS_CASE_STUDY",
+    "updatedAt": "2026-12-16T16:47:29Z",
+    "url": "https://github.com/PritamPalit-official/TARGET_BUSINESS_CASE_STUDY"
+  },
+  {
+    "description": "Agentic AI Extraction Agent - LLM-driven PDF extraction with deterministic reconciliation for Indian insurer disclosures. Pydantic schemas, 37 pytest tests, BigQuery warehouse, commentary grounding validator.",
+    "homepageUrl": "https://pritampalit-official-insurer-monitor-app-cjitzp.streamlit.app/",
+    "name": "Insurer-Monitor",
+    "updatedAt": "2026-12-16T16:47:25Z",
+    "url": "https://github.com/PritamPalit-official/Insurer-Monitor"
+  },
+  {
+    "description": "27-Rule SQL Data-Quality Audit Engine: DuckDB rule engine catching 26 planted defect types and eliminating 9.1%-16.8% mean price distortion across produce commodities.",
+    "homepageUrl": "https://pritampalit-official-mandi-data-quality-app-ffdsmq.streamlit.app/",
+    "name": "mandi-data-quality",
+    "updatedAt": "2026-12-16T16:47:21Z",
+    "url": "https://github.com/PritamPalit-official/mandi-data-quality"
+  },
+  {
+    "description": "Fresh-Produce Price-Risk Monitor: 3.9 GB streaming pipeline, 7 SQL window views, supply-shock detection & backtesting across 158,946 agricultural market records.",
+    "homepageUrl": "https://pritampalit-official-mandi-price-monitor-app-iy0fbn.streamlit.app/",
+    "name": "Mandi-Price-Monitor",
+    "updatedAt": "2026-12-16T16:47:17Z",
+    "url": "https://github.com/PritamPalit-official/Mandi-Price-Monitor"
+  },
+  {
+    "description": "\ud83e\uddfe [DuckDB \u00b7 OpenPyXL \u00b7 FastAPI] 15.6k orders 3-way close | 0.0-residual PVM bridge \u00b7 112 breaks \u00b7 214.6k orders/s \u00b7 94.7% cov",
+    "homepageUrl": "https://pritampalit-official.github.io/automated-mis-reconciliation-engine/",
+    "name": "automated-mis-reconciliation-engine",
+    "updatedAt": "2026-12-17T23:20:30Z",
+    "url": "https://github.com/PritamPalit-official/automated-mis-reconciliation-engine"
+  },
+  {
+    "description": "\ud83d\udcca [SciPy \u00b7 mSPRT \u00b7 CUPED \u00b7 Uplift] 64k users | -48.8% variance cut \u00b7 187.77 Qini AUC \u00b7 44 pytest / 90% cov \u00b7 FastAPI",
+    "homepageUrl": "https://pritampalit-official.github.io/ab-uplift-toolkit/",
+    "name": "ab-uplift-toolkit",
+    "updatedAt": "2026-12-17T23:20:29Z",
+    "url": "https://github.com/PritamPalit-official/ab-uplift-toolkit"
+  },
+  {
+    "description": "\ud83c\udfe6 [Power BI PL-300 \u00b7 DAX \u00b7 RLS] 80-bank ALM & FDIC shocks | +59.45 bps shock \u00b7 302.9k rows/s DuckDB \u00b7 TOM & Live Portal",
+    "homepageUrl": "https://pritampalit-official.github.io/banking-nim-alm-rls-cockpit/",
+    "name": "banking-nim-alm-rls-cockpit",
+    "updatedAt": "2026-12-17T23:20:29Z",
+    "url": "https://github.com/PritamPalit-official/banking-nim-alm-rls-cockpit"
+  },
+  {
+    "description": "\u26a1 [BigQuery \u00b7 dbt \u00b7 DuckDB] 60k GA4 events (90 shards) | 92.4% byte pruning \u00b7 16/16 dbt tests \u00b7 $0.00 diff \u00b7 FastAPI & Portal",
+    "homepageUrl": "https://pritampalit-official.github.io/ga4-dbt-clickstream-warehouse/",
+    "name": "ga4-dbt-clickstream-warehouse",
+    "updatedAt": "2026-12-17T23:20:27Z",
+    "url": "https://github.com/PritamPalit-official/ga4-dbt-clickstream-warehouse"
+  },
+  {
+    "description": "Contact-Center Workforce Capacity, Shrinkage & SLA Cost Planner with Erlang-C staffing, 18% shrinkage modeling, live-formula OpenPyXL workbook, Power Query M, and Streamlit cockpit.",
+    "homepageUrl": "https://pritampalit-official-wfm-capacity-shrinkage-planner-app-rrvanq.streamlit.app/",
+    "name": "wfm-capacity-shrinkage-planner",
+    "updatedAt": "2026-12-16T09:20:47Z",
+    "url": "https://github.com/PritamPalit-official/wfm-capacity-shrinkage-planner"
+  },
+  {
+    "description": "Dual-engine BigQuery & DuckDB Stack Overflow developer ecosystem, zero-inflation tag bridge, and 90-day contributor retention warehouse",
+    "homepageUrl": "https://pritampalit-official-stackoverflow-contributor-funne-app-agbkw9.streamlit.app/",
+    "name": "stackoverflow-contributor-funnel-warehouse",
+    "updatedAt": "2026-12-16T09:20:43Z",
+    "url": "https://github.com/PritamPalit-official/stackoverflow-contributor-funnel-warehouse"
+  },
+  {
+    "description": "SEC EDGAR XBRL financial ratio warehouse with GAAP coalescing, Beneish M-Score & Altman Z-Score.",
+    "homepageUrl": "https://pritampalit-official-sec-xbrl-accounting-anomaly-war-app-cb58is.streamlit.app/",
+    "name": "sec-xbrl-accounting-anomaly-warehouse",
+    "updatedAt": "2026-12-16T09:20:40Z",
+    "url": "https://github.com/PritamPalit-official/sec-xbrl-accounting-anomaly-warehouse"
+  },
+  {
+    "description": "Incremental SEC EDGAR XBRL change-detection, Assets=L+E accounting gate, and DuckDB SCD Type-2 silent restatement & ratio tracker",
+    "homepageUrl": "https://pritampalit-official-sec-edgar-restatement-tracker-app-jhewzb.streamlit.app/",
+    "name": "sec-edgar-restatement-tracker",
+    "updatedAt": "2026-12-16T09:20:36Z",
+    "url": "https://github.com/PritamPalit-official/sec-edgar-restatement-tracker"
+  },
+  {
+    "description": "SaaS Net Revenue Retention (NRR) & Cohort Cockpit built with DuckDB GENERATE_SERIES/LAG MRR waterfall, Tableau FIXED LOD specs, Streamlit & CI",
+    "homepageUrl": "https://pritampalit-official-saas-nrr-cohort-cockpit-app-ja1m0d.streamlit.app/",
+    "name": "saas-nrr-cohort-cockpit",
+    "updatedAt": "2026-12-16T09:20:32Z",
+    "url": "https://github.com/PritamPalit-official/saas-nrr-cohort-cockpit"
+  },
+  {
+    "description": "",
+    "homepageUrl": "https://pritampalit-official-saas-ltv-cac-board-model-app-p6rfjd.streamlit.app/",
+    "name": "saas-ltv-cac-board-model",
+    "updatedAt": "2026-12-16T09:20:29Z",
+    "url": "https://github.com/PritamPalit-official/saas-ltv-cac-board-model"
+  },
+  {
+    "description": "Ride-Hailing Marketplace Supply-Demand & Surge Elasticity Warehouse (BigQuery Star Schema + Offline DuckDB Mirror + Streamlit)",
+    "homepageUrl": "https://pritampalit-official-ride-hailing-surge-warehouse-app-1ov1pu.streamlit.app/",
+    "name": "ride-hailing-surge-warehouse",
+    "updatedAt": "2026-12-16T09:20:25Z",
+    "url": "https://github.com/PritamPalit-official/ride-hailing-surge-warehouse"
+  },
+  {
+    "description": "Enterprise PL-300 Power BI Star Schema (220k POS rows), Promo Margin Cannibalization DAX, Field Parameters & USERPRINCIPALNAME() Dynamic RLS.",
+    "homepageUrl": "https://pritampalit-official-retail-promo-rls-cockpit-app-jda5xs.streamlit.app/",
+    "name": "retail-promo-rls-cockpit",
+    "updatedAt": "2026-12-16T09:20:21Z",
+    "url": "https://github.com/PritamPalit-official/retail-promo-rls-cockpit"
+  },
+  {
+    "description": "Retail Price Elasticity, Cross-Cannibalization & Margin Simulator (Dunnhumby) with Log-Log OLS, Power Query M, Live-Formula OpenPyXL Workbook & Streamlit Simulator",
+    "homepageUrl": "https://pritampalit-official-retail-price-elasticity-simulat-app-r3pcl9.streamlit.app/",
+    "name": "retail-price-elasticity-simulator",
+    "updatedAt": "2026-12-16T09:20:17Z",
+    "url": "https://github.com/PritamPalit-official/retail-price-elasticity-simulator"
+  },
+  {
+    "description": "Multi-Store Retail Four-Wall EBITDA Waterfall, <=3km Haversine Spatial Cannibalization, MILP 0-1 CapEx Portfolio Solver, OpenPyXL Live Formula Workbook & Streamlit UI",
+    "homepageUrl": "https://pritampalit-official-retail-four-wall-ebitda-solver-app-oecje5.streamlit.app/",
+    "name": "retail-four-wall-ebitda-solver",
+    "updatedAt": "2026-12-16T09:20:14Z",
+    "url": "https://github.com/PritamPalit-official/retail-four-wall-ebitda-solver"
+  },
+  {
+    "description": "Bengaluru hyperlocal dark-store catchment (cKDTree + traffic speed) & 12k-order discrete-event smart-batching Pareto simulator.",
+    "homepageUrl": "https://pritampalit-official-qcommerce-darkstore-dispatch-si-app-9t22fg.streamlit.app/",
+    "name": "qcommerce-darkstore-dispatch-sim",
+    "updatedAt": "2026-12-16T09:20:10Z",
+    "url": "https://github.com/PritamPalit-official/qcommerce-darkstore-dispatch-sim"
+  },
+  {
+    "description": "Propensity-Score Matching (|SMD|<0.10 Love plots), Doubly-Robust AIPW ATT & Rosenbaum sensitivity bounds causal engine.",
+    "homepageUrl": "https://pritampalit-official-psm-doubly-robust-causal-engine-app-ewwmhq.streamlit.app/",
+    "name": "psm-doubly-robust-causal-engine",
+    "updatedAt": "2026-12-16T09:20:06Z",
+    "url": "https://github.com/PritamPalit-official/psm-doubly-robust-causal-engine"
+  },
+  {
+    "description": "Predictive Maintenance & Cost-Asymmetric Failure Reliability Engine (AI4I 2020, Weibull survival MLE, and INR 50k/4k cutoff optimizer)",
+    "homepageUrl": "https://pritampalit-official-predictive-maintenance-reliabil-app-lturic.streamlit.app/",
+    "name": "predictive-maintenance-reliability-engine",
+    "updatedAt": "2026-12-16T09:20:03Z",
+    "url": "https://github.com/PritamPalit-official/predictive-maintenance-reliability-engine"
+  },
+  {
+    "description": "Regional Power Grid Load, Renewable Mix & Peak-Tariff Cockpit (Power BI PL-300, DAX, DuckDB & Streamlit)",
+    "homepageUrl": "https://pritampalit-official-power-grid-load-tariff-cockpit-app-ocqwll.streamlit.app/",
+    "name": "power-grid-load-tariff-cockpit",
+    "updatedAt": "2026-12-16T09:19:59Z",
+    "url": "https://github.com/PritamPalit-official/power-grid-load-tariff-cockpit"
+  },
+  {
+    "description": "Out-of-core Polars LazyFrame clickstream path-graph, NetworkX Markov cart-abandonment miner, and psychological price-barrier analyzer",
+    "homepageUrl": "https://pritampalit-official-polars-clickstream-markov-miner-app-7pc2y5.streamlit.app/",
+    "name": "polars-clickstream-markov-miner",
+    "updatedAt": "2026-12-16T09:19:55Z",
+    "url": "https://github.com/PritamPalit-official/polars-clickstream-markov-miner"
+  },
+  {
+    "description": "Real-Time Payment Fraud & Velocity Feature-Engineering Engine (IEEE-CIS) with strictly causal velocity windows and 3-queue cost optimization",
+    "homepageUrl": "https://pritampalit-official-payment-fraud-velocity-engine-app-gnoiu3.streamlit.app/",
+    "name": "payment-fraud-velocity-engine",
+    "updatedAt": "2026-12-16T09:19:51Z",
+    "url": "https://github.com/PritamPalit-official/payment-fraud-velocity-engine"
+  },
+  {
+    "description": "PL-300 Power BI, DuckDB SQL & Streamlit Cockpit for Marketplace Seller Quality, Buy-Box Eligibility & 3x Peer-Median Wardrobing Fraud",
+    "homepageUrl": "https://pritampalit-official-marketplace-seller-quality-ward-app-izwcmg.streamlit.app/",
+    "name": "marketplace-seller-quality-wardrobing-cockpit",
+    "updatedAt": "2026-12-16T09:19:47Z",
+    "url": "https://github.com/PritamPalit-official/marketplace-seller-quality-wardrobing-cockpit"
+  },
+  {
+    "description": "Quick-Commerce Repeat-Basket & Reorder-Cadence Star-Schema Warehouse (Instacart) with DuckDB/BigQuery Pure-SQL Lift & Rolling 5-Order Cadence",
+    "homepageUrl": "https://pritampalit-official-instacart-basket-cadence-wareho-app-v8z4jj.streamlit.app/",
+    "name": "instacart-basket-cadence-warehouse",
+    "updatedAt": "2026-12-16T09:19:43Z",
+    "url": "https://github.com/PritamPalit-official/instacart-basket-cadence-warehouse"
+  },
+  {
+    "description": "30-Day Inpatient Hospital Readmission & Clinical Pathway Cockpit (DuckDB, Tableau LOD, Streamlit)",
+    "homepageUrl": "https://pritampalit-official-inpatient-readmission-clinical--app-ux08fh.streamlit.app/",
+    "name": "inpatient-readmission-clinical-cockpit",
+    "updatedAt": "2026-12-16T09:19:40Z",
+    "url": "https://github.com/PritamPalit-official/inpatient-readmission-clinical-cockpit"
+  },
+  {
+    "description": "Healthcare ER triage warehouse (DuckDB SQL), DayxHour bottleneck heatmap & Tableau FIXED LOD / +2 nurse staffing simulation.",
+    "homepageUrl": "https://pritampalit-official-hospital-er-triage-cockpit-app-lt53bf.streamlit.app/",
+    "name": "hospital-er-triage-cockpit",
+    "updatedAt": "2026-12-16T09:19:36Z",
+    "url": "https://github.com/PritamPalit-official/hospital-er-triage-cockpit"
+  },
+  {
+    "description": "Omnichannel fashion inventory velocity, 14-day postal-code promo cannibalization, and ZSTD Parquet warehouse (DuckDB + BigQuery + Streamlit + Tableau)",
+    "homepageUrl": "https://pritampalit-official-hm-omnichannel-inventory-wareho-app-m9sa3r.streamlit.app/",
+    "name": "hm-omnichannel-inventory-warehouse",
+    "updatedAt": "2026-12-16T09:19:32Z",
+    "url": "https://github.com/PritamPalit-official/hm-omnichannel-inventory-warehouse"
+  },
+  {
+    "description": "Healthcare SIU fraud analyzer combining Benford's Law MAD audits, DRG upcoding Z-scores & NetworkX bipartite collusion graphs.",
+    "homepageUrl": "https://pritampalit-official-healthcare-siu-fraud-network-app-qy8zkp.streamlit.app/",
+    "name": "healthcare-siu-fraud-network",
+    "updatedAt": "2026-12-16T09:19:28Z",
+    "url": "https://github.com/PritamPalit-official/healthcare-siu-fraud-network"
+  },
+  {
+    "description": "DataCo global maritime & air freight supply chain cockpit with Tableau Set Actions, nested LODs & mode-rerouting margin simulator.",
+    "homepageUrl": "https://pritampalit-official-global-maritime-port-congestion-app-6vm6ob.streamlit.app/",
+    "name": "global-maritime-port-congestion-cockpit",
+    "updatedAt": "2026-12-16T09:19:24Z",
+    "url": "https://github.com/PritamPalit-official/global-maritime-port-congestion-cockpit"
+  },
+  {
+    "description": "",
+    "homepageUrl": "https://pritampalit-official-fmcg-trade-promo-slab-reconcile-app-augfq1.streamlit.app/",
+    "name": "fmcg-trade-promo-slab-reconciler",
+    "updatedAt": "2026-12-16T09:19:21Z",
+    "url": "https://github.com/PritamPalit-official/fmcg-trade-promo-slab-reconciler"
+  },
+  {
+    "description": "Interpretable 300-850 credit-default scorecard (monotonic WoE/IV, KS separation) and expected profit cutoff simulator in Python & Streamlit.",
+    "homepageUrl": "https://pritampalit-official-fintech-cre-appstreamlit-cutoff-app-m31xfo.streamlit.app/",
+    "name": "fintech-credit-scorecard-optimizer",
+    "updatedAt": "2026-12-16T09:20:22Z",
+    "url": "https://github.com/PritamPalit-official/fintech-credit-scorecard-optimizer"
+  },
+  {
+    "description": "Pharmacovigilance BigQuery & DuckDB star schema with SQL/fuzzy entity resolution, rolling 30d/90d spike detection, and 3-6 week Class-I recall early-warning surveillance.",
+    "homepageUrl": "https://pritampalit-official-fda-adverse-recall-warehouse-app-hhi2km.streamlit.app/",
+    "name": "fda-adverse-recall-warehouse",
+    "updatedAt": "2026-12-16T09:19:17Z",
+    "url": "https://github.com/PritamPalit-official/fda-adverse-recall-warehouse"
+  },
+  {
+    "description": "E-Commerce Funnel, Month 0-12 Cohort Retention & Unit-Economics Warehouse built for Google BigQuery Sandbox & DuckDB with LAG() sessionization, Streamlit UI, and CI",
+    "homepageUrl": "https://pritampalit-official-ecommerce-funnel-cohort-warehou-app-gxo6ki.streamlit.app/",
+    "name": "ecommerce-funnel-cohort-warehouse",
+    "updatedAt": "2026-12-16T09:19:13Z",
+    "url": "https://github.com/PritamPalit-official/ecommerce-funnel-cohort-warehouse"
+  },
+  {
+    "description": "Time-decaying log-log elasticity panel & SciPy SLSQP multi-week markdown ladder optimizer for seasonal terminal inventory.",
+    "homepageUrl": "https://pritampalit-official-dynamic-markdown-slsqp-optimize-app-7j03fb.streamlit.app/",
+    "name": "dynamic-markdown-slsqp-optimizer",
+    "updatedAt": "2026-12-16T09:19:10Z",
+    "url": "https://github.com/PritamPalit-official/dynamic-markdown-slsqp-optimizer"
+  },
+  {
+    "description": "Difference-in-Differences (TWFE + Event Study) & Synthetic Control quasi-experiment causal inference engine on Rossmann multi-store retail panel",
+    "homepageUrl": "https://pritampalit-official-did-synthetic-control-causal-en-app-uhkhwv.streamlit.app/",
+    "name": "did-synthetic-control-causal-engine",
+    "updatedAt": "2026-12-16T09:19:06Z",
+    "url": "https://github.com/PritamPalit-official/did-synthetic-control-causal-engine"
+  },
+  {
+    "description": "Fan-out-safe DuckDB SQL & Power BI logistics SLA engine decomposing fulfillment P90 bottlenecks and quantifying rating & 90-day repeat elasticity.",
+    "homepageUrl": "https://pritampalit-official-delivery-sla-bottleneck-engine-app-qdguko.streamlit.app/",
+    "name": "delivery-sla-bottleneck-engine",
+    "updatedAt": "2026-12-16T09:19:02Z",
+    "url": "https://github.com/PritamPalit-official/delivery-sla-bottleneck-engine"
+  },
+  {
+    "description": "Contextual Multi-Armed Bandit (Thompson Sampling) Campaign Allocator with unbiased IPS & Rejection-Sampling Replay, Streamlit UI, and CI",
+    "homepageUrl": "https://pritampalit-official-contextual-mab-thompson-allocat-app-jjk0eu.streamlit.app/",
+    "name": "contextual-mab-thompson-allocator",
+    "updatedAt": "2026-12-16T09:18:59Z",
+    "url": "https://github.com/PritamPalit-official/contextual-mab-thompson-allocator"
+  },
+  {
+    "description": "Automated Competitor Price-Tracking Scraper & DuckDB SCD Type-2 History Warehouse with Pydantic v2 validation, >5% undercut alerts, and Streamlit UI",
+    "homepageUrl": "https://pritampalit-official-competitor-price-scd2-warehouse-app-laka3t.streamlit.app/",
+    "name": "competitor-price-scd2-warehouse",
+    "updatedAt": "2026-12-16T09:18:55Z",
+    "url": "https://github.com/PritamPalit-official/competitor-price-scd2-warehouse"
+  },
+  {
+    "description": "Phase III clinical trial site enrollment funnel, Z-score outlier surveillance, CRO Earned Value Management (CPI/SPI/EAC), and 15% CRF grant holdback tracker.",
+    "homepageUrl": "https://pritampalit-official-clinical-trial-enrollment-evm-t-app-eug935.streamlit.app/",
+    "name": "clinical-trial-enrollment-evm-tracker",
+    "updatedAt": "2026-12-16T09:18:51Z",
+    "url": "https://github.com/PritamPalit-official/clinical-trial-enrollment-evm-tracker"
+  },
+  {
+    "description": "Clinical Lab Westgard Multi-Rule QC & Bull's patient moving-average drift pipeline with Pydantic v2 & Levey-Jennings charts.",
+    "homepageUrl": "https://pritampalit-official-clinical-lab-westgard-qc-pipeli-app-lxbzlr.streamlit.app/",
+    "name": "clinical-lab-westgard-qc-pipeline",
+    "updatedAt": "2026-12-16T09:18:47Z",
+    "url": "https://github.com/PritamPalit-official/clinical-lab-westgard-qc-pipeline"
+  },
+  {
+    "description": "Consumer Complaint Spike Detection & Escalation NLP Pipeline (CFPB) with TF-IDF n-gram velocity Z-scores, DuckDB warehouse, and Logistic Regression dispute triage",
+    "homepageUrl": "https://pritampalit-official-cfpb-complaint-spike-nlp-app-vzjutr.streamlit.app/",
+    "name": "cfpb-complaint-spike-nlp",
+    "updatedAt": "2026-12-16T09:18:44Z",
+    "url": "https://github.com/PritamPalit-official/cfpb-complaint-spike-nlp"
+  },
+  {
+    "description": "BFSI Policy Persistency, Kaplan-Meier Survival Cohorts & Capacity-Constrained Retention ROI Engine (DuckDB SQL, Python, Streamlit, Excel)",
+    "homepageUrl": "https://pritampalit-official-bfsi-persistency-retention-engi-app-4ys9hz.streamlit.app/",
+    "name": "bfsi-persistency-retention-engine",
+    "updatedAt": "2026-12-16T09:18:40Z",
+    "url": "https://github.com/PritamPalit-official/bfsi-persistency-retention-engine"
+  },
+  {
+    "description": "Bayesian Structural Time-Series / State-Space geo-lift counterfactual engine with spatial & temporal placebo falsification.",
+    "homepageUrl": "https://pritampalit-official-bayesian-sts-geo-lift-engine-app-behwcy.streamlit.app/",
+    "name": "bayesian-sts-geo-lift-engine",
+    "updatedAt": "2026-12-16T09:18:36Z",
+    "url": "https://github.com/PritamPalit-official/bayesian-sts-geo-lift-engine"
+  },
+  {
+    "description": "Maven CRM RevOps analytics engine decomposing pipeline velocity, p75 deal aging alerts & OpenPyXL Weekly RevOps Pack.",
+    "homepageUrl": "https://pritampalit-official-b2b-pipeline-velocity-revops-en-app-s5glf7.streamlit.app/",
+    "name": "b2b-pipeline-velocity-revops-engine",
+    "updatedAt": "2026-12-16T09:18:32Z",
+    "url": "https://github.com/PritamPalit-official/b2b-pipeline-velocity-revops-engine"
+  },
+  {
+    "description": "Airline On-Time Performance & Cascading Hub-Delay Cockpit: DuckDB tail-chain LAG decomposition, hub-hour FIXED LOD benchmarks, turnaround buffer simulator, Tableau spec, and Streamlit app.",
+    "homepageUrl": "https://pritampalit-official-airline-hub-cascading-delay-coc-app-xpkjk8.streamlit.app/",
+    "name": "airline-hub-cascading-delay-cockpit",
+    "updatedAt": "2026-12-16T09:18:28Z",
+    "url": "https://github.com/PritamPalit-official/airline-hub-cascading-delay-cockpit"
+  },
+  {
+    "description": "\ud83c\udfe5 [Tableau LOD \u00b7 DuckDB \u00b7 FastAPI] 60k EHR encounters | +18.56 pp bias exposed \u00b7 $4.76M ROI simulator \u00b7 Pydantic v2 & Live App",
+    "homepageUrl": "https://pritampalit-official.github.io/synthea-care-gap-clinical-cockpit/",
+    "name": "synthea-care-gap-clinical-cockpit",
+    "updatedAt": "2026-12-17T23:20:28Z",
+    "url": "https://github.com/PritamPalit-official/synthea-care-gap-clinical-cockpit"
+  }
+]

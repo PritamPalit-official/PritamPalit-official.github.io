@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pritam Palit — 3D Analytics Command Observatory</title>
+  <meta name="description" content="Interactive 3D Analytics Observatory by Pritam Palit: BigQuery & dbt warehouses, Power BI PL-300, Tableau Public, Causal AI, Excel MIS Packs & 64 Live Cloud Portals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas" aria-label="Interactive 3D Analytics Command Scene"></canvas>
+  <div id="webgl-tooltip" class="webgl-tooltip hidden" role="status"></div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <section class="glass-panel hero-card">
+      <div class="status-row">
+        <span class="status-pill"><span class="pulse-dot"></span>3D ANALYTICS OBSERVATORY // LIVE</span>
+        <span class="metric-chip" id="hud-stat-chip">64 / 64 APPS DEPLOYED</span>
+      </div>
+      <h1>PRITAM PALIT</h1>
+      <p class="role-line">DATA ANALYST · ANALYTICS ENGINEER · MIS &amp; BI ARCHITECT</p>
+      <p class="bio-text">
+        Ex-<strong>HDFC Life</strong> &amp; <strong>Coding Ninjas</strong> · Microsoft <strong>PL-300</strong> Certified.
+        Engineering cloud SQL warehouses (BigQuery, dbt, DuckDB), causal experimentation,
+        enterprise Power BI/Tableau cockpits &amp; automated Excel MIS close packs.
+      </p>
+      <div class="cta-row">
+        <button id="open-catalog-btn" class="btn btn-emerald" type="button">
+          Explore All 64 Live Apps <kbd>Ctrl+K</kbd>
+        </button>
+        <button id="open-creds-btn" class="btn btn-outline" type="button">Experience &amp; PL-300</button>
+        <a class="btn btn-ghost" href="https://public.tableau.com/app/profile/pritam.palit/vizzes" target="_blank" rel="noreferrer">Tableau ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/PritamPalit-official" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/pritam-palit-77b2071b4/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <aside class="glass-panel telemetry-dock">
+      <div class="dock-label">3D VIEWPORT MODE</div>
+      <div class="mode-switch" role="group" aria-label="3D Scene Mode">
+        <button class="mode-btn active" data-mode="architecture" type="button">Architecture Core</button>
+        <button class="mode-btn" data-mode="skyline" type="button">3D Skyline (445)</button>
+        <button class="mode-btn" data-mode="autopilot" type="button">Autopilot</button>
+      </div>
+      <div class="dock-hint" id="scene-hint">
+        DRAG TO ORBIT · SCROLL TO ZOOM<br />
+        CLICK ANY 3D MONOLITH TO INSPECT &amp; SIMULATE
+      </div>
+      <button id="reset-cam-btn" class="btn-mini" type="button">Reset Camera</button>
+    </aside>
+  </header>
+
+  <!-- Bottom Flagship Quick-Fly Dock -->
+  <nav class="glass-panel hud-bottom" aria-label="Top 6 Production Flagships">
+    <div class="bottom-label">FLY TO FLAGSHIP MONOLITH</div>
+    <div class="chip-grid" id="flagship-dock"></div>
+  </nav>
+
+  <!-- Right Slide-Out Interactive Flagship Inspector Drawer -->
+  <aside id="project-drawer" class="glass-panel drawer hidden" aria-label="Flagship Case Study Inspector">
+    <div class="drawer-head">
+      <span id="drawer-tag" class="status-pill">PIN 01 // DATA ENGINEERING</span>
+      <button id="close-drawer-btn" class="icon-close" type="button" aria-label="Close Inspector">✕</button>
+    </div>
+    <h2 id="drawer-title">GA4 Clickstream &amp; Funnel Warehouse</h2>
+    <div id="drawer-metric" class="drawer-metric">92.38% Pruning Savings · $0.00 Tie-Out</div>
+    <p id="drawer-summary" class="drawer-summary"></p>
+    <div id="drawer-stack" class="stack-row"></div>
+
+    <!-- Embedded Live Micro-Simulator -->
+    <div class="sim-box">
+      <div class="sim-title">LIVE INTERACTIVE METRIC SIMULATOR</div>
+      <div id="drawer-sim"></div>
+    </div>
+
+    <div class="drawer-links" id="drawer-links"></div>
+  </aside>
+
+  <!-- 64-Project Searchable Explorer Modal -->
+  <div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="catalog-heading">
+    <div class="glass-panel modal-card catalog-card">
+      <div class="modal-head">
+        <div>
+          <span class="status-pill"><span class="pulse-dot"></span>LIVE PRODUCTION INDEX · 64 REPOSITORIES</span>
+          <h2 id="catalog-heading">All 64 Deployed Analytics &amp; BI Applications</h2>
+        </div>
+        <button id="close-catalog-btn" class="icon-close" type="button" aria-label="Close Catalog">✕</button>
+      </div>
+      <div class="catalog-controls">
+        <input id="catalog-search" type="search" placeholder="Filter by keyword (e.g. BigQuery, DAX, Excel, CUPED, Healthcare, Risk)..." autocomplete="off" />
+        <div class="filter-chips" id="catalog-filters">
+          <button class="filter-chip active" data-cat="all" type="button">All (64)</button>
+          <button class="filter-chip" data-cat="flagship" type="button">Top 6 Flagships</button>
+          <button class="filter-chip" data-cat="warehouse" type="button">SQL &amp; Warehouses</button>
+          <button class="filter-chip" data-cat="bi" type="button">BI &amp; Excel MIS</button>
+          <button class="filter-chip" data-cat="causal" type="button">Causal &amp; Risk AI</button>
+          <button class="filter-chip" data-cat="ml" type="button">ML &amp; Case Studies</button>
+        </div>
+      </div>
+      <div class="catalog-count" id="catalog-count">Showing 64 live projects</div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- Experience & PL-300 Credentials Modal -->
+  <div id="creds-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="creds-heading">
+    <div class="glass-panel modal-card creds-card">
+      <div class="modal-head">
+        <div>
+          <span class="status-pill"><span class="pulse-dot"></span>VERIFIED CREDENTIALS &amp; EXPERIENCE</span>
+          <h2 id="creds-heading">Professional Track Record &amp; Certifications</h2>
+        </div>
+        <button id="close-creds-btn" class="icon-close" type="button" aria-label="Close Credentials">✕</button>
+      </div>
+      <div class="creds-grid">
+        <div class="cred-block accent-emerald">
+          <div class="cred-eyebrow">JAN 2024 – OCT 2024 · FULL-TIME</div>
+          <h3>Sales &amp; Data Analyst — HDFC Life</h3>
+          <ul>
+            <li>Automated Excel &amp; Power Query KPI packs, cutting weekly reporting turnaround by <strong>30%</strong> (saving 5+ hrs/week).</li>
+            <li>Segmented <strong>10,000+</strong> customer transaction records in SQL into 3 lead tiers, lifting qualification rates by <strong>12%</strong>.</li>
+            <li>Delivered self-service BI reporting for 20+ stakeholders, reducing ad-hoc requests by <strong>40%</strong>.</li>
+          </ul>
+        </div>
+        <div class="cred-block accent-cyan">
+          <div class="cred-eyebrow">JUN 2022 – DEC 2022 · INTERNSHIP</div>
+          <h3>Social Media &amp; Data Analyst Intern — Coding Ninjas</h3>
+          <ul>
+            <li>Ran structured A/B performance analysis across <strong>12+ campaigns</strong>.</li>
+            <li>Drove <strong>+20%</strong> engagement lift, <strong>+15%</strong> CTR gain, and <strong>-10%</strong> CPA reduction.</li>
+          </ul>
+        </div>
+        <div class="cred-block accent-amber">
+          <div class="cred-eyebrow">MICROSOFT CERTIFIED ASSOCIATE</div>
+          <h3>Power BI Data Analyst Associate (Exam PL-300)</h3>
+          <p>Enterprise Star Schema design, DAX Calculation Groups, Field Parameters, Tabular Editor (TOM), Dynamic RLS, and Power Query (M).</p>
+        </div>
+        <div class="cred-block accent-violet">
+          <div class="cred-eyebrow">DEGREE &amp; SPECIALIZED TRACKS (2020 – 2024)</div>
+          <h3>B.Tech ECE — JIS College of Engineering</h3>
+          <p>Additional verified tracks: <strong>Google Data Analytics</strong> (Coursera), <strong>Data Science &amp; ML</strong> (Scaler: SQL, Python Libraries, EDA Mastery), <strong>SQL for Data Science</strong> (DataCamp), <strong>Excel for Data Analysis</strong> (Udemy).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
