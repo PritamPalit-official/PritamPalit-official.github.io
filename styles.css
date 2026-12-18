@@ -282,6 +282,12 @@ body.free-orbit #scene-canvas:active {
   font-family: var(--mono);
   font-size: 0.72rem;
   color: #a5f3fc;
+  max-width: calc(100vw - 32px);
+}
+
+.orbit-hud .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Buttons */
