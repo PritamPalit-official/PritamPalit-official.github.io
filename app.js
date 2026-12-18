@@ -941,3 +941,101 @@ function animate() {
   renderer.render(scene, camera);
 }
 animate();
+
+// ----- Full Scrollable Portfolio Website Mode & Recruiter Contact Form -----
+const dossierView = document.getElementById('dossier-view');
+const dossierFlagships = document.getElementById('dossier-flagships');
+const contactModal = document.getElementById('contact-modal');
+const contactForm = document.getElementById('contact-form');
+const contactStatus = document.getElementById('contact-status');
+
+function renderDossierFlagships() {
+  if (!dossierFlagships) return;
+  dossierFlagships.innerHTML = FLAGSHIPS.map((f) => {
+    const pills = f.stack.map((s) => `<span class="stack-pill">${s}</span>`).join('');
+    return `
+      <article class="dossier-flagship-card" style="border-top: 2px solid ${f.hex}">
+        <span class="status-pill" style="color:${f.hex}">${f.pin}</span>
+        <h4>${f.title}</h4>
+        <div class="drawer-metric">${f.metric}</div>
+        <p>${f.summary}</p>
+        <div class="stack-row">${pills}</div>
+        <div class="repo-actions">
+          ${f.links.streamlit ? `<a class="btn btn-emerald" href="${f.links.streamlit}" target="_blank" rel="noreferrer">Live App ↗</a>` : ''}
+          ${f.links.tableau ? `<a class="btn btn-outline" href="${f.links.tableau}" target="_blank" rel="noreferrer">Tableau ↗</a>` : ''}
+          <a class="btn btn-ghost" href="${f.links.repo}" target="_blank" rel="noreferrer">Repo ↗</a>
+        </div>
+      </article>`;
+  }).join('');
+}
+renderDossierFlagships();
+
+document.getElementById('toggle-dossier-btn')?.addEventListener('click', () => {
+  dossierView.classList.remove('hidden');
+});
+document.getElementById('close-dossier-btn')?.addEventListener('click', () => {
+  dossierView.classList.add('hidden');
+});
+
+function openContactModal() {
+  contactStatus.textContent = '';
+  contactModal.classList.remove('hidden');
+}
+document.getElementById('open-contact-btn')?.addEventListener('click', openContactModal);
+document.getElementById('dossier-contact-btn')?.addEventListener('click', openContactModal);
+document.getElementById('close-contact-btn')?.addEventListener('click', () => contactModal.classList.add('hidden'));
+contactModal?.addEventListener('click', (e) => {
+  if (e.target === contactModal) contactModal.classList.add('hidden');
+});
+
+async function copyEmailAction(btnEl) {
+  try {
+    await navigator.clipboard.writeText('pritampalit02@gmail.com');
+    const orig = btnEl.textContent;
+    btnEl.textContent = 'Copied ✓';
+    setTimeout(() => { btnEl.textContent = orig; }, 2200);
+  } catch {
+    contactStatus.textContent = 'Email: pritampalit02@gmail.com';
+  }
+}
+document.getElementById('copy-email-btn')?.addEventListener('click', (e) => copyEmailAction(e.currentTarget));
+document.getElementById('dossier-copy-email')?.addEventListener('click', (e) => copyEmailAction(e.currentTarget));
+
+contactForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const submitBtn = document.getElementById('contact-submit-btn');
+  submitBtn.disabled = true;
+  contactStatus.style.color = '#22d3ee';
+  contactStatus.textContent = 'Sending inquiry...';
+
+  const formData = new FormData(contactForm);
+  formData.append('_subject', 'Portfolio Inquiry from pritampalit-official.github.io');
+  formData.append('_captcha', 'false');
+
+  try {
+    const resp = await fetch('https://formsubmit.co/ajax/pritampalit02@gmail.com', {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: formData,
+    });
+    if (resp.ok) {
+      contactStatus.style.color = '#34d399';
+      contactStatus.textContent = 'Message sent! First-time FormSubmit setup sends one confirmation email to pritampalit02@gmail.com.';
+      contactForm.reset();
+    } else {
+      throw new Error('Submission failed');
+    }
+  } catch {
+    contactStatus.style.color = '#fbbf24';
+    contactStatus.textContent = 'Please click "Open Mail App ↗" or copy pritampalit02@gmail.com directly.';
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    dossierView?.classList.add('hidden');
+    contactModal?.classList.add('hidden');
+  }
+});

@@ -3,12 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pritam Palit — 3D Analytics Command Observatory</title>
-  <meta name="description" content="Interactive 3D Analytics Observatory by Pritam Palit: BigQuery & dbt warehouses, Power BI PL-300, Tableau Public, Causal AI, Excel MIS Packs & 64 Live Cloud Portals." />
+  <title>Pritam Palit — Data Analyst, Analytics Engineer &amp; 3D Observatory</title>
+  <meta name="description" content="Pritam Palit — Data Analyst, Business Analyst & MIS Architect (Ex-HDFC Life, Coding Ninjas, Microsoft PL-300 Certified). Explore 64 live analytics apps, BigQuery & dbt warehouses, Power BI/Tableau cockpits, and downloadable resume." />
+  <link rel="canonical" href="https://pritampalit-official.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- OpenGraph / LinkedIn / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pritampalit-official.github.io/" />
+  <meta property="og:title" content="Pritam Palit — Data Analyst · Analytics Engineer · 3D Portfolio Portal" />
+  <meta property="og:description" content="64/64 Live Cloud Apps · Microsoft PL-300 Certified · BigQuery, dbt, DuckDB, Power BI, Tableau Public & Excel MIS Packs." />
+  <meta property="og:image" content="https://pritampalit-official.github.io/assets/og_preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pritam Palit — 3D Analytics Command Observatory" />
+  <meta name="twitter:description" content="Interactive 3D Analytics Portfolio, Live Metric Simulators, Resume PDF & 64 Deployed Apps." />
+  <meta name="twitter:image" content="https://pritampalit-official.github.io/assets/og_preview.png" />
+
+  <!-- Structured SEO Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Pritam Palit",
+      "url": "https://pritampalit-official.github.io/",
+      "jobTitle": "Data Analyst / Analytics Engineer / MIS Analyst",
+      "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "JIS College of Engineering" },
+      "sameAs": [
+        "https://github.com/PritamPalit-official",
+        "https://www.linkedin.com/in/pritam-palit-77b2071b4/",
+        "https://public.tableau.com/app/profile/pritam.palit/vizzes"
+      ]
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
   <script type="importmap">
     {
       "imports": {
@@ -38,9 +70,12 @@
       </p>
       <div class="cta-row">
         <button id="open-catalog-btn" class="btn btn-emerald" type="button">
-          Explore All 64 Live Apps <kbd>Ctrl+K</kbd>
+          All 64 Apps <kbd>Ctrl+K</kbd>
         </button>
-        <button id="open-creds-btn" class="btn btn-outline" type="button">Experience &amp; PL-300</button>
+        <button id="toggle-dossier-btn" class="btn btn-outline" type="button">Full Website View</button>
+        <a class="btn btn-amber" href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Resume PDF ↓</a>
+        <button id="open-contact-btn" class="btn btn-ghost" type="button">Contact Me</button>
+        <button id="open-creds-btn" class="btn btn-ghost" type="button">Experience</button>
         <a class="btn btn-ghost" href="https://public.tableau.com/app/profile/pritam.palit/vizzes" target="_blank" rel="noreferrer">Tableau ↗</a>
         <a class="btn btn-ghost" href="https://github.com/PritamPalit-official" target="_blank" rel="noreferrer">GitHub ↗</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/pritam-palit-77b2071b4/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
@@ -55,8 +90,8 @@
         <button class="mode-btn" data-mode="autopilot" type="button">Autopilot</button>
       </div>
       <div class="dock-hint" id="scene-hint">
-        DRAG TO ORBIT · SCROLL TO ZOOM<br />
-        CLICK ANY 3D MONOLITH TO INSPECT &amp; SIMULATE
+        KINETIC ORBIT ACTIVE · DRAG TO ORBIT<br />
+        CLICK ANY 3D MONOLITH TO FLY &amp; SIMULATE
       </div>
       <button id="reset-cam-btn" class="btn-mini" type="button">Reset Camera</button>
     </aside>
@@ -67,6 +102,88 @@
     <div class="bottom-label">FLY TO FLAGSHIP MONOLITH</div>
     <div class="chip-grid" id="flagship-dock"></div>
   </nav>
+
+  <!-- Full Scrollable Executive Portfolio Website Overlay -->
+  <main id="dossier-view" class="dossier-overlay hidden" aria-label="Full Personal Website View">
+    <div class="glass-panel dossier-container">
+      <div class="dossier-topbar">
+        <div>
+          <span class="status-pill"><span class="pulse-dot"></span>FULL WEBSITE MODE · PRITAM PALIT</span>
+          <h2>Executive Portfolio, Case Studies &amp; Resume</h2>
+        </div>
+        <div class="dossier-top-actions">
+          <a class="btn btn-emerald" href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Download Resume PDF ↓</a>
+          <button id="close-dossier-btn" class="btn btn-outline" type="button">Back to 3D Cockpit ✕</button>
+        </div>
+      </div>
+
+      <section class="dossier-section">
+        <h3>01 // About &amp; Career Focus</h3>
+        <div class="about-grid">
+          <div class="cred-block accent-emerald">
+            <div class="cred-eyebrow">BENGALURU, INDIA · IMMEDIATE / OPEN TO DATA &amp; BI ROLES</div>
+            <h4>Turning Messy Multi-Source Data into Governed Business Decisions</h4>
+            <p>
+              With 1+ year of analytics experience at <strong>HDFC Life</strong> and <strong>Coding Ninjas</strong>,
+              backed by a B.Tech (ECE) and <strong>Microsoft PL-300 Certification</strong>, I design
+              zero-discrepancy SQL pipelines, causal A/B frameworks, and executive Power BI / Tableau / Excel MIS packs.
+            </p>
+          </div>
+          <div class="kpi-strip-4">
+            <div class="kpi-box"><span>Live Cloud Apps</span><strong>64 / 64</strong></div>
+            <div class="kpi-box"><span>Top Flagships</span><strong>6 Level-10</strong></div>
+            <div class="kpi-box"><span>BI Certification</span><strong>MS PL-300</strong></div>
+            <div class="kpi-box"><span>1Y Contributions</span><strong>445+</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dossier-section">
+        <h3>02 // Professional Experience &amp; Credentials</h3>
+        <div class="creds-grid">
+          <div class="cred-block accent-emerald">
+            <div class="cred-eyebrow">JAN 2024 – OCT 2024 · FULL-TIME</div>
+            <h4>Sales &amp; Data Analyst — HDFC Life</h4>
+            <ul>
+              <li>Automated Excel &amp; Power Query KPI packs, cutting reporting cycle by <strong>30%</strong> (5+ hrs/week saved).</li>
+              <li>Segmented <strong>10,000+</strong> customer records in SQL into 3 tiers, lifting lead qualification by <strong>12%</strong>.</li>
+              <li>Built self-service reporting for 20+ stakeholders, cutting ad-hoc requests by <strong>40%</strong>.</li>
+            </ul>
+          </div>
+          <div class="cred-block accent-cyan">
+            <div class="cred-eyebrow">JUN 2022 – DEC 2022 · INTERNSHIP</div>
+            <h4>Social Media &amp; Data Analyst Intern — Coding Ninjas</h4>
+            <ul>
+              <li>Analyzed <strong>12+ campaigns</strong> with A/B testing frameworks.</li>
+              <li>Delivered <strong>+20%</strong> engagement lift, <strong>+15%</strong> CTR, and <strong>-10%</strong> CPA.</li>
+            </ul>
+          </div>
+          <div class="cred-block accent-amber">
+            <div class="cred-eyebrow">MICROSOFT CERTIFIED · EXAM PL-300</div>
+            <h4>Power BI Data Analyst Associate</h4>
+            <p>Star Schema modeling, DAX Calculation Groups, Field Parameters, Tabular Editor (TOM), Dynamic RLS, Power Query (M), plus Google Data Analytics (Coursera) &amp; Scaler SQL/Python/EDA Mastery.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="dossier-section">
+        <h3>03 // Top 6 Production Flagships</h3>
+        <div id="dossier-flagships" class="dossier-cards"></div>
+      </section>
+
+      <section class="dossier-section">
+        <h3>04 // Direct Recruiter Contact</h3>
+        <div class="contact-inline">
+          <p>Reach out directly for Data Analyst, Business Analyst, Analytics Engineer, or MIS Analyst interviews.</p>
+          <div class="cta-row">
+            <button id="dossier-contact-btn" class="btn btn-emerald" type="button">Open Contact Form</button>
+            <button id="dossier-copy-email" class="btn btn-outline" type="button">Copy pritampalit02@gmail.com</button>
+            <a class="btn btn-ghost" href="./assets/Pritam_Palit_Resume.pdf" target="_blank" rel="noreferrer">View Resume in Browser ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 
   <!-- Right Slide-Out Interactive Flagship Inspector Drawer -->
   <aside id="project-drawer" class="glass-panel drawer hidden" aria-label="Flagship Case Study Inspector">
@@ -79,7 +196,6 @@
     <p id="drawer-summary" class="drawer-summary"></p>
     <div id="drawer-stack" class="stack-row"></div>
 
-    <!-- Embedded Live Micro-Simulator -->
     <div class="sim-box">
       <div class="sim-title">LIVE INTERACTIVE METRIC SIMULATOR</div>
       <div id="drawer-sim"></div>
@@ -111,6 +227,32 @@
       </div>
       <div class="catalog-count" id="catalog-count">Showing 64 live projects</div>
       <div class="catalog-grid" id="catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contact-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="contact-heading">
+    <div class="glass-panel modal-card contact-card">
+      <div class="modal-head">
+        <div>
+          <span class="status-pill"><span class="pulse-dot"></span>DIRECT INQUIRY // BENGALURU, IN</span>
+          <h2 id="contact-heading">Connect With Pritam Palit</h2>
+        </div>
+        <button id="close-contact-btn" class="icon-close" type="button" aria-label="Close Contact">✕</button>
+      </div>
+      <p class="bio-text">Send an interview invite or message straight to <strong>pritampalit02@gmail.com</strong>, or copy email / download resume directly.</p>
+      <form id="contact-form" class="contact-form">
+        <input type="text" name="name" placeholder="Your Name / Recruiter Name" required />
+        <input type="email" name="email" placeholder="Your Work Email" required />
+        <input type="text" name="company" placeholder="Company / Role (Optional)" />
+        <textarea name="message" rows="4" placeholder="Message or interview details..." required></textarea>
+        <div class="contact-actions">
+          <button id="contact-submit-btn" type="submit" class="btn btn-emerald">Send Message ↗</button>
+          <button id="copy-email-btn" type="button" class="btn btn-outline">Copy Email</button>
+          <a class="btn btn-ghost" href="mailto:pritampalit02@gmail.com?subject=Opportunity%20for%20Pritam%20Palit">Open Mail App ↗</a>
+        </div>
+        <div id="contact-status" class="contact-status"></div>
+      </form>
     </div>
   </div>
 
@@ -153,9 +295,13 @@
           <p>Additional verified tracks: <strong>Google Data Analytics</strong> (Coursera), <strong>Data Science &amp; ML</strong> (Scaler: SQL, Python Libraries, EDA Mastery), <strong>SQL for Data Science</strong> (DataCamp), <strong>Excel for Data Analysis</strong> (Udemy).</p>
         </div>
       </div>
+      <div class="cta-row">
+        <a class="btn btn-emerald" href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Download Top-5 Flagship Resume PDF ↓</a>
+        <a class="btn btn-outline" href="./assets/Pritam_Palit_Resume.pdf" target="_blank" rel="noreferrer">View PDF in New Tab ↗</a>
+      </div>
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>
