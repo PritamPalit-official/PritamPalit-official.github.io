@@ -3,30 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pritam Palit — Data Analyst, Analytics Engineer &amp; 3D Observatory</title>
-  <meta name="description" content="Pritam Palit — Data Analyst, Business Analyst & MIS Architect (Ex-HDFC Life, Coding Ninjas, Microsoft PL-300 Certified). Explore 64 live analytics apps, BigQuery & dbt warehouses, Power BI/Tableau cockpits, and downloadable resume." />
+  <title>Pritam Palit — 3D Holographic Data &amp; BI Observatory</title>
+  <meta name="description" content="Pritam Palit — Data Analyst, Analytics Engineer & BI Architect (Ex-HDFC Life, Coding Ninjas, Microsoft PL-300). Explore 64 live cloud apps, GLSL 3D holograms, live analytics simulators & resume." />
   <link rel="canonical" href="https://pritampalit-official.github.io/" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 
   <!-- OpenGraph / LinkedIn / WhatsApp Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pritampalit-official.github.io/" />
-  <meta property="og:title" content="Pritam Palit — Data Analyst · Analytics Engineer · 3D Portfolio Portal" />
-  <meta property="og:description" content="64/64 Live Cloud Apps · Microsoft PL-300 Certified · BigQuery, dbt, DuckDB, Power BI, Tableau Public & Excel MIS Packs." />
+  <meta property="og:title" content="Pritam Palit — 3D Holographic Data & BI Observatory" />
+  <meta property="og:description" content="Scroll-driven 3D GLSL Hologram Observatory · 64/64 Live Cloud Apps · MS PL-300 · BigQuery, dbt, DuckDB, Power BI, Tableau & Live Simulators." />
   <meta property="og:image" content="https://pritampalit-official.github.io/assets/og_preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pritam Palit — 3D Analytics Command Observatory" />
-  <meta name="twitter:description" content="Interactive 3D Analytics Portfolio, Live Metric Simulators, Resume PDF & 64 Deployed Apps." />
+  <meta name="twitter:title" content="Pritam Palit — 3D Holographic Data & BI Observatory" />
+  <meta name="twitter:description" content="Interactive 3D Analytics Portfolio with GLSL Shaders, Live War-Room Simulators & 64 Live Apps." />
   <meta name="twitter:image" content="https://pritampalit-official.github.io/assets/og_preview.png" />
 
-  <!-- Structured SEO Data -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Pritam Palit",
       "url": "https://pritampalit-official.github.io/",
-      "jobTitle": "Data Analyst / Analytics Engineer / MIS Analyst",
+      "jobTitle": "Data Analyst / Analytics Engineer / MIS & BI Architect",
       "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "JIS College of Engineering" },
       "sameAs": [
@@ -39,8 +38,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
   <script type="importmap">
     {
       "imports": {
@@ -51,171 +50,187 @@
   </script>
 </head>
 <body>
-  <canvas id="scene-canvas" aria-label="Interactive 3D Analytics Command Scene"></canvas>
+  <!-- Holographic Boot Sequence -->
+  <div id="boot-loader" class="boot-loader" aria-hidden="true">
+    <div class="boot-box">
+      <div class="boot-ring"></div>
+      <div class="boot-text">
+        <span class="boot-tag">INITIALIZING 3D HOLOGRAM NEXUS</span>
+        <strong id="boot-status">CALIBRATING 2,400 GPU PARTICLES &amp; 64 LIVE NODES...</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Cursor Spotlight & Ambient WebGL Canvas -->
+  <div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true"></div>
+  <canvas id="scene-canvas" aria-label="Scroll-Driven 3D WebGL Hologram Observatory"></canvas>
   <div id="webgl-tooltip" class="webgl-tooltip hidden" role="status"></div>
 
-  <!-- Top HUD -->
-  <header class="hud-top">
-    <section class="glass-panel hero-card">
-      <div class="status-row">
-        <span class="status-pill"><span class="pulse-dot"></span>3D ANALYTICS OBSERVATORY // LIVE</span>
-        <span class="metric-chip" id="hud-stat-chip">64 / 64 APPS DEPLOYED</span>
+  <!-- Top Sticky Navigation Bar -->
+  <header class="top-nav glass-surface">
+    <a class="brand" href="#chapter-hero">
+      <span class="pulse-dot"></span>
+      <span>PRITAM<strong>.DATA</strong></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Chapters">
+      <a href="#chapter-story">01 Story</a>
+      <a href="#chapter-flagships">02 Flagships</a>
+      <a href="#chapter-galaxy">03 64 Apps</a>
+      <a href="#chapter-warroom">04 War-Room</a>
+      <a href="#chapter-connect">05 Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="toggle-3d-focus" class="btn btn-outline btn-sm" type="button" title="Toggle Free Orbit 3D Inspection">3D Free-Orbit</button>
+      <a class="btn btn-emerald btn-sm" href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Resume ↓</a>
+    </div>
+  </header>
+
+  <!-- Right Floating Chapter Progress Rail -->
+  <aside class="chapter-rail" aria-label="Chapter Progress">
+    <a class="rail-dot active" href="#chapter-hero" data-label="00 NEXUS"></a>
+    <a class="rail-dot" href="#chapter-story" data-label="01 STORY"></a>
+    <a class="rail-dot" href="#chapter-flagships" data-label="02 FLAGSHIPS"></a>
+    <a class="rail-dot" href="#chapter-galaxy" data-label="03 GALAXY (64)"></a>
+    <a class="rail-dot" href="#chapter-warroom" data-label="04 WAR-ROOM"></a>
+    <a class="rail-dot" href="#chapter-connect" data-label="05 CONTACT"></a>
+  </aside>
+
+  <!-- Free-Orbit Exit HUD Pill (only visible when user activates 3D Free-Orbit Inspection) -->
+  <div id="orbit-hud" class="orbit-hud glass-surface hidden">
+    <span>3D FREE-ORBIT MODE · DRAG TO ROTATE · SCROLL TO ZOOM · CLICK ANY MONOLITH</span>
+    <button id="exit-3d-focus" class="btn btn-emerald btn-sm" type="button">Return to Scroll Mode ✕</button>
+  </div>
+
+  <!-- MAIN SCROLLABLE MULTI-CHAPTER WEBSITE -->
+  <main id="page-flow" class="page-flow">
+    <!-- CHAPTER 00: HOLOGRAPHIC HERO -->
+    <section id="chapter-hero" class="chapter hero-chapter" data-formation="0">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span>LIVE 3D HOLOGRAPHIC OBSERVATORY // BENGALURU, IN</span>
+        </div>
+        <h1 class="hero-title">
+          Engineering Data<br />
+          <span class="grad-text">That Commands Decisions.</span>
+        </h1>
+        <p class="hero-lead">
+          I'm <strong>Pritam Palit</strong> — Data Analyst, Analytics Engineer &amp; Microsoft
+          <strong>PL-300</strong> BI Architect (Ex-<strong>HDFC Life</strong> &amp; <strong>Coding Ninjas</strong>).
+          I build zero-discrepancy cloud SQL warehouses, causal experimentation systems, and interactive BI cockpits.
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-emerald" href="#chapter-flagships">Explore Flagship Vault ↓</a>
+          <a class="btn btn-outline" href="#chapter-warroom">Launch Live War-Room ⚡</a>
+          <button id="hero-search-btn" class="btn btn-ghost" type="button">Search All 64 Apps <kbd>Ctrl+K</kbd></button>
+          <a class="btn btn-amber" href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Resume PDF ↓</a>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi-glass tilt-card">
+            <span class="kpi-val" data-count="64" data-suffix="/64">0/64</span>
+            <span class="kpi-lbl">LIVE CLOUD PORTALS</span>
+          </div>
+          <div class="kpi-glass tilt-card">
+            <span class="kpi-val" data-count="445" data-suffix="+">0+</span>
+            <span class="kpi-lbl">1Y CONTRIBUTIONS</span>
+          </div>
+          <div class="kpi-glass tilt-card">
+            <span class="kpi-val" data-count="92" data-suffix=".4%">0%</span>
+            <span class="kpi-lbl">BIGQUERY PRUNING CUT</span>
+          </div>
+          <div class="kpi-glass tilt-card">
+            <span class="kpi-val" data-count="30" data-suffix="%">0%</span>
+            <span class="kpi-lbl">REPORTING TAT SAVED</span>
+          </div>
+        </div>
       </div>
-      <h1>PRITAM PALIT</h1>
-      <p class="role-line">DATA ANALYST · ANALYTICS ENGINEER · MIS &amp; BI ARCHITECT</p>
-      <p class="bio-text">
-        Ex-<strong>HDFC Life</strong> &amp; <strong>Coding Ninjas</strong> · Microsoft <strong>PL-300</strong> Certified.
-        Engineering cloud SQL warehouses (BigQuery, dbt, DuckDB), causal experimentation,
-        enterprise Power BI/Tableau cockpits &amp; automated Excel MIS close packs.
-      </p>
-      <div class="cta-row">
-        <button id="open-catalog-btn" class="btn btn-emerald" type="button">
-          All 64 Apps <kbd>Ctrl+K</kbd>
-        </button>
-        <button id="toggle-dossier-btn" class="btn btn-outline" type="button">Full Website View</button>
-        <a class="btn btn-amber" href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Resume PDF ↓</a>
-        <button id="open-contact-btn" class="btn btn-ghost" type="button">Contact Me</button>
-        <button id="open-creds-btn" class="btn btn-ghost" type="button">Experience</button>
-        <a class="btn btn-ghost" href="https://public.tableau.com/app/profile/pritam.palit/vizzes" target="_blank" rel="noreferrer">Tableau ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/PritamPalit-official" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/pritam-palit-77b2071b4/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+
+      <div class="scroll-cue">
+        <span>SCROLL TO MORPH 3D FORMATIONS</span>
+        <div class="scroll-line"></div>
       </div>
     </section>
 
-    <aside class="glass-panel telemetry-dock">
-      <div class="dock-label">3D VIEWPORT MODE</div>
-      <div class="mode-switch" role="group" aria-label="3D Scene Mode">
-        <button class="mode-btn active" data-mode="architecture" type="button">Architecture Core</button>
-        <button class="mode-btn" data-mode="skyline" type="button">3D Skyline (445)</button>
-        <button class="mode-btn" data-mode="autopilot" type="button">Autopilot</button>
-      </div>
-      <div class="dock-hint" id="scene-hint">
-        KINETIC ORBIT ACTIVE · DRAG TO ORBIT<br />
-        CLICK ANY 3D MONOLITH TO FLY &amp; SIMULATE
-      </div>
-      <button id="reset-cam-btn" class="btn-mini" type="button">Reset Camera</button>
-    </aside>
-  </header>
-
-  <!-- Bottom Flagship Quick-Fly Dock -->
-  <nav class="glass-panel hud-bottom" aria-label="Top 6 Production Flagships">
-    <div class="bottom-label">FLY TO FLAGSHIP MONOLITH</div>
-    <div class="chip-grid" id="flagship-dock"></div>
-  </nav>
-
-  <!-- Full Scrollable Executive Portfolio Website Overlay -->
-  <main id="dossier-view" class="dossier-overlay hidden" aria-label="Full Personal Website View">
-    <div class="glass-panel dossier-container">
-      <div class="dossier-topbar">
-        <div>
-          <span class="status-pill"><span class="pulse-dot"></span>FULL WEBSITE MODE · PRITAM PALIT</span>
-          <h2>Executive Portfolio, Case Studies &amp; Resume</h2>
+    <!-- CHAPTER 01: STICKY NARRATIVE & CAREER TIMELINE -->
+    <section id="chapter-story" class="chapter story-chapter" data-formation="1">
+      <div class="split-layout">
+        <div class="sticky-col">
+          <span class="sec-kicker">CHAPTER 01 // ARCHITECTURAL PEDIGREE</span>
+          <h2>From Raw Silos to Governed Intelligence.</h2>
+          <p>
+            Every system I ship eliminates manual guesswork: replacing brittle spreadsheets with
+            idempotent SQL contracts, dbt lineage tests, CUPED variance reduction, and row-level secured BI.
+          </p>
+          <div class="pl300-banner glass-surface">
+            <div class="badge-glow">PL-300</div>
+            <div>
+              <strong>Microsoft Certified: Power BI Data Analyst Associate</strong>
+              <span>DAX Calculation Groups · TOM · Dynamic RLS · Power Query (M)</span>
+            </div>
+          </div>
+          <div class="cta-row-left">
+            <a class="btn btn-ghost btn-sm" href="https://public.tableau.com/app/profile/pritam.palit/vizzes" target="_blank" rel="noreferrer">Tableau Public Profile ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/PritamPalit-official" target="_blank" rel="noreferrer">GitHub (65 Repos) ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/pritam-palit-77b2071b4/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          </div>
         </div>
-        <div class="dossier-top-actions">
-          <a class="btn btn-emerald" href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Download Resume PDF ↓</a>
-          <button id="close-dossier-btn" class="btn btn-outline" type="button">Back to 3D Cockpit ✕</button>
-        </div>
-      </div>
 
-      <section class="dossier-section">
-        <h3>01 // About &amp; Career Focus</h3>
-        <div class="about-grid">
-          <div class="cred-block accent-emerald">
-            <div class="cred-eyebrow">BENGALURU, INDIA · IMMEDIATE / OPEN TO DATA &amp; BI ROLES</div>
-            <h4>Turning Messy Multi-Source Data into Governed Business Decisions</h4>
+        <div class="scroll-cards">
+          <article class="story-card glass-surface spotlight-card tilt-card">
+            <div class="card-meta"><span>JAN 2024 – OCT 2024</span><span class="pill-emerald">FULL-TIME ANALYST</span></div>
+            <h3>Sales &amp; Data Analyst — HDFC Life</h3>
+            <ul>
+              <li>Automated weekly Excel &amp; Power Query KPI packs, cutting reporting turnaround by <strong>30%</strong> (saving 5+ hrs/week).</li>
+              <li>Segmented <strong>10,000+</strong> customer transaction records in SQL into 3 actionable tiers, lifting lead qualification by <strong>12%</strong>.</li>
+              <li>Built self-service stakeholder dashboards for 20+ leaders, slashing ad-hoc data pulls by <strong>40%</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="story-card glass-surface spotlight-card tilt-card">
+            <div class="card-meta"><span>JUN 2022 – DEC 2022</span><span class="pill-cyan">ANALYTICS INTERN</span></div>
+            <h3>Social Media &amp; Data Analyst Intern — Coding Ninjas</h3>
+            <ul>
+              <li>Designed structured A/B experiments &amp; funnel attribution across <strong>12+ growth campaigns</strong>.</li>
+              <li>Delivered <strong>+20%</strong> engagement lift, <strong>+15%</strong> click-through rate gain, and <strong>-10%</strong> CPA reduction.</li>
+            </ul>
+          </article>
+
+          <article class="story-card glass-surface spotlight-card tilt-card">
+            <div class="card-meta"><span>2020 – 2024</span><span class="pill-violet">DEGREE &amp; CERTIFICATIONS</span></div>
+            <h3>B.Tech ECE &amp; Analytics Specialization</h3>
             <p>
-              With 1+ year of analytics experience at <strong>HDFC Life</strong> and <strong>Coding Ninjas</strong>,
-              backed by a B.Tech (ECE) and <strong>Microsoft PL-300 Certification</strong>, I design
-              zero-discrepancy SQL pipelines, causal A/B frameworks, and executive Power BI / Tableau / Excel MIS packs.
+              <strong>JIS College of Engineering, Kalyani (2020–2024)</strong> · Paired with
+              <strong>Microsoft PL-300</strong>, <strong>Google Data Analytics</strong> (Coursera),
+              <strong>Data Science &amp; ML</strong> (Scaler: SQL, Python Libraries &amp; EDA Mastery),
+              <strong>SQL for Data Science</strong> (DataCamp), and <strong>Excel for Data Analysis</strong> (Udemy).
             </p>
-          </div>
-          <div class="kpi-strip-4">
-            <div class="kpi-box"><span>Live Cloud Apps</span><strong>64 / 64</strong></div>
-            <div class="kpi-box"><span>Top Flagships</span><strong>6 Level-10</strong></div>
-            <div class="kpi-box"><span>BI Certification</span><strong>MS PL-300</strong></div>
-            <div class="kpi-box"><span>1Y Contributions</span><strong>445+</strong></div>
-          </div>
+          </article>
         </div>
-      </section>
-
-      <section class="dossier-section">
-        <h3>02 // Professional Experience &amp; Credentials</h3>
-        <div class="creds-grid">
-          <div class="cred-block accent-emerald">
-            <div class="cred-eyebrow">JAN 2024 – OCT 2024 · FULL-TIME</div>
-            <h4>Sales &amp; Data Analyst — HDFC Life</h4>
-            <ul>
-              <li>Automated Excel &amp; Power Query KPI packs, cutting reporting cycle by <strong>30%</strong> (5+ hrs/week saved).</li>
-              <li>Segmented <strong>10,000+</strong> customer records in SQL into 3 tiers, lifting lead qualification by <strong>12%</strong>.</li>
-              <li>Built self-service reporting for 20+ stakeholders, cutting ad-hoc requests by <strong>40%</strong>.</li>
-            </ul>
-          </div>
-          <div class="cred-block accent-cyan">
-            <div class="cred-eyebrow">JUN 2022 – DEC 2022 · INTERNSHIP</div>
-            <h4>Social Media &amp; Data Analyst Intern — Coding Ninjas</h4>
-            <ul>
-              <li>Analyzed <strong>12+ campaigns</strong> with A/B testing frameworks.</li>
-              <li>Delivered <strong>+20%</strong> engagement lift, <strong>+15%</strong> CTR, and <strong>-10%</strong> CPA.</li>
-            </ul>
-          </div>
-          <div class="cred-block accent-amber">
-            <div class="cred-eyebrow">MICROSOFT CERTIFIED · EXAM PL-300</div>
-            <h4>Power BI Data Analyst Associate</h4>
-            <p>Star Schema modeling, DAX Calculation Groups, Field Parameters, Tabular Editor (TOM), Dynamic RLS, Power Query (M), plus Google Data Analytics (Coursera) &amp; Scaler SQL/Python/EDA Mastery.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="dossier-section">
-        <h3>03 // Top 6 Production Flagships</h3>
-        <div id="dossier-flagships" class="dossier-cards"></div>
-      </section>
-
-      <section class="dossier-section">
-        <h3>04 // Direct Recruiter Contact</h3>
-        <div class="contact-inline">
-          <p>Reach out directly for Data Analyst, Business Analyst, Analytics Engineer, or MIS Analyst interviews.</p>
-          <div class="cta-row">
-            <button id="dossier-contact-btn" class="btn btn-emerald" type="button">Open Contact Form</button>
-            <button id="dossier-copy-email" class="btn btn-outline" type="button">Copy pritampalit02@gmail.com</button>
-            <a class="btn btn-ghost" href="./assets/Pritam_Palit_Resume.pdf" target="_blank" rel="noreferrer">View Resume in Browser ↗</a>
-          </div>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- Right Slide-Out Interactive Flagship Inspector Drawer -->
-  <aside id="project-drawer" class="glass-panel drawer hidden" aria-label="Flagship Case Study Inspector">
-    <div class="drawer-head">
-      <span id="drawer-tag" class="status-pill">PIN 01 // DATA ENGINEERING</span>
-      <button id="close-drawer-btn" class="icon-close" type="button" aria-label="Close Inspector">✕</button>
-    </div>
-    <h2 id="drawer-title">GA4 Clickstream &amp; Funnel Warehouse</h2>
-    <div id="drawer-metric" class="drawer-metric">92.38% Pruning Savings · $0.00 Tie-Out</div>
-    <p id="drawer-summary" class="drawer-summary"></p>
-    <div id="drawer-stack" class="stack-row"></div>
-
-    <div class="sim-box">
-      <div class="sim-title">LIVE INTERACTIVE METRIC SIMULATOR</div>
-      <div id="drawer-sim"></div>
-    </div>
-
-    <div class="drawer-links" id="drawer-links"></div>
-  </aside>
-
-  <!-- 64-Project Searchable Explorer Modal -->
-  <div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="catalog-heading">
-    <div class="glass-panel modal-card catalog-card">
-      <div class="modal-head">
-        <div>
-          <span class="status-pill"><span class="pulse-dot"></span>LIVE PRODUCTION INDEX · 64 REPOSITORIES</span>
-          <h2 id="catalog-heading">All 64 Deployed Analytics &amp; BI Applications</h2>
-        </div>
-        <button id="close-catalog-btn" class="icon-close" type="button" aria-label="Close Catalog">✕</button>
       </div>
-      <div class="catalog-controls">
-        <input id="catalog-search" type="search" placeholder="Filter by keyword (e.g. BigQuery, DAX, Excel, CUPED, Healthcare, Risk)..." autocomplete="off" />
+    </section>
+
+    <!-- CHAPTER 02: TOP 6 HOLOGRAPHIC FLAGSHIP VAULT -->
+    <section id="chapter-flagships" class="chapter flagships-chapter" data-formation="2">
+      <div class="section-header">
+        <span class="sec-kicker">CHAPTER 02 // LEVEL-10 PRODUCTION VAULT</span>
+        <h2>Top 6 Pinned Production Flagships</h2>
+        <p>Click any hologram card below to inspect architecture, run its live simulator, or launch Tableau / Streamlit.</p>
+      </div>
+      <div id="flagships-grid" class="flagships-grid"></div>
+    </section>
+
+    <!-- CHAPTER 03: 64-APP CONSTELLATION EXPLORER -->
+    <section id="chapter-galaxy" class="chapter galaxy-chapter" data-formation="3">
+      <div class="section-header">
+        <span class="sec-kicker">CHAPTER 03 // 100% DEPLOYED ECOSYSTEM</span>
+        <h2>All 64 Live Analytics &amp; BI Applications</h2>
+        <p>Every repository ships an interactive cloud app. Search across SQL warehouses, Power BI/Tableau cockpits, Causal AI, Excel MIS &amp; ML pipelines.</p>
+      </div>
+
+      <div class="galaxy-toolbar glass-surface">
+        <input id="catalog-search" type="search" placeholder="Search 64 apps by tool, metric, or domain (e.g. BigQuery, DAX, PowerQuery, Fraud, CUPED)..." autocomplete="off" />
         <div class="filter-chips" id="catalog-filters">
           <button class="filter-chip active" data-cat="all" type="button">All (64)</button>
           <button class="filter-chip" data-cat="flagship" type="button">Top 6 Flagships</button>
@@ -224,84 +239,100 @@
           <button class="filter-chip" data-cat="causal" type="button">Causal &amp; Risk AI</button>
           <button class="filter-chip" data-cat="ml" type="button">ML &amp; Case Studies</button>
         </div>
+        <div class="galaxy-meta">
+          <span id="catalog-count">Showing 64 of 64 live repositories</span>
+          <button id="toggle-all-64-btn" class="btn btn-outline btn-sm" type="button">Expand All 64 Cards</button>
+        </div>
       </div>
-      <div class="catalog-count" id="catalog-count">Showing 64 live projects</div>
-      <div class="catalog-grid" id="catalog-grid"></div>
-    </div>
-  </div>
 
-  <!-- Contact Modal -->
-  <div id="contact-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="contact-heading">
-    <div class="glass-panel modal-card contact-card">
-      <div class="modal-head">
-        <div>
-          <span class="status-pill"><span class="pulse-dot"></span>DIRECT INQUIRY // BENGALURU, IN</span>
-          <h2 id="contact-heading">Connect With Pritam Palit</h2>
-        </div>
-        <button id="close-contact-btn" class="icon-close" type="button" aria-label="Close Contact">✕</button>
-      </div>
-      <p class="bio-text">Send an interview invite or message straight to <strong>pritampalit02@gmail.com</strong>, or copy email / download resume directly.</p>
-      <form id="contact-form" class="contact-form">
-        <input type="text" name="name" placeholder="Your Name / Recruiter Name" required />
-        <input type="email" name="email" placeholder="Your Work Email" required />
-        <input type="text" name="company" placeholder="Company / Role (Optional)" />
-        <textarea name="message" rows="4" placeholder="Message or interview details..." required></textarea>
-        <div class="contact-actions">
-          <button id="contact-submit-btn" type="submit" class="btn btn-emerald">Send Message ↗</button>
-          <button id="copy-email-btn" type="button" class="btn btn-outline">Copy Email</button>
-          <a class="btn btn-ghost" href="mailto:pritampalit02@gmail.com?subject=Opportunity%20for%20Pritam%20Palit">Open Mail App ↗</a>
-        </div>
-        <div id="contact-status" class="contact-status"></div>
-      </form>
-    </div>
-  </div>
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </section>
 
-  <!-- Experience & PL-300 Credentials Modal -->
-  <div id="creds-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="creds-heading">
-    <div class="glass-panel modal-card creds-card">
-      <div class="modal-head">
-        <div>
-          <span class="status-pill"><span class="pulse-dot"></span>VERIFIED CREDENTIALS &amp; EXPERIENCE</span>
-          <h2 id="creds-heading">Professional Track Record &amp; Certifications</h2>
-        </div>
-        <button id="close-creds-btn" class="icon-close" type="button" aria-label="Close Credentials">✕</button>
+    <!-- CHAPTER 04: LIVE INTERACTIVE DATA WAR-ROOM OS -->
+    <section id="chapter-warroom" class="chapter warroom-chapter" data-formation="4">
+      <div class="section-header">
+        <span class="sec-kicker">CHAPTER 04 // INTERACTIVE ANALYTICS SANDBOX</span>
+        <h2>Live Analytics War-Room OS</h2>
+        <p>Don't just read bullets—stress-test live A/B CUPED math, Banking ALM rate shocks, and the 18-file PowerQuery Control-Total Gate directly in the browser.</p>
       </div>
-      <div class="creds-grid">
-        <div class="cred-block accent-emerald">
-          <div class="cred-eyebrow">JAN 2024 – OCT 2024 · FULL-TIME</div>
-          <h3>Sales &amp; Data Analyst — HDFC Life</h3>
-          <ul>
-            <li>Automated Excel &amp; Power Query KPI packs, cutting weekly reporting turnaround by <strong>30%</strong> (saving 5+ hrs/week).</li>
-            <li>Segmented <strong>10,000+</strong> customer transaction records in SQL into 3 lead tiers, lifting qualification rates by <strong>12%</strong>.</li>
-            <li>Delivered self-service BI reporting for 20+ stakeholders, reducing ad-hoc requests by <strong>40%</strong>.</li>
-          </ul>
-        </div>
-        <div class="cred-block accent-cyan">
-          <div class="cred-eyebrow">JUN 2022 – DEC 2022 · INTERNSHIP</div>
-          <h3>Social Media &amp; Data Analyst Intern — Coding Ninjas</h3>
-          <ul>
-            <li>Ran structured A/B performance analysis across <strong>12+ campaigns</strong>.</li>
-            <li>Drove <strong>+20%</strong> engagement lift, <strong>+15%</strong> CTR gain, and <strong>-10%</strong> CPA reduction.</li>
-          </ul>
-        </div>
-        <div class="cred-block accent-amber">
-          <div class="cred-eyebrow">MICROSOFT CERTIFIED ASSOCIATE</div>
-          <h3>Power BI Data Analyst Associate (Exam PL-300)</h3>
-          <p>Enterprise Star Schema design, DAX Calculation Groups, Field Parameters, Tabular Editor (TOM), Dynamic RLS, and Power Query (M).</p>
-        </div>
-        <div class="cred-block accent-violet">
-          <div class="cred-eyebrow">DEGREE &amp; SPECIALIZED TRACKS (2020 – 2024)</div>
-          <h3>B.Tech ECE — JIS College of Engineering</h3>
-          <p>Additional verified tracks: <strong>Google Data Analytics</strong> (Coursera), <strong>Data Science &amp; ML</strong> (Scaler: SQL, Python Libraries, EDA Mastery), <strong>SQL for Data Science</strong> (DataCamp), <strong>Excel for Data Analysis</strong> (Udemy).</p>
-        </div>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-emerald" href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Download Top-5 Flagship Resume PDF ↓</a>
-        <a class="btn btn-outline" href="./assets/Pritam_Palit_Resume.pdf" target="_blank" rel="noreferrer">View PDF in New Tab ↗</a>
-      </div>
-    </div>
-  </div>
 
-  <script type="module" src="./app.js?v=4"></script>
+      <div class="warroom-shell glass-surface">
+        <div class="warroom-tabs" role="tablist">
+          <button class="wr-tab active" data-wr="cuped" type="button">01 // A/B CUPED Engine</button>
+          <button class="wr-tab" data-wr="alm" type="button">02 // Banking NIM Shock</button>
+          <button class="wr-tab" data-wr="misgate" type="button">03 // Control-Total MIS Gate</button>
+          <button class="wr-tab" data-wr="skyline" type="button">04 // 53×7 Velocity Matrix (445)</button>
+        </div>
+        <div id="warroom-stage" class="warroom-stage"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: CONTACT, RESUME & FOOTER -->
+    <section id="chapter-connect" class="chapter connect-chapter" data-formation="0">
+      <div class="connect-grid">
+        <div class="glass-surface connect-card">
+          <span class="sec-kicker">CHAPTER 05 // DIRECT DISPATCH</span>
+          <h2>Let's Build High-Signal Analytics Together.</h2>
+          <p>
+            Available for <strong>Data Analyst</strong>, <strong>Business Analyst</strong>,
+            <strong>Analytics Engineer</strong>, and <strong>MIS / BI Analyst</strong> roles in Bengaluru or Remote.
+          </p>
+          <div class="connect-actions">
+            <a class="btn btn-emerald" href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Download Resume PDF ↓</a>
+            <a class="btn btn-outline" href="./assets/Pritam_Palit_Resume.pdf" target="_blank" rel="noreferrer">View Resume ↗</a>
+            <button id="copy-email-btn" class="btn btn-ghost" type="button">Copy pritampalit02@gmail.com</button>
+          </div>
+          <div class="social-pills">
+            <a href="https://github.com/PritamPalit-official" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/pritam-palit-77b2071b4/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://public.tableau.com/app/profile/pritam.palit/vizzes" target="_blank" rel="noreferrer">Tableau Public ↗</a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="glass-surface contact-form">
+          <div class="form-title">SEND DIRECT INTERVIEW INQUIRY</div>
+          <input type="text" name="name" placeholder="Your Name / Recruiter Name" required />
+          <input type="email" name="email" placeholder="Work Email" required />
+          <input type="text" name="company" placeholder="Company & Role (Optional)" />
+          <textarea name="message" rows="4" placeholder="Message or interview schedule..." required></textarea>
+          <div class="form-bottom">
+            <button id="contact-submit-btn" type="submit" class="btn btn-emerald">Dispatch Inquiry ↗</button>
+            <a class="btn btn-ghost" href="mailto:pritampalit02@gmail.com?subject=Interview%20Inquiry%20%E2%80%94%20Pritam%20Palit">Mail App ↗</a>
+          </div>
+          <div id="contact-status" class="contact-status"></div>
+        </form>
+      </div>
+
+      <footer class="site-footer">
+        <span>© 2026 PRITAM PALIT · 3D HOLOGRAPHIC OBSERVATORY (GLSL + THREE.JS + UNREALBLOOM)</span>
+        <span>64/64 APPS LIVE · HOSTED ON GITHUB PAGES</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Right Slide-Out Flagship Inspector Drawer -->
+  <aside id="project-drawer" class="glass-surface drawer hidden" aria-label="Flagship Case Study Inspector">
+    <div class="drawer-head">
+      <span id="drawer-tag" class="sec-kicker">PIN 01</span>
+      <button id="close-drawer-btn" class="icon-close" type="button" aria-label="Close Inspector">✕</button>
+    </div>
+    <h2 id="drawer-title">Project Title</h2>
+    <div id="drawer-metric" class="drawer-metric"></div>
+    <p id="drawer-summary" class="drawer-summary"></p>
+    <div id="drawer-stack" class="stack-row"></div>
+    <div id="drawer-links" class="drawer-links"></div>
+  </aside>
+
+  <!-- Tactile Bottom Floating Magnetic Dock (rauno.me inspired) -->
+  <nav class="floating-dock glass-surface" aria-label="Quick Actions Dock">
+    <a class="dock-item" href="#chapter-hero" title="Top Hologram">Core</a>
+    <a class="dock-item" href="#chapter-flagships" title="Top 6 Flagships">Flagships</a>
+    <a class="dock-item" href="#chapter-galaxy" title="All 64 Apps">64 Apps</a>
+    <a class="dock-item" href="#chapter-warroom" title="Live Analytics OS">War-Room</a>
+    <button id="dock-3d-btn" class="dock-item dock-accent" type="button" title="Toggle 3D Free-Orbit">3D Orbit</button>
+    <a class="dock-item" href="#chapter-connect" title="Hire / Contact">Hire Me</a>
+  </nav>
+
+  <script type="module" src="./app.js?v=5"></script>
 </body>
 </html>
