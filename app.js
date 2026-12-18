@@ -109,7 +109,7 @@ const FLAGSHIPS = [
     title: 'PowerQuery Control-Total MIS Pack',
     metric: '18 Regional Files · Rules R1–R6 · 8-Tab Formula Excel Pack',
     summary:
-      'Reconciles UK CSV, SAP EU XLSX & ROW GBP\'000 drops across 5 Power Query M modules and an 8-tab OpenPyXL workbook (SUMIFS, INDEX/MATCH, charts) gated against external control totals & unlisted-file checks.',
+      "Reconciles UK CSV, SAP EU XLSX & ROW GBP'000 drops across 5 Power Query M modules and an 8-tab OpenPyXL workbook (SUMIFS, INDEX/MATCH, charts) gated against external control totals & unlisted-file checks.",
     stack: ['Power Query M', 'Excel MIS', 'OpenPyXL', 'Tableau Hyper', 'Pytest'],
     color: 0xfb7185,
     hex: '#fb7185',
@@ -123,84 +123,132 @@ const FLAGSHIPS = [
   },
 ];
 
-// ----- Scene Setup -----
+// ----- Scene & Renderer -----
 const canvas = document.getElementById('scene-canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x04070d, 0.022);
+scene.fog = new THREE.FogExp2(0x04070d, 0.02);
 
-const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 160);
-const DEFAULT_CAM_POS = new THREE.Vector3(0, 6.2, 16.5);
-const DEFAULT_TARGET = new THREE.Vector3(0, 0.6, 0);
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 180);
+const DEFAULT_CAM_POS = new THREE.Vector3(0, 6.8, 17.5);
+const DEFAULT_TARGET = new THREE.Vector3(0, 0.5, 0);
 camera.position.copy(DEFAULT_CAM_POS);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.055;
 controls.minDistance = 5.5;
-controls.maxDistance = 32;
-controls.maxPolarAngle = Math.PI * 0.485;
+controls.maxDistance = 34;
+controls.maxPolarAngle = Math.PI * 0.48;
 controls.target.copy(DEFAULT_TARGET);
 
 // Lights
-scene.add(new THREE.AmbientLight(0xdbeafe, 0.9));
-const keyLight = new THREE.DirectionalLight(0x6ee7b7, 1.8);
-keyLight.position.set(8, 16, 10);
+scene.add(new THREE.AmbientLight(0xdbeafe, 0.95));
+const keyLight = new THREE.DirectionalLight(0x6ee7b7, 2.0);
+keyLight.position.set(10, 18, 12);
 scene.add(keyLight);
-const rimLight = new THREE.DirectionalLight(0xc084fc, 1.4);
-rimLight.position.set(-10, 10, -8);
+const rimLight = new THREE.DirectionalLight(0xc084fc, 1.5);
+rimLight.position.set(-12, 10, -10);
 scene.add(rimLight);
+const coreGlowLight = new THREE.PointLight(0x22d3ee, 3.0, 20);
+coreGlowLight.position.set(0, 1.6, 0);
+scene.add(coreGlowLight);
 
-// Perspective Wireframe Horizon Grid
-const grid = new THREE.GridHelper(64, 48, 0x10b981, 0x1e293b);
-grid.position.y = -1.6;
-grid.material.transparent = true;
-grid.material.opacity = 0.28;
-scene.add(grid);
+// 1) Dynamic Undulating 3D Wireframe Neural Wave Terrain Floor
+const terrainGeo = new THREE.PlaneGeometry(72, 72, 42, 42);
+terrainGeo.rotateX(-Math.PI / 2);
+const terrainPosAttr = terrainGeo.attributes.position;
+const terrainMat = new THREE.MeshBasicMaterial({
+  color: 0x10b981,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.16,
+});
+const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+terrainMesh.position.y = -2.0;
+scene.add(terrainMesh);
 
-// Ambient Starfield / Data Particles
-const starCount = 420;
-const starPos = new Float32Array(starCount * 3);
-for (let i = 0; i < starCount; i++) {
-  starPos[i * 3] = (Math.random() - 0.5) * 46;
-  starPos[i * 3 + 1] = Math.random() * 20 - 1;
-  starPos[i * 3 + 2] = (Math.random() - 0.5) * 46;
+// 2) Rising Anti-Gravity Telemetry Particles
+const particleCount = 480;
+const pPos = new Float32Array(particleCount * 3);
+const pSpeed = new Float32Array(particleCount);
+for (let i = 0; i < particleCount; i++) {
+  pPos[i * 3] = (Math.random() - 0.5) * 44;
+  pPos[i * 3 + 1] = Math.random() * 18 - 2;
+  pPos[i * 3 + 2] = (Math.random() - 0.5) * 44;
+  pSpeed[i] = 0.4 + Math.random() * 1.1;
 }
-const starGeo = new THREE.BufferGeometry();
-starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-const starMat = new THREE.PointsMaterial({ color: 0x22d3ee, size: 0.09, transparent: true, opacity: 0.65 });
-const stars = new THREE.Points(starGeo, starMat);
-scene.add(stars);
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const particles = new THREE.Points(
+  pGeo,
+  new THREE.PointsMaterial({ color: 0x22d3ee, size: 0.1, transparent: true, opacity: 0.72 })
+);
+scene.add(particles);
 
-// ----- Mode 1 Group: Architecture Core & 6 Monoliths -----
+// ----- Mode 1 Group: Kinetic Gyroscopic Core & Orbiting Flagship Monoliths -----
 const archGroup = new THREE.Group();
 scene.add(archGroup);
 
-// Central Dual-Core Crystal Tesseract
+// 3-Layer Kinetic Gimbal Observatory Core
 const coreOuter = new THREE.Mesh(
-  new THREE.OctahedronGeometry(1.75, 0),
-  new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.45, wireframe: true })
+  new THREE.IcosahedronGeometry(1.9, 0),
+  new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.55, wireframe: true })
 );
-coreOuter.position.y = 1.25;
+coreOuter.position.y = 1.4;
 archGroup.add(coreOuter);
 
-const coreInner = new THREE.Mesh(
-  new THREE.BoxGeometry(1.1, 1.1, 1.1),
-  new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.65, metalness: 0.7, roughness: 0.2 })
+const coreMid = new THREE.Mesh(
+  new THREE.OctahedronGeometry(1.25, 0),
+  new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x7e22ce, emissiveIntensity: 0.55, wireframe: true })
 );
-coreInner.position.y = 1.25;
+coreMid.position.y = 1.4;
+archGroup.add(coreMid);
+
+const coreInner = new THREE.Mesh(
+  new THREE.OctahedronGeometry(0.68, 0),
+  new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 0.9, metalness: 0.85, roughness: 0.15 })
+);
+coreInner.position.y = 1.4;
 archGroup.add(coreInner);
 
-const orbitRing = new THREE.Mesh(
-  new THREE.TorusGeometry(6.8, 0.025, 8, 96),
-  new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.3 })
+// 3 Orthogonal Spinning Gimbal Rings
+const gimbalRings = [];
+[
+  { r: 2.35, color: 0x22d3ee, rx: 0.4, ry: 0.0 },
+  { r: 2.7, color: 0x10b981, rx: -0.6, ry: 0.8 },
+  { r: 3.05, color: 0xf59e0b, rx: 1.0, ry: -0.5 },
+].forEach((cfg) => {
+  const gMesh = new THREE.Mesh(
+    new THREE.TorusGeometry(cfg.r, 0.028, 8, 84),
+    new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.55 })
+  );
+  gMesh.position.y = 1.4;
+  gMesh.rotation.set(cfg.rx, cfg.ry, 0);
+  archGroup.add(gMesh);
+  gimbalRings.push(gMesh);
+});
+
+// Outer Orbital Floor Track + Holographic Radar Sweep Ring
+const orbitTrack = new THREE.Mesh(
+  new THREE.TorusGeometry(7.2, 0.03, 8, 110),
+  new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.32 })
 );
-orbitRing.rotation.x = Math.PI / 2;
-orbitRing.position.y = -1.55;
-archGroup.add(orbitRing);
+orbitTrack.rotation.x = Math.PI / 2;
+orbitTrack.position.y = -1.6;
+archGroup.add(orbitTrack);
+
+const radarSweepGeo = new THREE.RingGeometry(0.6, 7.2, 32, 1, 0, Math.PI * 0.28);
+radarSweepGeo.rotateX(-Math.PI / 2);
+const radarSweep = new THREE.Mesh(
+  radarSweepGeo,
+  new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.12, side: THREE.DoubleSide })
+);
+radarSweep.position.y = -1.58;
+archGroup.add(radarSweep);
 
 function makeLabelSprite(title, metric, hexColor) {
   const c = document.createElement('canvas');
@@ -236,68 +284,124 @@ function makeLabelSprite(title, metric, hexColor) {
 }
 
 const interactiveMeshes = [];
-const conduits = [];
-const RADIUS = 6.8;
+const monolithNodes = [];
+const CURVE_PTS = 28;
+const RADIUS = 7.2;
 
 FLAGSHIPS.forEach((f, idx) => {
-  const angle = (idx / FLAGSHIPS.length) * Math.PI * 2 - Math.PI * 0.25;
-  const mx = Math.cos(angle) * RADIUS;
-  const mz = Math.sin(angle) * RADIUS;
+  const baseAngle = (idx / FLAGSHIPS.length) * Math.PI * 2 - Math.PI * 0.25;
+  const nodeGroup = new THREE.Group();
+  archGroup.add(nodeGroup);
 
-  // Monolith Tower
-  const towerGeo = new THREE.BoxGeometry(1.35, f.height, 1.35);
-  const towerMat = new THREE.MeshStandardMaterial({
-    color: 0x0f172a,
-    emissive: f.color,
-    emissiveIntensity: 0.28,
-    metalness: 0.65,
-    roughness: 0.25,
-  });
-  const tower = new THREE.Mesh(towerGeo, towerMat);
-  tower.position.set(mx, -1.55 + f.height / 2, mz);
-  tower.userData = { kind: 'flagship', flagship: f, worldCenter: new THREE.Vector3(mx, -0.5 + f.height * 0.55, mz) };
-  archGroup.add(tower);
-  interactiveMeshes.push(tower);
+  const tower = new THREE.Mesh(
+    new THREE.BoxGeometry(1.32, f.height, 1.32),
+    new THREE.MeshStandardMaterial({
+      color: 0x0b1220,
+      emissive: f.color,
+      emissiveIntensity: 0.34,
+      metalness: 0.7,
+      roughness: 0.22,
+    })
+  );
+  tower.position.y = f.height / 2;
+  nodeGroup.add(tower);
 
-  // Glowing Crown Cap
   const cap = new THREE.Mesh(
     new THREE.BoxGeometry(1.42, 0.14, 1.42),
     new THREE.MeshBasicMaterial({ color: f.color })
   );
-  cap.position.set(mx, -1.55 + f.height + 0.08, mz);
-  archGroup.add(cap);
+  cap.position.y = f.height + 0.08;
+  nodeGroup.add(cap);
 
-  // Holographic Sprite Nameplate
+  // Rotating Diamond Spire floating above tower roof
+  const spire = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.32, 0),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: f.color, emissiveIntensity: 0.9, wireframe: false })
+  );
+  spire.position.y = f.height + 0.56;
+  nodeGroup.add(spire);
+
+  // Gyroscopic halo ring orbiting the monolith
+  const halo = new THREE.Mesh(
+    new THREE.TorusGeometry(1.02, 0.024, 6, 48),
+    new THREE.MeshBasicMaterial({ color: f.color, transparent: true, opacity: 0.7 })
+  );
+  halo.position.y = f.height * 0.65;
+  halo.rotation.x = Math.PI * 0.38;
+  nodeGroup.add(halo);
+
+  // Pulsing ground pad ring
+  const pad = new THREE.Mesh(
+    new THREE.RingGeometry(0.95, 1.18, 32),
+    new THREE.MeshBasicMaterial({ color: f.color, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+  );
+  pad.rotation.x = -Math.PI / 2;
+  pad.position.y = 0.03;
+  nodeGroup.add(pad);
+
+  // Floating Nameplate
   const label = makeLabelSprite(f.pin.split('//')[0].trim() + ' // ' + f.title.split(' ')[0], f.metric.split('·')[0].trim(), f.hex);
-  label.position.set(mx, -1.55 + f.height + 1.1, mz);
+  label.position.y = f.height + 1.55;
+  nodeGroup.add(label);
+
+  // Zero-allocation dynamic spline conduit (BufferGeometry Line updated in-place + 2 energy packets)
+  const linePositions = new Float32Array((CURVE_PTS + 1) * 3);
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+  const conduitLine = new THREE.Line(
+    lineGeo,
+    new THREE.LineBasicMaterial({ color: f.color, transparent: true, opacity: 0.65 })
+  );
+  archGroup.add(conduitLine);
+
+  const pktForward = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  const pktReturn = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), new THREE.MeshBasicMaterial({ color: f.color }));
+  archGroup.add(pktForward);
+  archGroup.add(pktReturn);
+
+  const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3());
+  const nodeRef = {
+    flagship: f,
+    idx,
+    baseAngle,
+    group: nodeGroup,
+    tower,
+    spire,
+    halo,
+    pad,
+    label,
+    curve,
+    lineGeo,
+    linePositions,
+    pktForward,
+    pktReturn,
+  };
+
+  tower.userData = { kind: 'flagship', flagship: f, nodeRef };
   label.userData = tower.userData;
-  archGroup.add(label);
-  interactiveMeshes.push(label);
-
-  // Bezier Conduit to Central Crystal
-  const start = new THREE.Vector3(0, 1.25, 0);
-  const mid = new THREE.Vector3(mx * 0.52, f.height * 0.8 + 1.1, mz * 0.52);
-  const end = new THREE.Vector3(mx, -1.55 + f.height + 0.08, mz);
-  const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
-  const tube = new THREE.Mesh(
-    new THREE.TubeGeometry(curve, 24, 0.03, 6, false),
-    new THREE.MeshBasicMaterial({ color: f.color, transparent: true, opacity: 0.5 })
-  );
-  archGroup.add(tube);
-
-  const pulse = new THREE.Mesh(
-    new THREE.SphereGeometry(0.11, 10, 10),
-    new THREE.MeshBasicMaterial({ color: 0xffffff })
-  );
-  archGroup.add(pulse);
-  conduits.push({ curve, pulse, speed: 0.25 + idx * 0.03, offset: idx * 0.16 });
+  spire.userData = tower.userData;
+  interactiveMeshes.push(tower, label, spire);
+  monolithNodes.push(nodeRef);
 });
+
+// Shockwave ripples spawned on click
+const activeRipples = [];
+function spawnShockwave(pos, hexNum) {
+  const geo = new THREE.RingGeometry(0.4, 0.72, 48);
+  geo.rotateX(-Math.PI / 2);
+  const mat = new THREE.MeshBasicMaterial({ color: hexNum, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
+  const ring = new THREE.Mesh(geo, mat);
+  ring.position.set(pos.x, -1.52, pos.z);
+  scene.add(ring);
+  activeRipples.push({ mesh: ring, mat, age: 0 });
+}
 
 // ----- Mode 2 Group: Live 53x7 3D Contribution Skyline -----
 const skylineGroup = new THREE.Group();
 skylineGroup.visible = false;
 scene.add(skylineGroup);
 const skylineMeshes = [];
+let skylineRevealTime = 0;
 
 async function loadContributionSkyline() {
   try {
@@ -312,7 +416,7 @@ async function loadContributionSkyline() {
     weeks.forEach((week, wi) => {
       week.forEach((day, di) => {
         const cnt = day.c || 0;
-        const h = cnt === 0 ? 0.12 : Math.min(5.2, 0.45 + 0.65 * Math.log1p(cnt) + cnt * 0.018);
+        const targetH = cnt === 0 ? 0.14 : Math.min(5.2, 0.45 + 0.65 * Math.log1p(cnt) + cnt * 0.018);
         let col = 0x131d2c;
         if (cnt > 0 && cnt <= 4) col = 0x10b981;
         else if (cnt <= 15) col = 0x22d3ee;
@@ -322,14 +426,14 @@ async function loadContributionSkyline() {
         const mat = new THREE.MeshStandardMaterial({
           color: col,
           emissive: cnt > 0 ? col : 0x000000,
-          emissiveIntensity: cnt > 0 ? 0.35 : 0,
-          metalness: 0.4,
-          roughness: 0.35,
+          emissiveIntensity: cnt > 0 ? 0.4 : 0,
+          metalness: 0.45,
+          roughness: 0.3,
         });
         const bar = new THREE.Mesh(unitGeo, mat);
-        bar.scale.y = h;
-        bar.position.set(ox + wi * step, -1.55 + h / 2, oz + di * step);
-        bar.userData = { kind: 'day', date: day.d, count: cnt };
+        bar.scale.y = targetH;
+        bar.position.set(ox + wi * step, -1.55 + targetH / 2, oz + di * step);
+        bar.userData = { kind: 'day', date: day.d, count: cnt, targetH, wi, di };
         skylineGroup.add(bar);
         skylineMeshes.push(bar);
       });
@@ -340,11 +444,14 @@ async function loadContributionSkyline() {
 }
 loadContributionSkyline();
 
-// ----- Camera Lerp State -----
+// ----- Camera Lerp & Orbit State -----
 let currentMode = 'architecture';
 let camDesired = null;
 let targetDesired = null;
 let autopilotEnabled = false;
+let selectedNode = null;
+let isHoveringMonolith = false;
+let orbitPhase = 0;
 
 controls.addEventListener('start', () => {
   camDesired = null;
@@ -352,6 +459,7 @@ controls.addEventListener('start', () => {
 });
 
 function resetCamera() {
+  selectedNode = null;
   camDesired = DEFAULT_CAM_POS.clone();
   targetDesired = DEFAULT_TARGET.clone();
 }
@@ -360,11 +468,14 @@ function flyToFlagship(flagship) {
   if (currentMode !== 'architecture') {
     setSceneMode('architecture');
   }
-  const idx = FLAGSHIPS.findIndex((f) => f.id === flagship.id);
-  const angle = (idx / FLAGSHIPS.length) * Math.PI * 2 - Math.PI * 0.25;
-  const dist = RADIUS + 5.8;
-  camDesired = new THREE.Vector3(Math.cos(angle) * dist, 3.2, Math.sin(angle) * dist);
-  targetDesired = new THREE.Vector3(Math.cos(angle) * RADIUS, 0.4, Math.sin(angle) * RADIUS);
+  const node = monolithNodes.find((n) => n.flagship.id === flagship.id);
+  if (!node) return;
+  selectedNode = node;
+  const wp = node.group.position.clone();
+  const dir = new THREE.Vector3(wp.x, 0, wp.z).normalize();
+  camDesired = wp.clone().addScaledVector(dir, 5.8).add(new THREE.Vector3(0, 3.6, 0));
+  targetDesired = wp.clone().add(new THREE.Vector3(0, node.flagship.height * 0.55, 0));
+  spawnShockwave(wp, node.flagship.color);
   openDrawer(flagship);
 }
 
@@ -378,19 +489,21 @@ function setSceneMode(mode) {
     archGroup.visible = true;
     skylineGroup.visible = false;
     autopilotEnabled = false;
-    sceneHint.innerHTML = 'DRAG TO ORBIT · SCROLL TO ZOOM<br/>CLICK ANY 3D MONOLITH TO INSPECT &amp; SIMULATE';
+    sceneHint.innerHTML = 'KINETIC ORBIT ACTIVE · DRAG TO ORBIT<br/>CLICK ANY 3D MONOLITH TO FLY &amp; SIMULATE';
   } else if (mode === 'skyline') {
     archGroup.visible = false;
     skylineGroup.visible = true;
     autopilotEnabled = false;
+    skylineRevealTime = clock.getElapsedTime();
     closeDrawer();
-    camDesired = new THREE.Vector3(0, 7.8, 15.2);
+    camDesired = new THREE.Vector3(0, 7.6, 15.2);
     targetDesired = new THREE.Vector3(0, -0.4, 0);
-    sceneHint.innerHTML = '53×7 REAL GITHUB CONTRIBUTION SKYLINE<br/>HOVER ANY VOXEL TOWER FOR DATE &amp; COMMIT COUNT';
+    sceneHint.innerHTML = '53×7 LIVE ANIMATED 3D SKYLINE<br/>HOVER ANY VOXEL SPIRE FOR DATE &amp; COMMIT COUNT';
   } else {
     archGroup.visible = true;
     skylineGroup.visible = false;
     autopilotEnabled = true;
+    selectedNode = null;
     resetCamera();
     sceneHint.innerHTML = 'AUTOPILOT CINEMA ACTIVE<br/>DRAG ANYTIME TO TAKE MANUAL ORBIT CONTROL';
   }
@@ -526,6 +639,7 @@ function openDrawer(f) {
 }
 
 function closeDrawer() {
+  selectedNode = null;
   drawer.classList.add('hidden');
   document.body.classList.remove('drawer-open');
   document.querySelectorAll('.flagship-chip').forEach((c) => c.classList.remove('active'));
@@ -545,6 +659,7 @@ window.addEventListener('pointerdown', (e) => {
 window.addEventListener('pointermove', (e) => {
   if (e.target !== canvas) {
     tooltip.classList.add('hidden');
+    isHoveringMonolith = false;
     return;
   }
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -552,6 +667,7 @@ window.addEventListener('pointermove', (e) => {
   raycaster.setFromCamera(pointer, camera);
 
   if (currentMode === 'skyline') {
+    isHoveringMonolith = false;
     const hits = raycaster.intersectObjects(skylineMeshes, false);
     if (hits.length > 0) {
       const { date, count } = hits[0].object.userData;
@@ -565,6 +681,7 @@ window.addEventListener('pointermove', (e) => {
   } else {
     const hits = raycaster.intersectObjects(interactiveMeshes, false);
     if (hits.length > 0) {
+      isHoveringMonolith = true;
       const f = hits[0].object.userData.flagship;
       tooltip.innerHTML = `<strong>${f.title}</strong><br/>${f.metric}`;
       tooltip.style.left = `${e.clientX + 14}px`;
@@ -574,6 +691,7 @@ window.addEventListener('pointermove', (e) => {
       return;
     }
   }
+  isHoveringMonolith = false;
   tooltip.classList.add('hidden');
   canvas.style.cursor = 'grab';
 });
@@ -682,7 +800,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// ----- Resize & Render Loop -----
+// ----- Resize & Kinetic 60FPS Render Loop -----
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
@@ -690,26 +808,124 @@ window.addEventListener('resize', () => {
 });
 
 const clock = new THREE.Clock();
+let prevTime = 0;
+
 function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
+  const dt = Math.min(0.05, t - prevTime);
+  prevTime = t;
 
-  coreOuter.rotation.y = t * 0.32;
-  coreOuter.rotation.x = Math.sin(t * 0.25) * 0.2;
-  coreInner.rotation.y = -t * 0.55;
-  coreInner.rotation.z = t * 0.35;
-  stars.rotation.y = t * 0.015;
+  // 1) Dynamic 3D Ocean Wireframe Terrain
+  for (let i = 0; i < terrainPosAttr.count; i++) {
+    const x = terrainPosAttr.getX(i);
+    const z = terrainPosAttr.getZ(i);
+    const wave = Math.sin(x * 0.22 + t * 1.15) * 0.38 + Math.cos(z * 0.22 + t * 0.9) * 0.32;
+    terrainPosAttr.setY(i, wave);
+  }
+  terrainPosAttr.needsUpdate = true;
 
-  conduits.forEach((c) => {
-    const u = (t * c.speed + c.offset) % 1;
-    c.curve.getPointAt(u, c.pulse.position);
+  // 2) Rising Telemetry Dust
+  const pArr = pGeo.attributes.position.array;
+  for (let i = 0; i < particleCount; i++) {
+    pArr[i * 3 + 1] += pSpeed[i] * dt * 0.65;
+    if (pArr[i * 3 + 1] > 16) pArr[i * 3 + 1] = -2;
+  }
+  pGeo.attributes.position.needsUpdate = true;
+  particles.rotation.y = t * 0.025;
+
+  // 3) Kinetic 3-Layer Central Gimbal Core + Floor Radar Sweep
+  coreOuter.rotation.y = t * 0.35;
+  coreOuter.rotation.x = Math.sin(t * 0.45) * 0.28;
+  coreMid.rotation.y = -t * 0.6;
+  coreMid.rotation.z = t * 0.4;
+  coreInner.rotation.y = t * 1.1;
+  coreInner.position.y = 1.4 + Math.sin(t * 2.0) * 0.14;
+  gimbalRings[0].rotation.z = t * 0.7;
+  gimbalRings[1].rotation.x = -0.6 + t * 0.55;
+  gimbalRings[2].rotation.y = -0.5 + t * 0.85;
+  radarSweep.rotation.y = -t * 0.9;
+
+  // 4) Orbiting & Bobbing Monolith Constellation (pauses softly when inspecting or hovering)
+  const orbitSpeed = selectedNode || isHoveringMonolith ? 0.0 : 0.095;
+  orbitPhase += orbitSpeed * dt;
+
+  monolithNodes.forEach((n) => {
+    const a = n.baseAngle + orbitPhase;
+    const bob = Math.sin(t * 1.5 + n.idx * 1.1) * 0.22;
+    const nx = Math.cos(a) * RADIUS;
+    const nz = Math.sin(a) * RADIUS;
+    n.group.position.set(nx, -1.55 + bob, nz);
+
+    // Self-spinning spire & gyroscopic halo
+    n.spire.rotation.y = t * 1.8 + n.idx;
+    n.spire.position.y = n.flagship.height + 0.58 + Math.sin(t * 2.6 + n.idx) * 0.08;
+    n.halo.rotation.z = t * 1.2 + n.idx;
+    const padPulse = 1 + Math.sin(t * 2.4 + n.idx) * 0.1;
+    n.pad.scale.set(padPulse, padPulse, 1);
+
+    // Emissive highlight on selected monolith
+    const isSel = selectedNode === n;
+    n.tower.material.emissiveIntensity = isSel ? 0.75 + Math.sin(t * 4) * 0.15 : 0.32;
+
+    // Update live spline curve & energy packets
+    n.curve.v0.set(0, coreInner.position.y, 0);
+    n.curve.v1.set(nx * 0.52, n.flagship.height * 0.85 + 1.25 + bob, nz * 0.52);
+    n.curve.v2.set(nx, -1.55 + bob + n.flagship.height + 0.08, nz);
+
+    for (let s = 0; s <= CURVE_PTS; s++) {
+      const pt = n.curve.getPoint(s / CURVE_PTS);
+      n.linePositions[s * 3] = pt.x;
+      n.linePositions[s * 3 + 1] = pt.y;
+      n.linePositions[s * 3 + 2] = pt.z;
+    }
+    n.lineGeo.attributes.position.needsUpdate = true;
+
+    const uFwd = (t * (0.34 + n.idx * 0.03) + n.idx * 0.17) % 1;
+    const uRet = 1 - ((t * 0.24 + n.idx * 0.21) % 1);
+    n.curve.getPointAt(uFwd, n.pktForward.position);
+    n.curve.getPointAt(uRet, n.pktReturn.position);
   });
 
+  // 5) 3D Skyline Ripple & Bloom Wave
+  if (currentMode === 'skyline' && skylineMeshes.length > 0) {
+    const elapsedSinceSkyline = t - skylineRevealTime;
+    const scanWaveX = ((elapsedSinceSkyline * 12) % 62) - 4;
+    skylineMeshes.forEach((bar) => {
+      const { targetH, wi, di, count } = bar.userData;
+      const reveal = THREE.MathUtils.clamp((elapsedSinceSkyline - wi * 0.018) * 3.5, 0.05, 1);
+      const pulseBoost = count > 15 ? 1 + Math.sin(t * 2.5 + wi + di) * 0.06 : 1;
+      const h = targetH * reveal * pulseBoost;
+      bar.scale.y = h;
+      bar.position.y = -1.55 + h / 2;
+      if (count > 0) {
+        const distToWave = Math.abs(wi - scanWaveX);
+        bar.material.emissiveIntensity = distToWave < 2.2 ? 0.95 : 0.36;
+      }
+    });
+  }
+
+  // 6) Expanding Shockwave Ripples
+  for (let i = activeRipples.length - 1; i >= 0; i--) {
+    const r = activeRipples[i];
+    r.age += dt;
+    const s = 1 + r.age * 7.5;
+    r.mesh.scale.set(s, s, 1);
+    r.mat.opacity = Math.max(0, 0.9 - r.age * 0.95);
+    if (r.age >= 0.95) {
+      scene.remove(r.mesh);
+      r.mesh.geometry.dispose();
+      r.mat.dispose();
+      activeRipples.splice(i, 1);
+    }
+  }
+
+  // 7) Autopilot Cinema Orbit & Camera Damping
   if (autopilotEnabled && !camDesired) {
-    const radius = 16.5;
-    camera.position.x = Math.sin(t * 0.22) * radius;
-    camera.position.z = Math.cos(t * 0.22) * radius;
-    camera.position.y = 5.4 + Math.sin(t * 0.4) * 1.4;
+    const radius = 17.5;
+    camera.position.x = Math.sin(t * 0.25) * radius;
+    camera.position.z = Math.cos(t * 0.25) * radius;
+    camera.position.y = 5.6 + Math.sin(t * 0.45) * 1.6;
   }
 
   if (camDesired && targetDesired) {
