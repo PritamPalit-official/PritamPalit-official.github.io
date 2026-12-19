@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
   <script type="importmap">
     {
       "imports": {
@@ -80,7 +80,14 @@
       <a href="#chapter-connect">05 Contact</a>
     </nav>
     <div class="nav-actions">
-      <button id="toggle-3d-focus" class="btn btn-outline btn-sm" type="button" title="Toggle Free Orbit 3D Inspection">3D Free-Orbit</button>
+      <div class="theme-pills" role="group" aria-label="Hologram Theme">
+        <button class="theme-dot active" data-theme="emerald" title="Emerald Core" type="button"></button>
+        <button class="theme-dot" data-theme="violet" title="Cyber Violet" type="button"></button>
+        <button class="theme-dot" data-theme="amber" title="Solar Gold" type="button"></button>
+      </div>
+      <button id="toggle-audio-btn" class="btn btn-ghost btn-sm" type="button" title="Toggle Tactile Sci-Fi Audio">🔇 Audio</button>
+      <button id="open-ai-btn" class="btn btn-outline btn-sm" type="button" title="Ask Pritam.AI Terminal (Ctrl+J)">Ask AI ⌘J</button>
+      <button id="toggle-3d-focus" class="btn btn-outline btn-sm" type="button" title="Toggle Free Orbit 3D Inspection">3D Orbit</button>
       <a class="btn btn-emerald btn-sm" href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Resume ↓</a>
     </div>
   </header>
@@ -261,7 +268,8 @@
           <button class="wr-tab active" data-wr="cuped" type="button">01 // A/B CUPED Engine</button>
           <button class="wr-tab" data-wr="alm" type="button">02 // Banking NIM Shock</button>
           <button class="wr-tab" data-wr="misgate" type="button">03 // Control-Total MIS Gate</button>
-          <button class="wr-tab" data-wr="skyline" type="button">04 // 53×7 Velocity Matrix (445)</button>
+          <button class="wr-tab" data-wr="sql" type="button">04 // Live SQL Sandbox</button>
+          <button class="wr-tab" data-wr="skyline" type="button">05 // 53×7 Velocity (445)</button>
         </div>
         <div id="warroom-stage" class="warroom-stage"></div>
       </div>
@@ -323,16 +331,46 @@
     <div id="drawer-links" class="drawer-links"></div>
   </aside>
 
+  <!-- Ask Pritam.AI Recruiter Terminal Modal -->
+  <div id="ai-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ai-heading">
+    <div class="glass-surface ai-terminal-card">
+      <div class="drawer-head">
+        <div>
+          <span class="sec-kicker">PRITAM.AI // INTERACTIVE RECRUITER TERMINAL</span>
+          <h2 id="ai-heading">Ask About Projects, SQL, Impact or Run Commands</h2>
+        </div>
+        <button id="close-ai-btn" class="icon-close" type="button" aria-label="Close AI Terminal">✕</button>
+      </div>
+      <div class="ai-prompts">
+        <button class="ai-chip" data-q="Why should we hire Pritam?" type="button">Why hire Pritam?</button>
+        <button class="ai-chip" data-q="What did he do at HDFC Life?" type="button">HDFC Life impact</button>
+        <button class="ai-chip" data-q="Tell me about his SQL & BigQuery projects" type="button">SQL &amp; BigQuery</button>
+        <button class="ai-chip" data-q="Explain the PowerQuery Control-Total MIS Pack" type="button">PowerQuery MIS Pack</button>
+        <button class="ai-chip" data-q="Show Python, A/B testing & ML skills" type="button">A/B &amp; Causal ML</button>
+      </div>
+      <div id="ai-log" class="ai-log">
+        <div class="ai-msg ai-bot">
+          <strong>PRITAM.AI &gt;</strong> Online. Ask any interview question about Pritam's 64 live projects, HDFC Life / Coding Ninjas experience, Microsoft PL-300 BI governance, or type <code>warroom</code> / <code>orbit</code> / <code>resume</code>.
+        </div>
+      </div>
+      <form id="ai-form" class="ai-input-row">
+        <input id="ai-input" type="text" placeholder="Ask a question (e.g. 'Explain his BigQuery dbt project' or 'Power BI PL-300')..." autocomplete="off" required />
+        <button class="btn btn-emerald btn-sm" type="submit">Ask ↵</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Tactile Bottom Floating Magnetic Dock (rauno.me inspired) -->
   <nav class="floating-dock glass-surface" aria-label="Quick Actions Dock">
     <a class="dock-item" href="#chapter-hero" title="Top Hologram">Core</a>
     <a class="dock-item" href="#chapter-flagships" title="Top 6 Flagships">Flagships</a>
     <a class="dock-item" href="#chapter-galaxy" title="All 64 Apps">64 Apps</a>
     <a class="dock-item" href="#chapter-warroom" title="Live Analytics OS">War-Room</a>
+    <button id="dock-ai-btn" class="dock-item dock-violet" type="button" title="Open Ask Pritam.AI Terminal">Ask AI</button>
     <button id="dock-3d-btn" class="dock-item dock-accent" type="button" title="Toggle 3D Free-Orbit">3D Orbit</button>
     <a class="dock-item" href="#chapter-connect" title="Hire / Contact">Hire Me</a>
   </nav>
 
-  <script type="module" src="./app.js?v=5"></script>
+  <script type="module" src="./app.js?v=6"></script>
 </body>
 </html>

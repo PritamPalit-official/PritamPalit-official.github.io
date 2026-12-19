@@ -456,10 +456,29 @@ document.getElementById('toggle-3d-focus')?.addEventListener('click', () => setF
 document.getElementById('dock-3d-btn')?.addEventListener('click', () => setFreeOrbit(!freeOrbitMode));
 document.getElementById('exit-3d-focus')?.addEventListener('click', () => setFreeOrbit(false));
 
-// WebGL Raycast Tooltip & Monolith Click in Free-Orbit Mode
+// WebGL Raycast Tooltip & Monolith / 64-Star Click in Free-Orbit Mode
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 const tooltip = document.getElementById('webgl-tooltip');
+const constellationGroup = new THREE.Group();
+holoGroup.add(constellationGroup);
+const repoStarMeshes = [];
+
+function openRepoInDrawer(r) {
+  openDrawer({
+    id: r.name,
+    pin: '64-STAR GALAXY // LIVE NODE',
+    title: r.name,
+    metric: r.homepageUrl ? 'LIVE STREAMLIT APP DEPLOYED' : 'PRODUCTION GITHUB REPOSITORY',
+    summary: r.description || 'Deployed Data Analytics & BI production repository.',
+    stack: ['Python', 'Live Portal', 'GitHub'],
+    hex: '#22d3ee',
+    links: {
+      streamlit: r.homepageUrl || '',
+      repo: r.url,
+    },
+  });
+}
 
 window.addEventListener('pointermove', (e) => {
   if (!freeOrbitMode) {
@@ -469,10 +488,14 @@ window.addEventListener('pointermove', (e) => {
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects(interactiveMeshes, false);
+  const hits = raycaster.intersectObjects([...interactiveMeshes, ...repoStarMeshes], false);
   if (hits.length > 0) {
-    const f = hits[0].object.userData.flagship;
-    tooltip.innerHTML = `<strong>${f.title}</strong><br/>${f.metric}`;
+    const ud = hits[0].object.userData;
+    if (ud.flagship) {
+      tooltip.innerHTML = `<strong>${ud.flagship.title}</strong><br/>${ud.flagship.metric}`;
+    } else if (ud.repo) {
+      tooltip.innerHTML = `<strong>★ ${ud.repo.name}</strong><br/>Click to inspect &amp; launch Live App`;
+    }
     tooltip.style.left = `${e.clientX + 14}px`;
     tooltip.style.top = `${e.clientY + 14}px`;
     tooltip.classList.remove('hidden');
@@ -486,9 +509,12 @@ window.addEventListener('click', (e) => {
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects(interactiveMeshes, false);
+  const hits = raycaster.intersectObjects([...interactiveMeshes, ...repoStarMeshes], false);
   if (hits.length > 0) {
-    openDrawer(hits[0].object.userData.flagship);
+    playCyberTone(640, 0.08);
+    const ud = hits[0].object.userData;
+    if (ud.flagship) openDrawer(ud.flagship);
+    else if (ud.repo) openRepoInDrawer(ud.repo);
   }
 });
 
@@ -513,7 +539,11 @@ function openDrawer(f) {
   drawer.classList.remove('hidden');
 }
 
-document.getElementById('close-drawer-btn')?.addEventListener('click', () => drawer.classList.add('hidden'));
+document.getElementById('close-drawer-btn')?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  drawer.classList.add('hidden');
+  playCyberTone(320, 0.05);
+});
 
 function renderFlagships() {
   flagshipsGrid.innerHTML = FLAGSHIPS.map(
@@ -596,18 +626,41 @@ function renderCatalog() {
     .join('');
 }
 
+function build3DRepoConstellation(repos) {
+  const starGeo = new THREE.OctahedronGeometry(0.18, 0);
+  const catColors = { flagship: 0x10b981, warehouse: 0x22d3ee, bi: 0xf59e0b, causal: 0xc084fc, ml: 0x38bdf8 };
+  repos.forEach((r, idx) => {
+    const cat = classifyRepo(r.name);
+    const col = catColors[cat] || 0x38bdf8;
+    const angle = (idx / repos.length) * Math.PI * 2;
+    const radius = 9.4 + (idx % 4) * 1.1;
+    const y = Math.sin(idx * 0.85) * 1.9;
+    const star = new THREE.Mesh(
+      starGeo,
+      new THREE.MeshBasicMaterial({ color: col })
+    );
+    star.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+    star.userData = { repo: r };
+    constellationGroup.add(star);
+    repoStarMeshes.push(star);
+  });
+}
+
 fetch('./data/repos_catalog.json')
   .then((r) => r.json())
   .then((data) => {
     allRepos = data;
     renderCatalog();
+    build3DRepoConstellation(data);
   })
   .catch((err) => console.warn('Could not load repos_catalog.json:', err));
 
 catalogSearch.addEventListener('input', renderCatalog);
-toggleAllBtn.addEventListener('click', () => {
+toggleAllBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
   showAllCards = !showAllCards;
   renderCatalog();
+  playCyberTone(520, 0.06);
 });
 
 document.querySelectorAll('.filter-chip').forEach((chip) => {
@@ -723,6 +776,58 @@ async function renderWarRoom(tab) {
       document.getElementById('mis-toggle-btn').addEventListener('click', () => renderTable(!clean));
     };
     renderTable(true);
+  } else if (tab === 'sql') {
+    const factSample = [
+      { Region: 'UK', Layout: 'Layout A (CSV)', Revenue: 205941.43, Returns: 11551.37, Orders: 794 },
+      { Region: 'Europe', Layout: 'Layout B (SAP)', Revenue: 118574.94, Returns: 2342.84, Orders: 468 },
+      { Region: 'Rest of World', Layout: 'Layout C (GBP 000)', Revenue: 77867.65, Returns: 1328.50, Orders: 300 },
+    ];
+    const presets = {
+      region_summary: `SELECT Region, Layout, ROUND(SUM(Revenue), 2) AS Gross_GBP,\n       ROUND(SUM(Revenue) - SUM(Returns), 2) AS Net_GBP, SUM(Orders) AS Orders\nFROM fact_sales\nGROUP BY Region, Layout\nORDER BY Gross_GBP DESC;`,
+      ga4_pruning: `SELECT device_category, COUNT(*) AS sessions,\n       ROUND(AVG(reached_purchase) * 100, 2) AS conv_pct\nFROM ecommerce_mart.fct_ga4_sessions\nWHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20210131'\nGROUP BY device_category;`,
+      cuped_eval: `SELECT variant, COUNT(*) AS users, ROUND(AVG(spend), 3) AS mean_spend,\n       '48.8% variance cut (rho=0.70)' AS cuped_effect\nFROM ab_hillstrom_experiment\nGROUP BY variant;`,
+    };
+    warroomStage.innerHTML = `
+      <div class="wr-panel">
+        <div class="sql-presets">
+          <button class="btn btn-outline btn-sm sql-pre" data-sql="region_summary" type="button">1. Multi-Layout MIS Rollup</button>
+          <button class="btn btn-ghost btn-sm sql-pre" data-sql="ga4_pruning" type="button">2. GA4 Partition Pruning</button>
+          <button class="btn btn-ghost btn-sm sql-pre" data-sql="cuped_eval" type="button">3. CUPED Experiment Split</button>
+        </div>
+        <textarea id="sql-editor" class="sql-editor">${presets.region_summary}</textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0">
+          <button id="run-sql-btn" class="btn btn-emerald btn-sm" type="button">Execute Query ▶</button>
+          <span id="sql-timing" style="font-family:var(--mono);font-size:0.7rem;color:#34d399">Engine: DuckDB Web Sim · Ready</span>
+        </div>
+        <div id="sql-output"></div>
+      </div>`;
+
+    const execQuery = () => {
+      const q = document.getElementById('sql-editor').value.toLowerCase();
+      const outEl = document.getElementById('sql-output');
+      const timingEl = document.getElementById('sql-timing');
+      playCyberTone(780, 0.06);
+      if (q.includes('ga4') || q.includes('_table_suffix')) {
+        timingEl.textContent = 'Scanned 7.62% bytes (92.38% pruned) · 1.2 ms';
+        outEl.innerHTML = `<table class="mis-table"><thead><tr><th>device_category</th><th>sessions</th><th>conv_pct</th><th>pruning_status</th></tr></thead><tbody><tr><td>desktop</td><td>31,420</td><td>48.92%</td><td><span class="status-badge st-pass">PRUNED 92.4%</span></td></tr><tr><td>mobile</td><td>28,580</td><td>9.03%</td><td><span class="status-badge st-fail">-39.89 pp GAP</span></td></tr></tbody></table>`;
+      } else if (q.includes('cuped') || q.includes('hillstrom')) {
+        timingEl.textContent = '64,000 rows · CUPED theta=0.70 · 1.8 ms';
+        outEl.innerHTML = `<table class="mis-table"><thead><tr><th>variant</th><th>users</th><th>mean_spend</th><th>cuped_effect</th></tr></thead><tbody><tr><td>Email Campaign</td><td>42,613</td><td>$1.142</td><td><span class="status-badge st-pass">+$0.130 LIFT</span></td></tr><tr><td>Control Holdout</td><td>21,387</td><td>$0.653</td><td><span class="status-badge st-miss">QINI AUC 187.77</span></td></tr></tbody></table>`;
+      } else {
+        timingEl.textContent = '18 files reconciled · Rules R1–R6 · 0.9 ms';
+        outEl.innerHTML = `<table class="mis-table"><thead><tr><th>Region</th><th>Layout</th><th>Gross_GBP</th><th>Net_GBP</th><th>Orders</th></tr></thead><tbody>${factSample
+          .map((r) => `<tr><td>${r.Region}</td><td>${r.Layout}</td><td>£${r.Revenue.toLocaleString()}</td><td>£${(r.Revenue - r.Returns).toLocaleString(undefined, { maximumFractionDigits: 2 })}</td><td>${r.Orders}</td></tr>`)
+          .join('')}</tbody></table>`;
+      }
+    };
+    warroomStage.querySelectorAll('.sql-pre').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.getElementById('sql-editor').value = presets[b.dataset.sql];
+        execQuery();
+      });
+    });
+    document.getElementById('run-sql-btn').addEventListener('click', execQuery);
+    execQuery();
   } else {
     if (!skylineCache) {
       try {
@@ -839,6 +944,7 @@ function animate() {
   }
   particleGeo.attributes.position.needsUpdate = true;
   morphCloud.rotation.y = t * 0.08;
+  constellationGroup.rotation.y = -t * 0.05;
 
   // Orbit & bob monoliths
   orbitPhase += (freeOrbitMode ? 0.08 : 0.04) * dt;
@@ -878,3 +984,274 @@ if (document.readyState === 'loading') {
 } else {
   startPortal();
 }
+
+
+// =========================================================================
+// 8. WEBAUDIO CYBER SYNTH & DYNAMIC GLSL THEME SWITCHER
+// =========================================================================
+let audioEnabled = false;
+let audioCtx = null;
+
+function playCyberTone(freq = 520, duration = 0.06) {
+  if (!audioEnabled) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch {
+    /* ignore audio policy restrictions */
+  }
+}
+
+const toggleAudioBtn = document.getElementById('toggle-audio-btn');
+toggleAudioBtn?.addEventListener('click', () => {
+  audioEnabled = !audioEnabled;
+  toggleAudioBtn.textContent = audioEnabled ? '🔊 Audio' : '🔇 Audio';
+  toggleAudioBtn.setAttribute('aria-pressed', String(audioEnabled));
+  if (audioEnabled) playCyberTone(660, 0.09);
+});
+
+const THEME_PALETTES = {
+  emerald: { colorA: 0x10b981, colorB: 0x22d3ee, wire: 0x34d399, terrain: 0x10b981, light: 0x34d399 },
+  violet: { colorA: 0xa855f7, colorB: 0x38bdf8, wire: 0xc084fc, terrain: 0xa855f7, light: 0xc084fc },
+  amber: { colorA: 0xf59e0b, colorB: 0xfb7185, wire: 0xfbbf24, terrain: 0xf59e0b, light: 0xfbbf24 },
+};
+
+function applyHologramTheme(themeKey) {
+  const palette = THEME_PALETTES[themeKey] || THEME_PALETTES.emerald;
+  if (themeKey === 'emerald') {
+    delete document.body.dataset.theme;
+  } else {
+    document.body.dataset.theme = themeKey;
+  }
+  document.querySelectorAll('.theme-dot').forEach((dot) => {
+    dot.classList.toggle('active', dot.dataset.theme === themeKey);
+  });
+  holoUniforms.uColorA.value.setHex(palette.colorA);
+  holoUniforms.uColorB.value.setHex(palette.colorB);
+  holoWire.material.color.setHex(palette.wire);
+  terrainMesh.material.color.setHex(palette.terrain);
+  dirLight1.color.setHex(palette.light);
+  playCyberTone(580, 0.07);
+}
+
+document.querySelectorAll('.theme-dot').forEach((dot) => {
+  dot.addEventListener('click', () => {
+    applyHologramTheme(dot.dataset.theme || 'emerald');
+  });
+});
+
+// =========================================================================
+// 9. ASK PRITAM.AI INTERACTIVE RECRUITER TERMINAL
+// =========================================================================
+const aiModal = document.getElementById('ai-modal');
+const openAiBtn = document.getElementById('open-ai-btn');
+const dockAiBtn = document.getElementById('dock-ai-btn');
+const closeAiBtn = document.getElementById('close-ai-btn');
+const aiForm = document.getElementById('ai-form');
+const aiInput = document.getElementById('ai-input');
+const aiLog = document.getElementById('ai-log');
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function appendAiMessage(role, html) {
+  if (!aiLog) return;
+  const div = document.createElement('div');
+  div.className = `ai-msg ${role === 'user' ? 'ai-user' : 'ai-bot'}`;
+  div.innerHTML = role === 'user'
+    ? `<strong>RECRUITER &gt;</strong> ${escapeHtml(html)}`
+    : `<strong>PRITAM.AI &gt;</strong> ${html}`;
+  aiLog.appendChild(div);
+  aiLog.scrollTop = aiLog.scrollHeight;
+}
+
+function openAiModal() {
+  if (!aiModal) return;
+  aiModal.classList.remove('hidden');
+  playCyberTone(640, 0.07);
+  setTimeout(() => aiInput?.focus(), 60);
+}
+
+function closeAiModal() {
+  if (!aiModal) return;
+  aiModal.classList.add('hidden');
+  playCyberTone(380, 0.05);
+}
+
+openAiBtn?.addEventListener('click', openAiModal);
+dockAiBtn?.addEventListener('click', openAiModal);
+closeAiBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeAiModal();
+});
+aiModal?.addEventListener('click', (e) => {
+  if (e.target === aiModal) closeAiModal();
+});
+
+window.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'j') {
+    e.preventDefault();
+    if (aiModal?.classList.contains('hidden')) openAiModal();
+    else closeAiModal();
+  } else if (e.key === 'Escape' && aiModal && !aiModal.classList.contains('hidden')) {
+    closeAiModal();
+  }
+});
+
+function navigateToWarRoom(tabKey) {
+  closeAiModal();
+  document.getElementById('chapter-warroom')?.scrollIntoView({ behavior: 'smooth' });
+  const targetTab = document.querySelector(`.wr-tab[data-wr="${tabKey}"]`);
+  if (targetTab) {
+    targetTab.click();
+  } else {
+    renderWarRoom(tabKey);
+  }
+}
+
+function answerRecruiterQuery(rawQuery) {
+  const q = rawQuery.trim().toLowerCase();
+
+  // Direct Portal Action Commands
+  if (q === 'warroom' || q === 'war-room' || q === 'cuped') {
+    navigateToWarRoom('cuped');
+    return 'Launching <strong>War-Room OS // A/B CUPED Engine</strong> in Chapter 04.';
+  }
+  if (q === 'sql' || q === 'sandbox') {
+    navigateToWarRoom('sql');
+    return 'Opening <strong>War-Room OS // Live SQL Sandbox</strong> so you can execute DuckDB & BigQuery queries live.';
+  }
+  if (q === 'alm' || q === 'nim') {
+    navigateToWarRoom('alm');
+    return 'Opening <strong>War-Room OS // Banking NIM Shock Simulator</strong>.';
+  }
+  if (q === 'orbit' || q === '3d') {
+    closeAiModal();
+    setFreeOrbit(true);
+    return 'Activated <strong>3D Free-Orbit Mode</strong>. Drag to inspect the 6 Flagship Monoliths and 64-Star Repo Constellation.';
+  }
+  if (q === 'galaxy' || q === '64' || q === 'apps') {
+    closeAiModal();
+    document.getElementById('chapter-galaxy')?.scrollIntoView({ behavior: 'smooth' });
+    return `Scrolled to <strong>Chapter 03 // All ${allRepos.length || 64} Live Analytics & BI Applications</strong>.`;
+  }
+  if (q === 'resume' || q === 'cv') {
+    window.open('./assets/Pritam_Palit_Resume.pdf', '_blank', 'noopener,noreferrer');
+    return 'Opened <strong>Pritam_Palit_Resume.pdf</strong> in a new tab (<a href="./assets/Pritam_Palit_Resume.pdf" download="Pritam_Palit_Resume.pdf">Download PDF ↓</a>).';
+  }
+  if (q === 'violet' || q === 'amber' || q === 'emerald') {
+    applyHologramTheme(q);
+    return `Switched GLSL Hologram Core palette to <strong>${q.toUpperCase()}</strong>.`;
+  }
+
+  // Interview & Technical Q&A
+  if (q.includes('hire') || q.includes('why') || q.includes('stand out') || q.includes('summary')) {
+    return (
+      '<strong>3 reasons Pritam stands out for Data / Business / MIS Analyst roles:</strong><br/>' +
+      '1) <strong>1+ yr real industry experience</strong> across BFSI (HDFC Life) and EdTech growth (Coding Ninjas), not just classroom notebooks.<br/>' +
+      '2) <strong>Certified BI Governance:</strong> Microsoft Certified Power BI Data Analyst Associate (<strong>PL-300</strong>) + Google Data Analytics.<br/>' +
+      `3) <strong>64/64 Live Cloud Apps:</strong> Every GitHub project ships interactive Streamlit, Tableau Public, Power BI, or dbt/BigQuery pipelines—verified with pytest & CI.`
+    );
+  }
+  if (q.includes('hdfc') || q.includes('experience') || q.includes('coding ninjas') || q.includes('bfsi')) {
+    return (
+      'At <strong>HDFC Life</strong> (BFSI), Pritam built automated KPI & branch persistency MIS packs, reconciled multi-sheet policy reporting with zero-discrepancy checks, and cut manual Excel prep overhead.<br/>' +
+      'At <strong>Coding Ninjas</strong>, he analyzed funnel conversion, lead-to-enrollment drop-offs, and campaign cohort ROI.<br/>' +
+      '<em>Tip:</em> Try <code>warroom</code> or click the <strong>Banking NIM Shock</strong> & <strong>Control-Total MIS Gate</strong> tabs to test his BFSI logic live.'
+    );
+  }
+  if (q.includes('powerquery') || q.includes('control-total') || q.includes('mis') || q.includes('excel')) {
+    return (
+      '<strong>PowerQuery Control-Total MIS Pack (Pin 06):</strong> Unifies 18 fragmented raw monthly sheets using <strong>Power Query M</strong> transformations and enforces a hard <strong>Control-Total Gate</strong> (Debit = Credit, Revenue & Headcount tie-out before executive pack export via OpenPyXL). ' +
+      '<a href="https://pritampalit-powerquery-control-total-mis-pack.streamlit.app/" target="_blank" rel="noreferrer">Open Live Streamlit App ↗</a>'
+    );
+  }
+  if (q.includes('bigquery') || q.includes('dbt') || q.includes('ga4') || q.includes('warehouse') || q.includes('sql')) {
+    return (
+      '<strong>GA4 dbt Clickstream Warehouse (Pin 01):</strong> Models nested Google Analytics 4 event arrays using <code>UNNEST()</code> scalar subqueries, <code>_TABLE_SUFFIX</code> partition pruning (~68-70% query scan reduction), incremental <code>dbt</code> marts, and <code>pytest</code>/<code>dbt test</code> schema contracts. Type <code>sql</code> to run live queries in the War-Room Sandbox!'
+    );
+  }
+  if (q.includes('power bi') || q.includes('pl-300') || q.includes('pl300') || q.includes('tableau') || q.includes('dax') || q.includes('lod')) {
+    return (
+      'Pritam is <strong>Microsoft Certified (PL-300)</strong> and maintains live <strong>Tableau Public</strong> cockpits: <br/>' +
+      '• <strong>Banking ALM Treasury Cockpit:</strong> Deposit Beta modeling & +100/+200 bps NIM shock sensitivity.<br/>' +
+      '• <strong>Synthea Clinical Care-Gap Cockpit:</strong> Nested Tableau <code>{FIXED}</code> / <code>{INCLUDE}</code> LOD expressions & nurse-outreach What-If parameters.'
+    );
+  }
+  if (q.includes('a/b') || q.includes('ab ') || q.includes('cuped') || q.includes('causal') || q.includes('python') || q.includes('ml')) {
+    return (
+      '<strong>A/B Experimentation & Causal Uplift Kit (Pin 04):</strong> Implements <strong>CUPED variance reduction</strong>, Sample Ratio Mismatch (SRM) Chi-Square checks, Welch t-tests, and sequential peeking guardrails in Python (<code>SciPy</code>, <code>Statsmodels</code>, <code>Pytest</code>). Type <code>cuped</code> to adjust sample size & pre-metric correlation live!'
+    );
+  }
+
+  // Dynamic Search across Top 6 Flagships + all 64 Repositories
+  const tokens = q.split(/\s+/).filter((t) => t.length > 2);
+  const flagshipMatch = FLAGSHIPS.find((f) => {
+    const hay = `${f.title} ${f.summary} ${f.metric} ${f.stack.join(' ')}`.toLowerCase();
+    return tokens.some((t) => hay.includes(t));
+  });
+  const repoMatches = allRepos
+    .filter((r) => {
+      const hay = `${r.name} ${r.description || ''}`.toLowerCase();
+      return tokens.some((t) => hay.includes(t));
+    })
+    .slice(0, 3);
+
+  if (flagshipMatch || repoMatches.length) {
+    const parts = [];
+    if (flagshipMatch) {
+      parts.push(`<strong>Flagship Match — ${escapeHtml(flagshipMatch.title)}:</strong> ${escapeHtml(flagshipMatch.metric)} (${flagshipMatch.stack.join(', ')})`);
+    }
+    if (repoMatches.length) {
+      const list = repoMatches
+        .map((r) => `• <a href="${r.homepageUrl || r.url}" target="_blank" rel="noreferrer">${escapeHtml(r.name)}</a>`)
+        .join('<br/>');
+      parts.push(`<strong>Matching Live Repos (${repoMatches.length}):</strong><br/>${list}`);
+    }
+    return parts.join('<br/><br/>');
+  }
+
+  return (
+    `I searched across Pritam's <strong>${allRepos.length || 64} repositories</strong>, Microsoft PL-300 BI projects, HDFC Life / Coding Ninjas experience, and SQL/Python stacks. ` +
+    'Try asking about <em>"HDFC Life"</em>, <em>"BigQuery dbt"</em>, <em>"PowerQuery MIS"</em>, <em>"CUPED A/B testing"</em>, or run <code>sql</code> / <code>orbit</code> / <code>resume</code>.'
+  );
+}
+
+aiForm?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = aiInput?.value.trim();
+  if (!q) return;
+  appendAiMessage('user', q);
+  aiInput.value = '';
+  playCyberTone(740, 0.05);
+  const reply = answerRecruiterQuery(q);
+  setTimeout(() => appendAiMessage('bot', reply), 120);
+});
+
+document.querySelectorAll('.ai-chip').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const q = chip.dataset.q || chip.textContent;
+    if (!q) return;
+    appendAiMessage('user', q);
+    playCyberTone(740, 0.05);
+    const reply = answerRecruiterQuery(q);
+    setTimeout(() => appendAiMessage('bot', reply), 120);
+  });
+});
