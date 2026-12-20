@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
   <script type="importmap">
     {
       "imports": {
@@ -102,11 +102,17 @@
     <a class="rail-dot" href="#chapter-connect" data-label="05 CONTACT"></a>
   </aside>
 
-  <!-- Free-Orbit Exit HUD Pill (only visible when user activates 3D Free-Orbit Inspection) -->
+  <!-- Free-Orbit Exit HUD Pill + 3D Reactor Physics Toys -->
   <div id="orbit-hud" class="orbit-hud glass-surface hidden">
-    <span>3D FREE-ORBIT MODE · DRAG TO ROTATE · SCROLL TO ZOOM · CLICK ANY MONOLITH</span>
-    <button id="exit-3d-focus" class="btn btn-emerald btn-sm" type="button">Return to Scroll Mode ✕</button>
+    <span>3D FREE-ORBIT · DRAG TO ROTATE · CLICK CORE OR MONOLITHS</span>
+    <div class="orbit-hud-actions">
+      <button id="orbit-shockwave-btn" class="btn btn-outline btn-sm" type="button" title="Blast 2,400 Particles (Space)">⚡ Shockwave</button>
+      <button id="orbit-gravity-btn" class="btn btn-ghost btn-sm" type="button" title="Cursor Magnetic Gravity Well">🌀 Gravity: OFF</button>
+      <button id="orbit-prism-btn" class="btn btn-ghost btn-sm" type="button" title="Prism Rainbow Overdrive">🌈 Prism: OFF</button>
+      <button id="exit-3d-focus" class="btn btn-emerald btn-sm" type="button">Return to Scroll Mode ✕</button>
+    </div>
   </div>
+  <div id="core-toast" class="core-toast glass-surface hidden" role="status"></div>
 
   <!-- MAIN SCROLLABLE MULTI-CHAPTER WEBSITE -->
   <main id="page-flow" class="page-flow">
@@ -270,6 +276,7 @@
           <button class="wr-tab" data-wr="misgate" type="button">03 // Control-Total MIS Gate</button>
           <button class="wr-tab" data-wr="sql" type="button">04 // Live SQL Sandbox</button>
           <button class="wr-tab" data-wr="skyline" type="button">05 // 53×7 Velocity (445)</button>
+          <button class="wr-tab wr-tab-arcade" data-wr="arcade" type="button">06 // 🎮 Dirty-Data Arcade</button>
         </div>
         <div id="warroom-stage" class="warroom-stage"></div>
       </div>
@@ -347,10 +354,12 @@
         <button class="ai-chip" data-q="Tell me about his SQL & BigQuery projects" type="button">SQL &amp; BigQuery</button>
         <button class="ai-chip" data-q="Explain the PowerQuery Control-Total MIS Pack" type="button">PowerQuery MIS Pack</button>
         <button class="ai-chip" data-q="Show Python, A/B testing & ML skills" type="button">A/B &amp; Causal ML</button>
+        <button class="ai-chip" data-q="arcade" type="button">🎮 Play Data Arcade</button>
+        <button class="ai-chip" data-q="party" type="button">🌈 Prism Party</button>
       </div>
       <div id="ai-log" class="ai-log">
         <div class="ai-msg ai-bot">
-          <strong>PRITAM.AI &gt;</strong> Online. Ask any interview question about Pritam's 64 live projects, HDFC Life / Coding Ninjas experience, Microsoft PL-300 BI governance, or type <code>warroom</code> / <code>orbit</code> / <code>resume</code>.
+          <strong>PRITAM.AI &gt;</strong> Online. Ask any interview question about Pritam's 64 live projects, HDFC Life / Coding Ninjas experience, Microsoft PL-300 BI governance, or type <code>warroom</code> / <code>arcade</code> / <code>party</code> / <code>roast</code> / <code>orbit</code>.
         </div>
       </div>
       <form id="ai-form" class="ai-input-row">
@@ -371,6 +380,6 @@
     <a class="dock-item" href="#chapter-connect" title="Hire / Contact">Hire Me</a>
   </nav>
 
-  <script type="module" src="./app.js?v=6"></script>
+  <script type="module" src="./app.js?v=7"></script>
 </body>
 </html>

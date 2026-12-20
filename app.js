@@ -226,12 +226,14 @@ const holoGroup = new THREE.Group();
 scene.add(holoGroup);
 
 const holoSphere = new THREE.Mesh(new THREE.IcosahedronGeometry(2.15, 4), holoMat);
+holoSphere.userData = { isCore: true };
 holoGroup.add(holoSphere);
 
 const holoWire = new THREE.Mesh(
   new THREE.IcosahedronGeometry(2.38, 1),
   new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.25 })
 );
+holoWire.userData = { isCore: true };
 holoGroup.add(holoWire);
 
 const gimbalRings = [];
@@ -481,17 +483,19 @@ function openRepoInDrawer(r) {
 }
 
 window.addEventListener('pointermove', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   if (!freeOrbitMode) {
     tooltip.classList.add('hidden');
     return;
   }
-  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects([...interactiveMeshes, ...repoStarMeshes], false);
+  const hits = raycaster.intersectObjects([holoSphere, holoWire, ...interactiveMeshes, ...repoStarMeshes], false);
   if (hits.length > 0) {
     const ud = hits[0].object.userData;
-    if (ud.flagship) {
+    if (ud.isCore) {
+      tooltip.innerHTML = '<strong>⚡ GLSL HOLOGRAM CORE</strong><br/>Click to BOOP &amp; fire particle shockwave!';
+    } else if (ud.flagship) {
       tooltip.innerHTML = `<strong>${ud.flagship.title}</strong><br/>${ud.flagship.metric}`;
     } else if (ud.repo) {
       tooltip.innerHTML = `<strong>★ ${ud.repo.name}</strong><br/>Click to inspect &amp; launch Live App`;
@@ -509,10 +513,14 @@ window.addEventListener('click', (e) => {
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects([...interactiveMeshes, ...repoStarMeshes], false);
+  const hits = raycaster.intersectObjects([holoSphere, holoWire, ...interactiveMeshes, ...repoStarMeshes], false);
   if (hits.length > 0) {
-    playCyberTone(640, 0.08);
     const ud = hits[0].object.userData;
+    if (ud.isCore) {
+      triggerShockwave();
+      return;
+    }
+    playCyberTone(640, 0.08);
     if (ud.flagship) openDrawer(ud.flagship);
     else if (ud.repo) openRepoInDrawer(ud.repo);
   }
@@ -563,9 +571,18 @@ function renderFlagships() {
   ).join('');
 
   flagshipsGrid.querySelectorAll('.inspect-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const f = FLAGSHIPS.find((x) => x.id === btn.dataset.id);
       if (f) openDrawer(f);
+    });
+  });
+
+  flagshipsGrid.querySelectorAll('.flagship-card').forEach((card, idx) => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      if (FLAGSHIPS[idx]) openDrawer(FLAGSHIPS[idx]);
     });
   });
 }
@@ -691,8 +708,13 @@ window.addEventListener('keydown', (e) => {
 // =========================================================================
 const warroomStage = document.getElementById('warroom-stage');
 let skylineCache = null;
+let arcadeCleanup = null;
 
 async function renderWarRoom(tab) {
+  if (arcadeCleanup) {
+    arcadeCleanup();
+    arcadeCleanup = null;
+  }
   if (tab === 'cuped') {
     warroomStage.innerHTML = `
       <div class="wr-grid">
@@ -828,6 +850,209 @@ async function renderWarRoom(tab) {
     });
     document.getElementById('run-sql-btn').addEventListener('click', execQuery);
     execQuery();
+  } else if (tab === 'arcade') {
+    warroomStage.innerHTML = `
+      <div class="wr-panel arcade-shell">
+        <div class="arcade-hud">
+          <div class="arcade-stats">
+            <span>SCORE: <strong id="arc-score">0</strong></span>
+            <span>CLEANED: <strong id="arc-cleaned">0</strong></span>
+            <span>BOARDROOM HP: <strong id="arc-hp">100%</strong></span>
+            <span>TIME: <strong id="arc-time">20s</strong></span>
+          </div>
+          <button id="arc-restart-btn" class="btn btn-emerald btn-sm" type="button">Restart Run ▶</button>
+        </div>
+        <div class="arcade-canvas-wrap">
+          <canvas id="arcade-canvas" width="760" height="290"></canvas>
+        </div>
+        <p id="arc-status" style="font-size:0.78rem;color:#cbd5e1">Move mouse or use <code>←</code> / <code>→</code> keys to steer the <strong>PowerQuery M Filter</strong>. Catch dirty rows (<code>NULL</code>, <code>#REF!</code>, <code>NaN</code>, <code>DUPE</code>) for <strong>+10 pts</strong> — dodge <code>DROP TABLE</code> hazards!</p>
+      </div>`;
+
+    const c = document.getElementById('arcade-canvas');
+    const ctx = c.getContext('2d');
+    const scoreEl = document.getElementById('arc-score');
+    const cleanedEl = document.getElementById('arc-cleaned');
+    const hpEl = document.getElementById('arc-hp');
+    const timeEl = document.getElementById('arc-time');
+    const statusEl = document.getElementById('arc-status');
+
+    let score = 0;
+    let cleaned = 0;
+    let hp = 100;
+    let timeLeft = 20;
+    let running = true;
+    let paddleX = c.width / 2 - 58;
+    const paddleW = 116;
+    const paddleH = 14;
+    let drops = [];
+    let bursts = [];
+    let lastSpawn = 0;
+    let lastSecTick = performance.now();
+    let rafId = 0;
+
+    const badTokens = ['NULL', '#REF!', 'NaN', 'DUPE', 'BAD_DATE'];
+    const hazardTokens = ['DROP TABLE', 'HARDCODE'];
+
+    const resetGame = () => {
+      score = 0;
+      cleaned = 0;
+      hp = 100;
+      timeLeft = 20;
+      running = true;
+      drops = [];
+      bursts = [];
+      lastSecTick = performance.now();
+      scoreEl.textContent = '0';
+      cleanedEl.textContent = '0';
+      hpEl.textContent = '100%';
+      timeEl.textContent = '20s';
+      statusEl.innerHTML = 'PowerQuery M Filter active! Zap dirty tokens (+10) &amp; dodge <code>DROP TABLE</code> (-20% HP).';
+      playCyberTone(640, 0.08);
+    };
+
+    const onPointerMove = (e) => {
+      const rect = c.getBoundingClientRect();
+      const relX = ((e.clientX - rect.left) / rect.width) * c.width;
+      paddleX = Math.max(8, Math.min(c.width - paddleW - 8, relX - paddleW / 2));
+    };
+    const onKeyDown = (e) => {
+      if (!running) return;
+      if (e.key === 'ArrowLeft') paddleX = Math.max(8, paddleX - 28);
+      if (e.key === 'ArrowRight') paddleX = Math.min(c.width - paddleW - 8, paddleX + 28);
+    };
+
+    c.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('keydown', onKeyDown);
+    document.getElementById('arc-restart-btn').addEventListener('click', resetGame);
+
+    const loop = (now) => {
+      rafId = requestAnimationFrame(loop);
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      // Subtle background grid
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.08)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < c.width; gx += 40) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, c.height);
+        ctx.stroke();
+      }
+
+      if (running) {
+        if (now - lastSecTick >= 1000) {
+          lastSecTick = now;
+          timeLeft = Math.max(0, timeLeft - 1);
+          timeEl.textContent = `${timeLeft}s`;
+          if (timeLeft === 0 || hp <= 0) {
+            running = false;
+            const verdict = score >= 100
+              ? `🏆 BOARDROOM READY! Cleaned ${cleaned} dirty rows (${score} pts) — Hire Pritam Immediately!`
+              : `Run Complete! Cleaned ${cleaned} dirty rows (${score} pts) — Click Restart Run to beat 100 pts!`;
+            statusEl.innerHTML = `<strong style="color:#6ee7b7">${verdict}</strong>`;
+            playCyberTone(score >= 100 ? 880 : 340, 0.14);
+          }
+        }
+
+        if (now - lastSpawn > 520) {
+          lastSpawn = now;
+          const isHazard = Math.random() < 0.24;
+          const label = isHazard
+            ? hazardTokens[Math.floor(Math.random() * hazardTokens.length)]
+            : badTokens[Math.floor(Math.random() * badTokens.length)];
+          drops.push({
+            x: 34 + Math.random() * (c.width - 120),
+            y: -16,
+            vy: 2.1 + Math.random() * 1.9,
+            label,
+            isHazard,
+            w: isHazard ? 90 : 72,
+          });
+        }
+
+        const paddleY = c.height - 26;
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i];
+          d.y += d.vy;
+          const hit = d.y + 20 >= paddleY && d.y <= paddleY + paddleH && d.x + d.w >= paddleX && d.x <= paddleX + paddleW;
+          if (hit) {
+            if (d.isHazard) {
+              score = Math.max(0, score - 15);
+              hp = Math.max(0, hp - 20);
+              playCyberTone(180, 0.12);
+              bursts.push({ x: d.x + d.w / 2, y: paddleY, text: '-15!', color: '#fb7185', life: 1 });
+            } else {
+              score += 10;
+              cleaned += 1;
+              playCyberTone(740 + (cleaned % 5) * 45, 0.05);
+              bursts.push({ x: d.x + d.w / 2, y: paddleY, text: '+10 CLEAN', color: '#34d399', life: 1 });
+            }
+            scoreEl.textContent = String(score);
+            cleanedEl.textContent = String(cleaned);
+            hpEl.textContent = `${hp}%`;
+            drops.splice(i, 1);
+            continue;
+          }
+          if (d.y > c.height + 24) {
+            if (!d.isHazard) {
+              hp = Math.max(0, hp - 5);
+              hpEl.textContent = `${hp}%`;
+            }
+            drops.splice(i, 1);
+          }
+        }
+      }
+
+      // Draw falling tokens
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      drops.forEach((d) => {
+        ctx.fillStyle = d.isHazard ? 'rgba(244, 63, 94, 0.25)' : 'rgba(16, 185, 129, 0.22)';
+        ctx.strokeStyle = d.isHazard ? '#fb7185' : '#22d3ee';
+        ctx.beginPath();
+        ctx.roundRect(d.x, d.y, d.w, 22, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = d.isHazard ? '#fecdd3' : '#ecfeff';
+        ctx.fillText(d.label, d.x + d.w / 2, d.y + 11);
+      });
+
+      // Draw paddle
+      const grad = ctx.createLinearGradient(paddleX, 0, paddleX + paddleW, 0);
+      grad.addColorStop(0, '#10b981');
+      grad.addColorStop(1, '#22d3ee');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(paddleX, c.height - 26, paddleW, paddleH, 7);
+      ctx.fill();
+      ctx.fillStyle = '#04120e';
+      ctx.font = '800 9.5px "JetBrains Mono", monospace';
+      ctx.fillText('M_QUERY_FILTER', paddleX + paddleW / 2, c.height - 19);
+
+      // Draw bursts
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.y -= 1.1;
+        b.life -= 0.035;
+        if (b.life <= 0) {
+          bursts.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = b.life;
+        ctx.fillStyle = b.color;
+        ctx.font = '800 11px "JetBrains Mono", monospace';
+        ctx.fillText(b.text, b.x, b.y);
+        ctx.globalAlpha = 1;
+      }
+    };
+    rafId = requestAnimationFrame(loop);
+
+    arcadeCleanup = () => {
+      cancelAnimationFrame(rafId);
+      c.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   } else {
     if (!skylineCache) {
       try {
@@ -912,6 +1137,11 @@ window.addEventListener('resize', () => {
 const clock = new THREE.Clock();
 let prevT = 0;
 let orbitPhase = 0;
+let coreBoopPulse = 0;
+let shockwaveForce = 0;
+let gravityMode = false;
+let prismParty = false;
+const gravityWorld = new THREE.Vector3();
 
 function animate() {
   requestAnimationFrame(animate);
@@ -919,13 +1149,27 @@ function animate() {
   const dt = Math.min(0.05, t - prevT);
   prevT = t;
 
+  coreBoopPulse = Math.max(0, coreBoopPulse - dt * 1.4);
+  shockwaveForce = Math.max(0, shockwaveForce - dt * 2.2);
+
+  if (prismParty) {
+    holoUniforms.uColorA.value.setHSL((t * 0.18) % 1, 0.85, 0.56);
+    holoUniforms.uColorB.value.setHSL((t * 0.18 + 0.42) % 1, 0.9, 0.62);
+    holoWire.material.color.setHSL((t * 0.22 + 0.2) % 1, 0.85, 0.65);
+  }
+
+  const coreScale = 1 + Math.sin(t * 28) * coreBoopPulse * 0.22;
+  holoSphere.scale.setScalar(coreScale);
+  holoWire.scale.setScalar(1 + Math.cos(t * 24) * coreBoopPulse * 0.16);
+
   holoUniforms.uTime.value = t;
-  holoSphere.rotation.y = t * 0.28;
-  holoWire.rotation.y = -t * 0.2;
+  holoSphere.rotation.y = t * (prismParty ? 0.85 : 0.28);
+  holoWire.rotation.y = -t * (prismParty ? 0.72 : 0.2);
   holoWire.rotation.x = Math.sin(t * 0.35) * 0.25;
-  gimbalRings[0].rotation.z = t * 0.55;
-  gimbalRings[1].rotation.x = -0.7 + t * 0.45;
-  gimbalRings[2].rotation.y = -0.4 + t * 0.65;
+  const ringMult = prismParty ? 3.1 : 1.0;
+  gimbalRings[0].rotation.z = t * 0.55 * ringMult;
+  gimbalRings[1].rotation.x = -0.7 + t * 0.45 * ringMult;
+  gimbalRings[2].rotation.y = -0.4 + t * 0.65 * ringMult;
 
   // Dynamic Terrain Wave
   for (let i = 0; i < terrainAttr.count; i++) {
@@ -935,16 +1179,47 @@ function animate() {
   }
   terrainAttr.needsUpdate = true;
 
-  // Morph 2,400 Particles smoothly toward activeFormation
+  // Morph 2,400 Particles + Shockwave Blast + Cursor Gravity Well
   const targetArr = formations[activeFormation];
   const posArr = particleGeo.attributes.position.array;
   const lerpRate = Math.min(1, dt * 2.8);
-  for (let i = 0; i < P_COUNT * 3; i++) {
-    posArr[i] += (targetArr[i] - posArr[i]) * lerpRate;
+  if (gravityMode) {
+    gravityWorld.set(pointer.x * 8.5, pointer.y * 5.2, 0).applyQuaternion(camera.quaternion);
+  }
+  for (let i = 0; i < P_COUNT; i++) {
+    const i3 = i * 3;
+    let px = posArr[i3] + (targetArr[i3] - posArr[i3]) * lerpRate;
+    let py = posArr[i3 + 1] + (targetArr[i3 + 1] - posArr[i3 + 1]) * lerpRate;
+    let pz = posArr[i3 + 2] + (targetArr[i3 + 2] - posArr[i3 + 2]) * lerpRate;
+
+    if (shockwaveForce > 0.01) {
+      const len = Math.hypot(px, py, pz) || 1;
+      const blast = shockwaveForce * 0.55;
+      px += (px / len) * blast;
+      py += (py / len) * blast;
+      pz += (pz / len) * blast;
+    }
+
+    if (gravityMode) {
+      const dx = gravityWorld.x - px;
+      const dy = gravityWorld.y - py;
+      const dz = gravityWorld.z - pz;
+      const distSq = dx * dx + dy * dy + dz * dz + 0.5;
+      if (distSq < 42) {
+        const pull = (1 - distSq / 42) * dt * 6.5;
+        px += (dx - dz * 0.35) * pull;
+        py += dy * pull;
+        pz += (dz + dx * 0.35) * pull;
+      }
+    }
+
+    posArr[i3] = px;
+    posArr[i3 + 1] = py;
+    posArr[i3 + 2] = pz;
   }
   particleGeo.attributes.position.needsUpdate = true;
-  morphCloud.rotation.y = t * 0.08;
-  constellationGroup.rotation.y = -t * 0.05;
+  morphCloud.rotation.y = t * (prismParty ? 0.24 : 0.08);
+  constellationGroup.rotation.y = -t * (prismParty ? 0.16 : 0.05);
 
   // Orbit & bob monoliths
   orbitPhase += (freeOrbitMode ? 0.08 : 0.04) * dt;
@@ -1029,6 +1304,14 @@ const THEME_PALETTES = {
 };
 
 function applyHologramTheme(themeKey) {
+  if (typeof prismParty !== 'undefined' && prismParty) {
+    prismParty = false;
+    const pb = document.getElementById('orbit-prism-btn');
+    if (pb) {
+      pb.textContent = '🌈 Prism: OFF';
+      pb.classList.remove('btn-active-pill');
+    }
+  }
   const palette = THEME_PALETTES[themeKey] || THEME_PALETTES.emerald;
   if (themeKey === 'emerald') {
     delete document.body.dataset.theme;
@@ -1137,6 +1420,28 @@ function answerRecruiterQuery(rawQuery) {
   if (q === 'sql' || q === 'sandbox') {
     navigateToWarRoom('sql');
     return 'Opening <strong>War-Room OS // Live SQL Sandbox</strong> so you can execute DuckDB & BigQuery queries live.';
+  }
+  if (q === 'arcade' || q === 'game' || q === 'play') {
+    navigateToWarRoom('arcade');
+    return 'Booted <strong>06 // 🎮 Dirty-Data Arcade</strong>! Steer the PowerQuery M paddle to zap <code>NULL</code> &amp; <code>#REF!</code> rows before they hit the boardroom.';
+  }
+  if (q === 'party' || q === 'prism' || q === 'disco') {
+    closeAiModal();
+    setFreeOrbit(true);
+    setPrismParty(true);
+    triggerShockwave('🌈 PRISM PARTY MODE ACTIVATED! 64 stars in rainbow overdrive.');
+    return 'Activated <strong>🌈 Prism Party Overdrive</strong> inside 3D Orbit!';
+  }
+  if (q === 'shockwave' || q === 'boom' || q === 'boop') {
+    closeAiModal();
+    triggerShockwave();
+    return 'Fired radial shockwave across <strong>2,400 GPU particles</strong>!';
+  }
+  if (q.includes('chai') || q.includes('coffee') || q.includes('fuel')) {
+    return '<strong>Fuel Telemetry:</strong> 99.4% Filter Coffee &amp; Masala Chai · 0.6% pure stubbornness debugging Power Query circular refs · 0% hardcoded VLOOKUPs.';
+  }
+  if (q.includes('roast') || q.includes('joke') || q.includes('fun')) {
+    return '<strong>Analyst Self-Roast:</strong> Writes automated <code>pytest</code> &amp; <code>dbt</code> reconciliation gates because trusting raw corporate Excel files is an extreme sport. Also boops his own 3D hologram sphere for dopamine.';
   }
   if (q === 'alm' || q === 'nim') {
     navigateToWarRoom('alm');
@@ -1254,4 +1559,98 @@ document.querySelectorAll('.ai-chip').forEach((chip) => {
     const reply = answerRecruiterQuery(q);
     setTimeout(() => appendAiMessage('bot', reply), 120);
   });
+});
+
+
+// =========================================================================
+// 10. 3D REACTOR PHYSICS, CORE BOOP, GRAVITY WELL & KONAMI OVERDRIVE
+// =========================================================================
+const coreToast = document.getElementById('core-toast');
+const coreQuips = [
+  '⚡ BOOP! 99.9% clean rows, 0.1% pure masala chai.',
+  '⚡ SELECT joy FROM career WHERE candidate = "Pritam";',
+  '⚡ Careful — you just scattered 2,400 GPU particles!',
+  '⚡ 0 NULLs detected in this Fresnel shader sphere.',
+  '⚡ Fun fact: Try War-Room Tab 06 to zap dirty CSV bugs!',
+];
+let toastTimer = null;
+
+function showCoreToast(message) {
+  if (!coreToast) return;
+  coreToast.textContent = message;
+  coreToast.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => coreToast.classList.add('hidden'), 2800);
+}
+
+function triggerShockwave(customMsg) {
+  shockwaveForce = 1.65;
+  coreBoopPulse = 1.0;
+  playCyberTone(220, 0.14);
+  setTimeout(() => playCyberTone(660, 0.08), 55);
+  const msg = customMsg || coreQuips[Math.floor(Math.random() * coreQuips.length)];
+  showCoreToast(msg);
+}
+
+const gravityBtn = document.getElementById('orbit-gravity-btn');
+const prismBtn = document.getElementById('orbit-prism-btn');
+
+function setPrismParty(on) {
+  prismParty = on;
+  if (prismBtn) {
+    prismBtn.textContent = on ? '🌈 Prism: ON' : '🌈 Prism: OFF';
+    prismBtn.classList.toggle('btn-active-pill', on);
+  }
+  if (!on) {
+    const activeTheme = document.body.dataset.theme || 'emerald';
+    applyHologramTheme(activeTheme);
+  }
+}
+
+document.getElementById('orbit-shockwave-btn')?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  triggerShockwave();
+});
+
+gravityBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  gravityMode = !gravityMode;
+  gravityBtn.textContent = gravityMode ? '🌀 Gravity: ON' : '🌀 Gravity: OFF';
+  gravityBtn.classList.toggle('btn-active-pill', gravityMode);
+  playCyberTone(gravityMode ? 720 : 420, 0.07);
+  showCoreToast(gravityMode ? '🌀 Cursor 3D Gravity Well ON — sweep mouse across particles!' : '🌀 Gravity Well OFF — particles snapping back to geometry.');
+});
+
+prismBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setPrismParty(!prismParty);
+  playCyberTone(prismParty ? 860 : 440, 0.09);
+  if (prismParty) showCoreToast('🌈 Prism Spectrum Overdrive ENGAGED!');
+});
+
+// Spacebar Shockwave + Konami Code Easter Egg (↑↑↓↓←→←→BA)
+const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+let konamiIdx = 0;
+
+window.addEventListener('keydown', (e) => {
+  const tag = document.activeElement?.tagName;
+  const typing = tag === 'INPUT' || tag === 'TEXTAREA';
+
+  if (!typing && e.code === 'Space' && freeOrbitMode) {
+    e.preventDefault();
+    triggerShockwave();
+  }
+
+  const keyNorm = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (keyNorm === KONAMI[konamiIdx]) {
+    konamiIdx += 1;
+    if (konamiIdx === KONAMI.length) {
+      konamiIdx = 0;
+      setFreeOrbit(true);
+      setPrismParty(true);
+      triggerShockwave('🕹️ KONAMI OVERDRIVE UNLOCKED: 64-STAR PRISM MODE!');
+    }
+  } else {
+    konamiIdx = keyNorm === KONAMI[0] ? 1 : 0;
+  }
 });
