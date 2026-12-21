@@ -140,13 +140,12 @@ export function initOmniverseShadersPhysics(obs) {
   // 3. Catmull-Rom Energy Conduits Linking Flagships + Animated Data Packet Beads + Reynolds Boids
   const conduitGroup = new THREE.Group();
   const conduitPackets = [];
-  if (monolithNodes && monolithNodes.length >= 2) {
-    const pts = monolithNodes.map((n) => {
-      const p = new THREE.Vector3();
-      (n.group || n.mesh)?.getWorldPosition(p);
-      return p.add(new THREE.Vector3(0, 1.8, 0));
+  if (monolithNodes && monolithNodes.length >= 3) {
+    const pts = monolithNodes.map((n, i) => {
+      const ang = typeof n.baseAngle === 'number' ? n.baseAngle : (i / monolithNodes.length) * Math.PI * 2;
+      const rad = 6.2;
+      return new THREE.Vector3(Math.cos(ang) * rad, 1.8 + (i % 2) * 0.4, Math.sin(ang) * rad);
     });
-    pts.push(pts[0].clone());
     const curve = new THREE.CatmullRomCurve3(pts, true);
     const tube = new THREE.Mesh(
       new THREE.TubeGeometry(curve, 96, 0.025, 6, true),
