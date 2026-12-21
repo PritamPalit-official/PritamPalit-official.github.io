@@ -1158,8 +1158,26 @@ body.free-orbit #scene-canvas:active {
     grid-template-columns: repeat(2, 1fr);
   }
   .floating-dock {
+    left: 10px;
+    right: 10px;
+    transform: none;
     max-width: calc(100vw - 20px);
+    width: auto;
+    justify-content: space-between;
     overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 5px;
+    gap: 1px;
+  }
+  .floating-dock::-webkit-scrollbar {
+    display: none;
+  }
+  .dock-item {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 4px 3px;
+    font-size: 0.54rem;
+    letter-spacing: -0.025em;
   }
 }
 
@@ -1879,11 +1897,160 @@ body.cinema-letterbox::before { top: 0; }
 body.cinema-letterbox::after { bottom: 0; }
 
 @media print {
-  #scene-canvas, .top-nav, .floating-dock, .godmode-strip, .chapter-rail, #orbit-hud, #flight-canopy {
+  #scene-canvas, .top-nav, .floating-dock, .godmode-strip, .chapter-rail, #orbit-hud, #flight-canopy, #obs-kelvin-overlay, #obs-reading-ruler {
     display: none !important;
   }
   body {
     background: #ffffff !important;
     color: #0f172a !important;
+  }
+}
+
+/* =========================================================================
+   REALM 92-100: ANTI-AI EDITORIAL CRAFT, DAYLIGHT PARCHMENT, ZEN & SECTOR RAILS
+   ========================================================================= */
+.kpi-val, .wr-kpi strong, .sql-editor, table, td, th, .deck-indicator, #flight-bearing, #flight-range-readout {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-title, .section-header h2, .story-card h3 {
+  text-wrap: balance;
+}
+
+.chapter {
+  scroll-margin-top: 76px;
+}
+
+.hero-content {
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 35% 45%, rgba(6, 10, 18, 0.72), rgba(6, 10, 18, 0.28) 72%, transparent);
+}
+
+html[data-daylight="true"] .hero-content {
+  background: radial-gradient(ellipse at 35% 45%, rgba(245, 242, 235, 0.86), rgba(245, 242, 235, 0.45) 72%, transparent);
+}
+
+.wr-sector-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wr-tab-hidden {
+  display: none !important;
+}
+
+html[data-daylight="true"] body,
+html[data-daylight="true"] {
+  background: #f5f2eb !important;
+  color: #181a1f !important;
+}
+
+html[data-daylight="true"] .glass-surface {
+  background: rgba(255, 253, 248, 0.9) !important;
+  border-color: rgba(24, 26, 31, 0.16) !important;
+  color: #181a1f !important;
+}
+
+html[data-daylight="true"] .story-card li,
+html[data-daylight="true"] .story-card p,
+html[data-daylight="true"] .section-header p,
+html[data-daylight="true"] .hero-lead,
+html[data-daylight="true"] .dock-item,
+html[data-daylight="true"] .nav-links a,
+html[data-daylight="true"] .brand {
+  color: #1e293b !important;
+}
+
+html[data-daylight="true"] .hero-lead strong {
+  color: #0f172a !important;
+}
+
+html[data-daylight="true"] .hero-eyebrow {
+  background: rgba(15, 118, 110, 0.1) !important;
+  border-color: rgba(15, 118, 110, 0.32) !important;
+  color: #0f766e !important;
+}
+
+html[data-daylight="true"] .btn-ghost {
+  background: rgba(255, 253, 248, 0.92) !important;
+  border: 1px solid rgba(24, 26, 31, 0.22) !important;
+  color: #1e293b !important;
+}
+
+html[data-daylight="true"] .kpi-glass {
+  background: rgba(255, 253, 248, 0.94) !important;
+  border-color: rgba(24, 26, 31, 0.18) !important;
+}
+html[data-daylight="true"] .kpi-val {
+  color: #0f766e !important;
+}
+html[data-daylight="true"] .kpi-lbl {
+  color: #334155 !important;
+}
+html[data-daylight="true"] .btn-outline {
+  color: #0369a1 !important;
+  border-color: rgba(3, 105, 161, 0.45) !important;
+  background: rgba(3, 105, 161, 0.08) !important;
+}
+html[data-daylight="true"] .btn-amber {
+  color: #92400e !important;
+  border-color: rgba(146, 64, 14, 0.45) !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+}
+html[data-daylight="true"] .btn-emerald {
+  color: #ffffff !important;
+  background: #0f766e !important;
+}
+html[data-daylight="true"] .wr-tab {
+  color: #334155 !important;
+  background: rgba(235, 230, 220, 0.9) !important;
+  border-color: rgba(24, 26, 31, 0.16) !important;
+}
+html[data-daylight="true"] .wr-tab.active {
+  color: #ffffff !important;
+  background: #0f766e !important;
+}
+html[data-daylight="true"] .gm-select {
+  background: #ffffff !important;
+  color: #181a1f !important;
+  border-color: rgba(24, 26, 31, 0.22) !important;
+}
+
+html[data-daylight="true"] .wr-panel,
+html[data-daylight="true"] .wr-kpi {
+  background: rgba(241, 237, 228, 0.88) !important;
+  border-color: rgba(24, 26, 31, 0.14) !important;
+  color: #181a1f !important;
+}
+
+html[data-daylight="true"] .sql-editor {
+  background: #181a1f !important;
+  color: #e2e8f0 !important;
+}
+
+html.obs-oled-soft body {
+  filter: contrast(0.92) brightness(0.94);
+}
+
+html.obs-zen-mode .telemetry-hud,
+html.obs-zen-mode .chapter-rail,
+html.obs-zen-mode .godmode-strip {
+  opacity: 0.16 !important;
+  transition: opacity 0.25s ease;
+}
+
+html.obs-zen-mode .godmode-strip:hover,
+html.obs-zen-mode .chapter-rail:hover {
+  opacity: 1 !important;
+}
+
+@media (forced-colors: active) {
+  .glass-surface, .btn, .wr-tab, .wr-kpi {
+    border: 1px solid CanvasText !important;
   }
 }

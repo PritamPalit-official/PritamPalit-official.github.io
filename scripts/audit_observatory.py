@@ -1,0 +1,79 @@
+"""
+Static Integrity, Security Hygiene & Precache Verification for Observatory 1.0 (v17).
+Checks JSON manifests, HTML duplicate IDs, sw.js disk asset reconciliation,
+external anchor security, and forbidden eval/Function patterns across JS modules.
+"""
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def main() -> int:
+    errors = []
+
+    # 1. JSON manifests
+    for rel in ['manifest.json', 'data/repos_catalog.json', 'data/contributions_3d.json']:
+        p = ROOT / rel
+        if not p.exists():
+            errors.append(f'Missing JSON file: {rel}')
+        else:
+            try:
+                json.loads(p.read_text(encoding='utf-8'))
+            except Exception as exc:
+                errors.append(f'Invalid JSON in {rel}: {exc}')
+
+    # 2. Required root markers & assets
+    for req in ['.nojekyll', '404.html', 'assets/favicon.svg', 'assets/Pritam_Palit_Resume.pdf']:
+        if not (ROOT / req).exists():
+            errors.append(f'Missing required asset: {req}')
+
+    # 3. Duplicate ID check & tab uniqueness in index.html
+    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    ids = re.findall(r'\bid="([^"]+)"', html)
+    dups = [k for k, v in Counter(ids).items() if v > 1]
+    if dups:
+        errors.append(f'Duplicate HTML IDs: {dups}')
+
+    wr_tabs = re.findall(r'data-wr="([^"]+)"', html)
+    if len(wr_tabs) != 53 or len(set(wr_tabs)) != 53:
+        errors.append(f'Expected 53 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
+
+    # 4. External target="_blank" links missing rel noopener/noreferrer
+    for m in re.finditer(r'<a\b[^>]*target="_blank"[^>]*>', html):
+        tag = m.group(0)
+        if 'noopener' not in tag and 'noreferrer' not in tag:
+            errors.append(f'Insecure target=_blank anchor missing rel guard: {tag[:80]}')
+
+    # 5. Verify sw.js CORE_ASSETS resolve on disk
+    sw_text = (ROOT / 'sw.js').read_text(encoding='utf-8')
+    block = re.search(r'CORE_ASSETS\s*=\s*\[(.*?)\]', sw_text, re.S)
+    if not block:
+        errors.append('Could not locate CORE_ASSETS in sw.js')
+    else:
+        for asset in re.findall(r"'([^']+)'", block.group(1)):
+            clean = asset.split('?')[0].lstrip('./')
+            if clean == '':
+                clean = 'index.html'
+            if not (ROOT / clean).exists():
+                errors.append(f'sw.js precache asset missing on disk: {asset}')
+
+    # 6. Check JS modules for forbidden eval/new Function or unguarded innerHTML of user script
+    for js_file in sorted((ROOT / 'js').glob('ascension_*.js')):
+        src = js_file.read_text(encoding='utf-8')
+        if re.search(r'\beval\s*\(|new\s+Function\s*\(', src):
+            errors.append(f'Forbidden eval/Function found in {js_file.name}')
+
+    print(f'HTML_IDS={len(ids)} DUPS={len(dups)} WR_TABS={len(wr_tabs)} ERRORS={len(errors)}')
+    if errors:
+        for err in errors:
+            print('ERR:', err)
+        return 1
+    print('ALL STATIC INTEGRITY & PRECACHE CHECKS PASSED')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

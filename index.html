@@ -45,7 +45,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Pritam Palit","jobTitle":"Analytics Engineer & BI Architect","url":"https://pritampalit-official.github.io/","sameAs":["https://github.com/PritamPalit-official","https://www.linkedin.com/in/pritam-palit-77b2071b4/","https://public.tableau.com/app/profile/pritam.palit/vizzes"]}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=16" />
+  <link rel="stylesheet" href="./styles.css?v=17" />
   <script type="importmap">
     {
       "imports": {
@@ -90,6 +90,7 @@
         <button class="theme-dot active" data-theme="emerald" title="Emerald Core" type="button"></button>
         <button class="theme-dot" data-theme="violet" title="Cyber Violet" type="button"></button>
         <button class="theme-dot" data-theme="amber" title="Solar Gold" type="button"></button>
+        <button id="daylight-toggle-btn" class="btn btn-ghost btn-sm" type="button" title="Toggle Archival Daylight Parchment" style="padding:3px 8px;font-size:0.7rem">☀ Daylight</button>
       </div>
       <button id="toggle-audio-btn" class="btn btn-ghost btn-sm" type="button" title="Toggle Tactile Sci-Fi Audio">🔇 Audio</button>
       <button id="open-ai-btn" class="btn btn-outline btn-sm" type="button" title="Ask Pritam.AI Terminal (Ctrl+J)">Ask AI ⌘J</button>
@@ -351,6 +352,32 @@
           <button class="wr-tab" data-wr="geospatial" type="button">25 // H3 Geo &amp; Isochrones</button>
           <button class="wr-tab" data-wr="nlpmicroscope" type="button">26 // NLP BPE &amp; BM25</button>
           <button class="wr-tab" data-wr="privacylabs" type="button">27 // DP Noise &amp; Merkle</button>
+          <button class="wr-tab" data-wr="verletcloth" type="button">28 // Verlet Cloth &amp; Biome</button>
+          <button class="wr-tab" data-wr="nbodyorbit" type="button">29 // N-Body &amp; HRTF</button>
+          <button class="wr-tab" data-wr="columnarvm" type="button">30 // Vectorized Columnar VM</button>
+          <button class="wr-tab" data-wr="raftcluster" type="button">31 // Raft Consensus</button>
+          <button class="wr-tab" data-wr="btreelsm" type="button">32 // LSM &amp; Bloom Index</button>
+          <button class="wr-tab" data-wr="graphgnn" type="button">33 // GNN &amp; PageRank</button>
+          <button class="wr-tab" data-wr="attentionviz" type="button">34 // Attention &amp; KV-Cache</button>
+          <button class="wr-tab" data-wr="diffusionlab" type="button">35 // Diffusion Trajectory</button>
+          <button class="wr-tab" data-wr="rlgridworld" type="button">36 // RL Bellman Grid</button>
+          <button class="wr-tab" data-wr="survivalstudio" type="button">37 // Survival KM &amp; Cliff</button>
+          <button class="wr-tab" data-wr="conformalcal" type="button">38 // Conformal &amp; ECE</button>
+          <button class="wr-tab" data-wr="banditarena" type="button">39 // Thompson Bandits</button>
+          <button class="wr-tab" data-wr="supplychain" type="button">40 // Supply Chain Bullwhip</button>
+          <button class="wr-tab" data-wr="orderbook" type="button">41 // Limit Order Book</button>
+          <button class="wr-tab" data-wr="creditrisk" type="button">42 // Credit WOE/KS &amp; EL</button>
+          <button class="wr-tab" data-wr="actuarial" type="button">43 // Actuarial BF &amp; ODP</button>
+          <button class="wr-tab" data-wr="energygrid" type="button">44 // Energy Duck &amp; OPF</button>
+          <button class="wr-tab" data-wr="maritimerouting" type="button">45 // AIS A* &amp; Kalman</button>
+          <button class="wr-tab" data-wr="processmining" type="button">46 // DFG Process Mining</button>
+          <button class="wr-tab" data-wr="schemamesh" type="button">47 // Schema &amp; Data Mesh</button>
+          <button class="wr-tab" data-wr="ocrnormalizer" type="button">48 // OCR Table Rescue</button>
+          <button class="wr-tab" data-wr="regexpii" type="button">49 // Regex NFA &amp; PII</button>
+          <button class="wr-tab" data-wr="binarylab" type="button">50 // Binary Varint &amp; CRC</button>
+          <button class="wr-tab" data-wr="webrtcp2p" type="button">51 // P2P &amp; Boss Arcade v4</button>
+          <button class="wr-tab" data-wr="trustcrypto" type="button">52 // Merkle, Worker &amp; ARIA</button>
+          <button class="wr-tab" data-wr="codex" type="button">53 // 10,000 Sovereign Codex</button>
         </div>
         <div id="warroom-stage" class="warroom-stage"></div>
       </div>
@@ -652,7 +679,7 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=16"></script>
+  <script type="module" src="./app.js?v=17"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

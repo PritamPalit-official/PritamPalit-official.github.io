@@ -689,6 +689,8 @@ document.querySelectorAll('.filter-chip').forEach((chip) => {
 });
 
 function focusCatalogSearch() {
+  const om = document.getElementById('omnibar-modal');
+  if (om) return;
   document.getElementById('chapter-galaxy').scrollIntoView({ behavior: 'smooth' });
   setTimeout(() => catalogSearch.focus(), 420);
 }
@@ -801,19 +803,38 @@ queueMicrotask(async () => {
       { initUltimatumWebGPUDirector },
       { initUltimatumWarRoomDeep },
       { initUltimatumVerticalLabs },
-      { initUltimatumSwarmStorageFed }
+      { initUltimatumSwarmStorageFed },
+      { runAllWarRoomCleanups },
+      { initAscensionShadersPhysics },
+      { initAscensionComputeCore },
+      { initAscensionMLScience },
+      { initAscensionVerticalsBiz },
+      { initAscensionVerticalsOps },
+      { initAscensionDataEngArcade },
+      { initAscensionInfraTrust },
+      { initAscensionSovereignCodex }
     ] = await Promise.all([
-      import('./js/godmode_shaders_flight.js?v=16'),
-      import('./js/godmode_skyline_ml.js?v=16'),
-      import('./js/godmode_ai_audio_recruiter.js?v=16'),
-      import('./js/omniverse_shaders_physics.js?v=16'),
-      import('./js/omniverse_labs_arcade.js?v=16'),
-      import('./js/omniverse_studio_a11y.js?v=16'),
-      import('./js/ultimatum_webgpu_director.js?v=16'),
-      import('./js/ultimatum_warroom_deep.js?v=16'),
-      import('./js/ultimatum_labs_verticals.js?v=16'),
-      import('./js/ultimatum_swarm_storage_fed.js?v=16')
+      import('./js/godmode_shaders_flight.js?v=17'),
+      import('./js/godmode_skyline_ml.js?v=17'),
+      import('./js/godmode_ai_audio_recruiter.js?v=17'),
+      import('./js/omniverse_shaders_physics.js?v=17'),
+      import('./js/omniverse_labs_arcade.js?v=17'),
+      import('./js/omniverse_studio_a11y.js?v=17'),
+      import('./js/ultimatum_webgpu_director.js?v=17'),
+      import('./js/ultimatum_warroom_deep.js?v=17'),
+      import('./js/ultimatum_labs_verticals.js?v=17'),
+      import('./js/ultimatum_swarm_storage_fed.js?v=17'),
+      import('./js/ascension_shared.js?v=17'),
+      import('./js/ascension_shaders_physics.js?v=17'),
+      import('./js/ascension_compute_core.js?v=17'),
+      import('./js/ascension_ml_science.js?v=17'),
+      import('./js/ascension_verticals_biz.js?v=17'),
+      import('./js/ascension_verticals_ops.js?v=17'),
+      import('./js/ascension_data_eng_arcade.js?v=17'),
+      import('./js/ascension_infra_trust.js?v=17'),
+      import('./js/ascension_sovereign_codex.js?v=17')
     ]);
+    obs.__runWarRoomCleanups = runAllWarRoomCleanups;
     initShadersAndFlight(obs);
     initSkylineAndML(obs);
     initAIAudioRecruiter(obs);
@@ -824,6 +845,20 @@ queueMicrotask(async () => {
     initUltimatumWarRoomDeep(obs);
     initUltimatumVerticalLabs(obs);
     initUltimatumSwarmStorageFed(obs);
+    initAscensionShadersPhysics(obs);
+    initAscensionComputeCore(obs);
+    initAscensionMLScience(obs);
+    initAscensionVerticalsBiz(obs);
+    initAscensionVerticalsOps(obs);
+    initAscensionDataEngArcade(obs);
+    initAscensionInfraTrust(obs);
+    initAscensionSovereignCodex(obs);
+
+    document.getElementById('daylight-toggle-btn')?.addEventListener('click', (e) => {
+      const nextDay = document.documentElement.getAttribute('data-daylight') !== 'true';
+      obs.ascensionBiome?.setDaylight?.(nextDay);
+      e.currentTarget.textContent = nextDay ? '☾ Obsidian' : '☀ Daylight';
+    });
     if (window.__OBS_BOOT?.warroom) {
       const targetTab = document.querySelector(`.wr-tab[data-wr="${window.__OBS_BOOT.warroom}"]`);
       targetTab?.click();
@@ -837,6 +872,13 @@ async function renderWarRoom(tab) {
   if (arcadeCleanup) {
     arcadeCleanup();
     arcadeCleanup = null;
+  }
+  window.__OBS?.__runWarRoomCleanups?.();
+  if (Array.isArray(window.__OBS?.warRoomHandlers)) {
+    for (const handler of window.__OBS.warRoomHandlers) {
+      const handledAsc = await handler(tab, warroomStage);
+      if (handledAsc) return;
+    }
   }
   if (window.__OBS?.ultimatumWarRoom1) {
     const handled3 = await window.__OBS.ultimatumWarRoom1(tab, warroomStage);
