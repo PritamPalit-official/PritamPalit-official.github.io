@@ -311,8 +311,8 @@ export function initOmniverseShadersPhysics(obs) {
 
   function frameTick(now) {
     requestAnimationFrame(frameTick);
-    const rawDt = Math.min(80, now - lastNow);
-    lastNow = now;
+    const rawDt = Math.max(0, Math.min(80, now - lastNow));
+    lastNow = Math.max(lastNow, now);
     smoothedFt += (rawDt - smoothedFt) * 0.08;
 
     // Gentle PID DPR tuning
@@ -323,11 +323,11 @@ export function initOmniverseShadersPhysics(obs) {
     if (lensPass) lensPass.uniforms.uTime.value = now * 0.001;
 
     if (!freezeTime) {
-      const dt = Math.min(0.05, rawDt * 0.001);
+      const dt = Math.max(0, Math.min(0.05, rawDt * 0.001));
       // Animate Conduit Packets
       conduitPackets.forEach((p) => {
-        p.phase = (p.phase + dt * 0.14) % 1;
-        p.curve.getPointAt(p.phase, p.mesh.position);
+        p.phase = ((p.phase + dt * 0.14) % 1 + 1) % 1;
+        p.curve.getPointAt(Math.max(0, Math.min(0.9999, p.phase)), p.mesh.position);
       });
 
       // Animate Boids Swarm
@@ -356,8 +356,8 @@ export function initOmniverseShadersPhysics(obs) {
 
     // Autopilot Spline Camera Tour
     if (autopilot && obs.isFreeOrbit?.()) {
-      autopilotT = (autopilotT + 0.0012) % 1;
-      const pos = tourCurve.getPointAt(autopilotT);
+      autopilotT = ((autopilotT + 0.0012) % 1 + 1) % 1;
+      const pos = tourCurve.getPointAt(Math.max(0, Math.min(0.9999, autopilotT)));
       camera.position.lerp(pos, 0.08);
       if (controls) controls.target.lerp(new THREE.Vector3(0, 0.4, 0), 0.1);
       if (autopilotBanner) {

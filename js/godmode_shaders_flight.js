@@ -380,8 +380,8 @@ export function initShadersAndFlight(obs) {
   let lastT = performance.now();
   function tickFlightAndShaders(now) {
     requestAnimationFrame(tickFlightAndShaders);
-    const dt = Math.min(0.05, (now - lastT) / 1000);
-    lastT = now;
+    const dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000));
+    lastT = Math.max(lastT, now);
     const t = now * 0.001;
 
     // Spin 4D Tesseract & Dipole Rings
