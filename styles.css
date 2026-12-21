@@ -1759,3 +1759,85 @@ body.swiss-grid-on::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================================
+   OMNIVERSE PHASE II (1501-3000) AVIONICS, GHOST HUD & A11Y STYLES
+   ========================================================================= */
+.monolith-brackets {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  pointer-events: none;
+}
+.omni-bracket {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  background: rgba(3, 7, 15, 0.8);
+  color: #ecfeff;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+.omni-bracket span { color: var(--emerald); font-weight: 700; }
+
+.autopilot-caption {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 42;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--cyan);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: #ecfeff;
+}
+
+.flight-horizon-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+body.hud-ghost-mode .top-nav,
+body.hud-ghost-mode .floating-dock,
+body.hud-ghost-mode .godmode-strip,
+body.hud-ghost-mode .chapter-rail,
+body.hud-ghost-mode .page-flow {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.a11y-dyslexia {
+  letter-spacing: 0.04em;
+  line-height: 1.75;
+}
+body.a11y-eink,
+body.a11y-eink body {
+  background: #000000 !important;
+  color: #ffffff !important;
+  --emerald: #ffffff;
+  --cyan: #e2e8f0;
+  --glass: #0a0a0a;
+  --glass-strong: #000000;
+}
+body.a11y-static * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media print {
+  #scene-canvas, .top-nav, .floating-dock, .godmode-strip, .chapter-rail, #orbit-hud, #flight-canopy {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

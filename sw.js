@@ -1,13 +1,16 @@
-const CACHE_NAME = 'pritam-observatory-godmode-v10';
+const CACHE_NAME = 'pritam-observatory-omniverse-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=10',
-  './app.js?v=10',
+  './styles.css?v=11',
+  './app.js?v=11',
   './js/prepaint.js',
-  './js/godmode_shaders_flight.js?v=10',
-  './js/godmode_skyline_ml.js?v=10',
-  './js/godmode_ai_audio_recruiter.js?v=10',
+  './js/godmode_shaders_flight.js?v=11',
+  './js/godmode_skyline_ml.js?v=11',
+  './js/godmode_ai_audio_recruiter.js?v=11',
+  './js/omniverse_shaders_physics.js?v=11',
+  './js/omniverse_labs_arcade.js?v=11',
+  './js/omniverse_studio_a11y.js?v=11',
   './data/repos_catalog.json',
   './data/contributions_3d.json',
   './assets/favicon.svg',
@@ -28,7 +31,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  // Network-first so GitHub Pages updates propagate immediately, offline falls back to cache
   event.respondWith(
     fetch(event.request)
       .then((res) => {

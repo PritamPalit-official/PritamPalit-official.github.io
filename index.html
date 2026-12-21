@@ -42,7 +42,10 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="search" type="application/opensearchdescription+xml" title="Pritam 3D Observatory" href="./opensearch.xml" />
   <script src="./js/prepaint.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=10" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Pritam Palit","jobTitle":"Analytics Engineer & BI Architect","url":"https://pritampalit-official.github.io/","sameAs":["https://github.com/PritamPalit-official","https://www.linkedin.com/in/pritam-palit-77b2071b4/","https://public.tableau.com/app/profile/pritam.palit/vizzes"]}
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=11" />
   <script type="importmap">
     {
       "imports": {
@@ -114,22 +117,36 @@
       <button id="orbit-prism-btn" class="btn btn-ghost btn-sm" type="button" title="Prism Rainbow Overdrive">🌈 Prism: OFF</button>
       <button id="flight-mode-btn" class="btn btn-outline btn-sm" type="button" title="WASD + Shift Warp Flight">🛸 Flight Mode</button>
       <button id="cad-mode-btn" class="btn btn-ghost btn-sm" type="button" title="Top-Down CAD Wireframe (Q)">📐 CAD Lock</button>
+      <button id="autopilot-btn" class="btn btn-outline btn-sm" type="button" title="Cinematic Spline Tour">🛸 Autopilot</button>
       <button id="scatter-toggle-btn" class="btn btn-ghost btn-sm" type="button" title="Project 3D CSV Spatial Cloud">✦ 3D Scatter</button>
+      <select id="lens-shader-select" class="gm-select" aria-label="Post-Pass Shader Lens">
+        <option value="standard">Lens: Standard</option>
+        <option value="thermal">Lens: Thermal</option>
+        <option value="blueprint">Lens: Blueprint</option>
+        <option value="retro">Lens: CRT Retro</option>
+      </select>
       <button id="exit-3d-focus" class="btn btn-emerald btn-sm" type="button">Return to Scroll Mode ✕</button>
     </div>
   </div>
   <div id="core-toast" class="core-toast glass-surface hidden" role="status"></div>
+  <div id="monolith-brackets" class="monolith-brackets hidden" aria-hidden="true"></div>
+  <div id="autopilot-caption" class="autopilot-caption glass-surface hidden" role="status">WAYPOINT 01 // BOOTING AUTOPILOT TOUR...</div>
 
   <!-- Flight Mode Cockpit Canopy & Radar -->
   <div id="flight-canopy" class="flight-canopy hidden" aria-label="Flight HUD Canopy">
     <div class="flight-top-strip glass-surface">
       <span id="flight-bearing">HDG 000° · ALT 6.0u</span>
+      <span id="flight-range-readout">CORE RNG 12.5 AU</span>
       <span id="flight-target-lock">LOCK: NONE (TAB TO TARGET)</span>
       <span id="flight-speed">HOVER 0.0c</span>
       <button id="flight-lock-btn" class="btn btn-outline btn-sm" type="button">Target [Tab]</button>
       <button id="exit-flight-btn" class="btn btn-emerald btn-sm" type="button">Exit Flight ✕</button>
     </div>
-    <div class="flight-reticle" aria-hidden="true"></div>
+    <div class="flight-reticle" aria-hidden="true">
+      <svg class="flight-horizon-svg" viewBox="0 0 120 80" width="120" height="80">
+        <g id="flight-horizon-line"><line x1="15" y1="40" x2="105" y2="40" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="6 4" /></g>
+      </svg>
+    </div>
     <div class="flight-radar-box glass-surface">
       <canvas id="flight-radar" width="120" height="120"></canvas>
       <span>TACTICAL RADAR</span>
@@ -317,6 +334,10 @@
           <button class="wr-tab" data-wr="msprt" type="button">10 // mSPRT &amp; Parquet X-Ray</button>
           <button class="wr-tab" data-wr="dbtyaml" type="button">11 // CSV → dbt YAML</button>
           <button class="wr-tab" data-wr="montecarlo" type="button">12 // Monte Carlo &amp; Tornado</button>
+          <button class="wr-tab" data-wr="didpsm" type="button">13 // Causal DiD &amp; Bayes</button>
+          <button class="wr-tab" data-wr="sqlast" type="button">14 // SQL AST &amp; Live DAG</button>
+          <button class="wr-tab" data-wr="fxmis" type="button">15 // FX Seal &amp; Benford</button>
+          <button class="wr-tab" data-wr="mlab" type="button">16 // Deep ML: GD &amp; ROC/PR</button>
         </div>
         <div id="warroom-stage" class="warroom-stage"></div>
       </div>
@@ -433,13 +454,18 @@
         <option value="clicks">Synth: Telemetry</option>
       </select>
       <canvas id="audio-fft-canvas" width="60" height="20" title="Live Audio Spectrum"></canvas>
+      <button id="sonify-skyline-btn" class="btn btn-ghost btn-sm" type="button" title="Hear 53-Week Commit Melody">♫ Year Song</button>
+      <span id="hud-gpu-probe" class="tier-pill">WebGL2 Active</span>
     </div>
     <div class="gm-group">
       <button id="open-deck-btn" class="btn btn-ghost btn-sm" type="button" title="Executive Pitch Deck (P)">📽 Pitch [P]</button>
       <button id="open-wb-btn" class="btn btn-ghost btn-sm" type="button" title="Architecture Whiteboard">✏️ Whiteboard</button>
       <button id="open-recruiter-btn" class="btn btn-outline btn-sm" type="button" title="JD Matcher, .vcf, .ics & CV Studio">💼 Recruiter Studio</button>
       <button id="toggle-telemetry-btn" class="btn btn-ghost btn-sm" type="button" title="Live Telemetry HUD (V)">📡 HUD [V]</button>
+      <button id="capture-webgl-btn" class="btn btn-ghost btn-sm" type="button" title="Capture PNG Snapshot (Ctrl+Shift+S)">📷 Snap</button>
+      <button id="record-clip-btn" class="btn btn-ghost btn-sm" type="button" title="Record WebM Clip">⏺ Clip</button>
       <button id="toggle-aaa-btn" class="btn btn-ghost btn-sm" type="button" title="High Contrast AAA">◐ AAA</button>
+      <button id="open-a11y-btn" class="btn btn-ghost btn-sm" type="button" title="Accessibility & Mission Hub">♿ A11y</button>
       <button id="ai-voice-toggle" class="btn btn-ghost btn-sm" type="button" title="JARVIS Speech Readout">🗣️ Voice</button>
       <button id="ai-export-btn" class="btn btn-ghost btn-sm" type="button" title="Export AI Transcript">⬇️ AI .md</button>
       <a class="btn btn-emerald btn-sm" href="https://pritampalit-official.github.io/portfolio-2.0/" target="_blank" rel="noreferrer">✨ Portfolio 2.0 ↗</a>
@@ -472,6 +498,8 @@
           <button type="button" class="btn btn-ghost btn-sm" data-wb-stamp="dbt Core">+ dbt</button>
           <button type="button" class="btn btn-ghost btn-sm" data-wb-stamp="DuckDB">+ DuckDB</button>
           <button type="button" class="btn btn-ghost btn-sm" data-wb-stamp="Power BI">+ Power BI</button>
+          <button type="button" class="btn btn-outline btn-sm" data-wb-tpl="ga4">Tpl: GA4</button>
+          <button type="button" class="btn btn-outline btn-sm" data-wb-tpl="mis">Tpl: MIS</button>
           <button type="button" id="wb-clear-btn" class="btn btn-outline btn-sm">Clear</button>
           <button type="button" id="wb-export-btn" class="btn btn-emerald btn-sm">Export PNG</button>
           <button id="close-wb" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
@@ -492,6 +520,11 @@
         <button id="close-recruiter" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
       </div>
       <div id="world-clock-strip" style="font-family:var(--mono);font-size:0.74rem;color:#22d3ee"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost btn-sm" data-sample-jd="razorpay">Sample: Analytics Eng</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-sample-jd="flipkart">Sample: Business Analyst</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-sample-jd="jpmorgan">Sample: BFSI MIS Lead</button>
+      </div>
       <textarea id="jd-input" class="sql-editor" style="min-height:84px" placeholder="Paste any Job Description (SQL, dbt, Python, Power BI, Tableau, A/B experimentation, Excel MIS)..."></textarea>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <button id="run-jd-match-btn" class="btn btn-emerald btn-sm" type="button">Score JD Alignment ▶</button>
@@ -504,6 +537,7 @@
           <option value="Experimentation Data Scientist">Track: Experimentation DS</option>
         </select>
         <button id="dl-dossier-btn" class="btn btn-outline btn-sm" type="button">⬇ Dossier (.md)</button>
+        <button id="print-cv-btn" class="btn btn-outline btn-sm" type="button">🖨 Print ATS CV</button>
         <button id="dl-repos-csv-btn" class="btn btn-outline btn-sm" type="button">⬇ 64 Repos (.csv)</button>
         <button id="dl-vcf-btn" class="btn btn-ghost btn-sm" type="button">📇 .vcf Card</button>
         <button id="dl-ics-btn" class="btn btn-ghost btn-sm" type="button">📅 30m .ics Invite</button>
@@ -511,7 +545,31 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=10"></script>
+  <!-- Accessibility & Mission Control Modal -->
+  <div id="a11y-modal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-label="Accessibility and Omniverse Hub">
+    <div class="ai-terminal-card glass-surface">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <span class="chapter-kicker">OMNIVERSE v3000 // ACCESSIBILITY & TELEMETRY HUB</span>
+          <h2>Sensory, Contrast &amp; Motion Controls</h2>
+        </div>
+        <button id="close-a11y" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button id="a11y-dyslexia-btn" class="btn btn-outline btn-sm" type="button">Hyperlegible Spacing</button>
+        <button id="a11y-eink-btn" class="btn btn-outline btn-sm" type="button">Monochrome E-Ink Mode</button>
+        <button id="a11y-static-btn" class="btn btn-outline btn-sm" type="button">Freeze All Motion</button>
+        <select id="a11y-font-select" class="gm-select" aria-label="Text Scale">
+          <option value="16px">Text Scale: 100% (Default)</option>
+          <option value="18px">Text Scale: 112% (Large)</option>
+          <option value="20px">Text Scale: 125% (XL)</option>
+        </select>
+      </div>
+      <p style="font-size:0.78rem;color:#94a3b8">Gamepad API Dual-Stick Flight is automatically armed whenever a controller connects. Try typing <code>omniverse</code> or <code>neofetch</code> inside <code>Ask AI ⌘J</code>.</p>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=11"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

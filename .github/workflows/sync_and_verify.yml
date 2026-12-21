@@ -30,6 +30,9 @@ jobs:
           node --check js/godmode_shaders_flight.js
           node --check js/godmode_skyline_ml.js
           node --check js/godmode_ai_audio_recruiter.js
+          node --check js/omniverse_shaders_physics.js
+          node --check js/omniverse_labs_arcade.js
+          node --check js/omniverse_studio_a11y.js
           node --check app.js
           node --check sw.js
 
@@ -60,10 +63,21 @@ jobs:
                 const hasRpg = await page.locator('#rpg-skill-tree .rpg-node').count();
                 if (hasRpg < 5) throw new Error(vp.name + ' RPG skill tree missing');
                 await page.click('.wr-tab[data-wr=\"csv3d\"]');
-                await page.waitForTimeout(250);
+                await page.waitForTimeout(200);
                 await page.click('.wr-tab[data-wr=\"montecarlo\"]');
-                await page.waitForTimeout(250);
+                await page.waitForTimeout(200);
+                await page.click('.wr-tab[data-wr=\"didpsm\"]');
+                await page.waitForTimeout(150);
+                await page.click('.wr-tab[data-wr=\"sqlast\"]');
+                await page.waitForTimeout(150);
+                await page.click('.wr-tab[data-wr=\"fxmis\"]');
+                await page.waitForTimeout(150);
+                await page.click('.wr-tab[data-wr=\"mlab\"]');
+                await page.waitForTimeout(150);
                 if (vp.name === 'desktop') {
+                  await page.click('#galaxy-mode-bar .gm-view-btn[data-gview=\"graph\"]');
+                  await page.waitForSelector('#galaxy-neural-shell svg');
+                  await page.click('#galaxy-mode-bar .gm-view-btn[data-gview=\"cards\"]');
                   await page.click('#flagships-grid article');
                   await page.waitForSelector('.godmode-drawer-extra');
                   await page.click('#close-drawer-btn');

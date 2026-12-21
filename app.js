@@ -791,14 +791,27 @@ queueMicrotask(async () => {
   }
 
   try {
-    const [{ initShadersAndFlight }, { initSkylineAndML }, { initAIAudioRecruiter }] = await Promise.all([
-      import('./js/godmode_shaders_flight.js?v=10'),
-      import('./js/godmode_skyline_ml.js?v=10'),
-      import('./js/godmode_ai_audio_recruiter.js?v=10')
+    const [
+      { initShadersAndFlight },
+      { initSkylineAndML },
+      { initAIAudioRecruiter },
+      { initOmniverseShadersPhysics },
+      { initOmniverseLabs },
+      { initOmniverseStudioA11y }
+    ] = await Promise.all([
+      import('./js/godmode_shaders_flight.js?v=11'),
+      import('./js/godmode_skyline_ml.js?v=11'),
+      import('./js/godmode_ai_audio_recruiter.js?v=11'),
+      import('./js/omniverse_shaders_physics.js?v=11'),
+      import('./js/omniverse_labs_arcade.js?v=11'),
+      import('./js/omniverse_studio_a11y.js?v=11')
     ]);
     initShadersAndFlight(obs);
     initSkylineAndML(obs);
     initAIAudioRecruiter(obs);
+    initOmniverseShadersPhysics(obs);
+    initOmniverseLabs(obs);
+    initOmniverseStudioA11y(obs);
     if (window.__OBS_BOOT?.warroom) {
       const targetTab = document.querySelector(`.wr-tab[data-wr="${window.__OBS_BOOT.warroom}"]`);
       targetTab?.click();
@@ -812,6 +825,10 @@ async function renderWarRoom(tab) {
   if (arcadeCleanup) {
     arcadeCleanup();
     arcadeCleanup = null;
+  }
+  if (window.__OBS?.omniverseWarRoom) {
+    const handled2 = await window.__OBS.omniverseWarRoom(tab, warroomStage);
+    if (handled2) return;
   }
   if (window.__OBS?.godmodeWarRoom) {
     const handled = await window.__OBS.godmodeWarRoom(tab, warroomStage);
