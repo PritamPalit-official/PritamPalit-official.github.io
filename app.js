@@ -799,12 +799,12 @@ queueMicrotask(async () => {
       { initOmniverseLabs },
       { initOmniverseStudioA11y }
     ] = await Promise.all([
-      import('./js/godmode_shaders_flight.js?v=13'),
-      import('./js/godmode_skyline_ml.js?v=13'),
-      import('./js/godmode_ai_audio_recruiter.js?v=13'),
-      import('./js/omniverse_shaders_physics.js?v=13'),
-      import('./js/omniverse_labs_arcade.js?v=13'),
-      import('./js/omniverse_studio_a11y.js?v=13')
+      import('./js/godmode_shaders_flight.js?v=14'),
+      import('./js/godmode_skyline_ml.js?v=14'),
+      import('./js/godmode_ai_audio_recruiter.js?v=14'),
+      import('./js/omniverse_shaders_physics.js?v=14'),
+      import('./js/omniverse_labs_arcade.js?v=14'),
+      import('./js/omniverse_studio_a11y.js?v=14')
     ]);
     initShadersAndFlight(obs);
     initSkylineAndML(obs);

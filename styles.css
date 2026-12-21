@@ -1763,6 +1763,19 @@ body.swiss-grid-on::after {
 /* =========================================================================
    OMNIVERSE PHASE II (1501-3000) AVIONICS, GHOST HUD & A11Y STYLES
    ========================================================================= */
+/* Centered Fixed Overlay for Phase I/II Modals */
+.ai-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(2, 5, 12, 0.82);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
 .monolith-brackets {
   position: fixed;
   inset: 0;

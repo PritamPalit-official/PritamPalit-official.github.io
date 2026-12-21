@@ -443,6 +443,11 @@ export function initOmniverseLabs(obs) {
       let gdRaf = 0;
 
       const drawGD = () => {
+        const lrEl = document.getElementById('gd-lr-in');
+        if (!lrEl || !document.body.contains(gc)) {
+          cancelAnimationFrame(gdRaf);
+          return;
+        }
         gctx.fillStyle = '#040812';
         gctx.fillRect(0, 0, gc.width, gc.height);
         // Concentric elliptical contours around minimum (gc.width/2, gc.height/2)
@@ -456,7 +461,7 @@ export function initOmniverseLabs(obs) {
         gctx.fillStyle = '#10b981';
         gctx.beginPath(); gctx.arc(gc.width / 2, gc.height / 2, 4, 0, Math.PI * 2); gctx.fill();
 
-        const lr = parseFloat(document.getElementById('gd-lr-in').value) || 0.08;
+        const lr = parseFloat(lrEl.value) || 0.08;
         const gradX = 2.2 * bx;
         const gradY = 4.2 * by;
         vx = 0.72 * vx - lr * gradX;

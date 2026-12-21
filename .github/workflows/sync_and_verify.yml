@@ -73,7 +73,10 @@ jobs:
                 await page.click('.wr-tab[data-wr=\"fxmis\"]');
                 await page.waitForTimeout(150);
                 await page.click('.wr-tab[data-wr=\"mlab\"]');
-                await page.waitForTimeout(150);
+                await page.click('#gd-drop-btn');
+                await page.waitForTimeout(80);
+                await page.click('.wr-tab[data-wr=\"cuped\"]');
+                await page.waitForTimeout(120);
                 if (vp.name === 'desktop') {
                   await page.click('#galaxy-mode-bar .gm-view-btn[data-gview=\"graph\"]');
                   await page.waitForSelector('#galaxy-neural-shell svg');
