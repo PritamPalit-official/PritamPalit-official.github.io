@@ -1,0 +1,4 @@
+Contact: mailto:pritam.palit.official@gmail.com
+Preferred-Languages: en
+Canonical: https://pritampalit-official.github.io/.well-known/security.txt
+Policy: Static zero-server portfolio; zero PII collected or stored server-side.

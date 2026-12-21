@@ -710,10 +710,108 @@ const warroomStage = document.getElementById('warroom-stage');
 let skylineCache = null;
 let arcadeCleanup = null;
 
+queueMicrotask(async () => {
+  const obs = {
+    scene,
+    camera,
+    controls,
+    composer,
+    renderer,
+    holoGroup,
+    holoUniforms,
+    terrainMesh,
+    monolithNodes,
+    particleGeo,
+    formations,
+    FLAGSHIPS,
+    triggerShockwave,
+    setPrismParty,
+    applyHologramTheme,
+    setFreeOrbit,
+    showCoreToast,
+    playCyberTone,
+    renderWarRoom,
+    isFreeOrbit: () => freeOrbitMode,
+    isAudioEnabled: () => audioEnabled,
+    getAllRepos: () => allRepos,
+    getSkylineCache: () => skylineCache,
+    setSkylineCache: (d) => { skylineCache = d; },
+    setFormation: (idx) => { activeFormation = idx; }
+  };
+  window.__OBS = obs;
+
+  const drawerEl = document.getElementById('project-drawer');
+  if (drawerEl) {
+    new MutationObserver(() => {
+      if (!drawerEl.classList.contains('hidden')) {
+        const title = document.getElementById('drawer-body')?.querySelector('h2')?.textContent || '';
+        const match = FLAGSHIPS.find((f) => title.includes(f.title)) || { title, kpi: 'Audited Release', stack: ['SQL', 'Python', 'BI'] };
+        window.dispatchEvent(new CustomEvent('obs:drawer-opened', { detail: match }));
+      }
+    }).observe(drawerEl, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  document.getElementById('toggle-audio-btn')?.addEventListener('click', () => {
+    setTimeout(() => window.dispatchEvent(new CustomEvent('obs:audio-toggled', { detail: { enabled: audioEnabled } })), 0);
+  });
+
+  setInterval(() => {
+    const scoreEl = document.getElementById('arc-score');
+    if (scoreEl) {
+      const s = parseInt(scoreEl.textContent || '0', 10);
+      const prev = parseInt(localStorage.getItem('obs-arcade-best') || '0', 10);
+      if (s > prev) localStorage.setItem('obs-arcade-best', String(s));
+    }
+  }, 1500);
+
+  const aiFormEl = document.getElementById('ai-form');
+  const aiInputEl = document.getElementById('ai-input');
+  const aiLogEl = document.getElementById('ai-log');
+  if (aiFormEl && aiInputEl && aiLogEl) {
+    aiFormEl.addEventListener(
+      'submit',
+      (ev) => {
+        const q = aiInputEl.value.trim();
+        if (!q || typeof window.GODMODE_AI_EXT !== 'function') return;
+        const ext = window.GODMODE_AI_EXT(q);
+        if (ext) {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          aiInputEl.value = '';
+          aiLogEl.insertAdjacentHTML('beforeend', `<div class="ai-msg ai-user">${q.replace(/</g, '&lt;')}</div><div class="ai-msg ai-bot">${ext}</div>`);
+          aiLogEl.scrollTop = aiLogEl.scrollHeight;
+        }
+      },
+      true
+    );
+  }
+
+  try {
+    const [{ initShadersAndFlight }, { initSkylineAndML }, { initAIAudioRecruiter }] = await Promise.all([
+      import('./js/godmode_shaders_flight.js'),
+      import('./js/godmode_skyline_ml.js'),
+      import('./js/godmode_ai_audio_recruiter.js')
+    ]);
+    initShadersAndFlight(obs);
+    initSkylineAndML(obs);
+    initAIAudioRecruiter(obs);
+    if (window.__OBS_BOOT?.warroom) {
+      const targetTab = document.querySelector(`.wr-tab[data-wr="${window.__OBS_BOOT.warroom}"]`);
+      targetTab?.click();
+    }
+  } catch (err) {
+    console.warn('God-Mode modules partial load:', err);
+  }
+});
+
 async function renderWarRoom(tab) {
   if (arcadeCleanup) {
     arcadeCleanup();
     arcadeCleanup = null;
+  }
+  if (window.__OBS?.godmodeWarRoom) {
+    const handled = await window.__OBS.godmodeWarRoom(tab, warroomStage);
+    if (handled) return;
   }
   if (tab === 'cuped') {
     warroomStage.innerHTML = `

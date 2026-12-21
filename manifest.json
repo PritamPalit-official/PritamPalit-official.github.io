@@ -1,0 +1,16 @@
+{
+  "name": "Pritam Palit — 3D Observatory",
+  "short_name": "Pritam 3D",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#03060c",
+  "theme_color": "#10b981",
+  "description": "Interactive Three.js Analytics & BI Observatory: 6 Flagship Systems, 64 Repositories, 12 War-Room Simulators & 3D Flight Mode.",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

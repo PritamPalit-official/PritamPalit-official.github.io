@@ -1,0 +1,7 @@
+/* TEAM */
+Architect: Pritam Palit
+Location: Bangalore, India
+Credentials: Microsoft Certified Power BI Data Analyst Associate (PL-300)
+Observatory: https://pritampalit-official.github.io/
+Aesthetic Portfolio 2.0: https://pritampalit-official.github.io/portfolio-2.0/
+Zero-Tracker Static Stack: Vanilla ES2022 + Three.js 0.160.0 + WebAudio DSP

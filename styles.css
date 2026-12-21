@@ -1408,3 +1408,344 @@ body[data-theme="amber"] .spotlight-overlay {
   cursor: ew-resize;
   touch-action: none;
 }
+
+/* =========================================================================
+   GOD-MODE ("ONE ABOVE ALL") EXTENSION STYLES
+   ========================================================================= */
+[data-contrast="aaa"] {
+  --glass: rgba(3, 6, 12, 0.96);
+  --glass-strong: rgba(2, 4, 9, 0.99);
+  --border: rgba(226, 232, 240, 0.42);
+  --muted: #cbd5e1;
+}
+
+body.swiss-grid-on::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Flight Canopy HUD */
+.flight-canopy {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  pointer-events: none;
+}
+.flight-top-strip {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+.flight-reticle {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(34, 211, 238, 0.5);
+  border-radius: 999px;
+}
+.flight-reticle::before,
+.flight-reticle::after {
+  content: '';
+  position: absolute;
+  background: rgba(16, 185, 129, 0.65);
+}
+.flight-reticle::before { left: 50%; top: -10px; bottom: -10px; width: 1px; }
+.flight-reticle::after { top: 50%; left: -10px; right: -10px; height: 1px; }
+
+.flight-radar-box {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  color: #22d3ee;
+}
+
+.telemetry-hud {
+  position: fixed;
+  top: 72px;
+  right: 18px;
+  z-index: 44;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: #6ee7b7;
+  pointer-events: none;
+}
+
+.matrix-rain-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.radial-menu {
+  position: fixed;
+  z-index: 90;
+  width: 205px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+.radial-menu button {
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.radial-menu button:hover {
+  border-color: var(--emerald);
+  background: rgba(16, 185, 129, 0.22);
+}
+
+/* RPG Tech Tree & Drawer Extras */
+.rpg-tree-card {
+  grid-column: 1 / -1;
+}
+.rpg-tree-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.tier-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: #6ee7b7;
+}
+.rpg-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.rpg-node {
+  text-align: left;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(4, 8, 18, 0.78);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.rpg-node:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+}
+.rpg-node-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+.rpg-lv {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.rpg-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+.rpg-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.rpg-xp {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.godmode-drawer-extra {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.drawer-diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.drawer-diff-box {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.drawer-diff-box.before {
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+}
+.drawer-diff-box.after {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
+.drawer-diff-box span {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+/* 3D Skyline War-Room Canvas */
+.skyline-3d-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.skyline-3d-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.skyline-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.skyline-canvas-shell {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: rgba(3, 6, 13, 0.94);
+}
+#skyline-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 310px;
+}
+.skyline-scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.skyline-scrubber-row .wr-slider {
+  flex: 1;
+}
+
+/* God-Mode Bottom Utility Bar */
+.godmode-strip {
+  position: relative;
+  z-index: 15;
+  margin: 0 auto 24px;
+  width: min(1220px, calc(100% - 32px));
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.gm-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.gm-theme-chip {
+  width: auto !important;
+  height: auto !important;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.8);
+  color: #e2e8f0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.gm-select {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(5, 8, 16, 0.94);
+  color: #f8fafc;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 720px) {
+  .drawer-diff-grid {
+    grid-template-columns: 1fr;
+  }
+  .flight-top-strip {
+    width: calc(100% - 20px);
+    border-radius: 12px;
+    justify-content: center;
+  }
+  .flight-radar-box {
+    display: none;
+  }
+  .godmode-strip {
+    width: calc(100% - 20px);
+    margin-bottom: 86px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

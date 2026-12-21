@@ -39,7 +39,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="search" type="application/opensearchdescription+xml" title="Pritam 3D Observatory" href="./opensearch.xml" />
+  <script src="./js/prepaint.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=8" />
   <script type="importmap">
     {
       "imports": {
@@ -109,10 +112,41 @@
       <button id="orbit-shockwave-btn" class="btn btn-outline btn-sm" type="button" title="Blast 2,400 Particles (Space)">⚡ Shockwave</button>
       <button id="orbit-gravity-btn" class="btn btn-ghost btn-sm" type="button" title="Cursor Magnetic Gravity Well">🌀 Gravity: OFF</button>
       <button id="orbit-prism-btn" class="btn btn-ghost btn-sm" type="button" title="Prism Rainbow Overdrive">🌈 Prism: OFF</button>
+      <button id="flight-mode-btn" class="btn btn-outline btn-sm" type="button" title="WASD + Shift Warp Flight">🛸 Flight Mode</button>
+      <button id="cad-mode-btn" class="btn btn-ghost btn-sm" type="button" title="Top-Down CAD Wireframe (Q)">📐 CAD Lock</button>
+      <button id="scatter-toggle-btn" class="btn btn-ghost btn-sm" type="button" title="Project 3D CSV Spatial Cloud">✦ 3D Scatter</button>
       <button id="exit-3d-focus" class="btn btn-emerald btn-sm" type="button">Return to Scroll Mode ✕</button>
     </div>
   </div>
   <div id="core-toast" class="core-toast glass-surface hidden" role="status"></div>
+
+  <!-- Flight Mode Cockpit Canopy & Radar -->
+  <div id="flight-canopy" class="flight-canopy hidden" aria-label="Flight HUD Canopy">
+    <div class="flight-top-strip glass-surface">
+      <span id="flight-bearing">HDG 000° · ALT 6.0u</span>
+      <span id="flight-target-lock">LOCK: NONE (TAB TO TARGET)</span>
+      <span id="flight-speed">HOVER 0.0c</span>
+      <button id="flight-lock-btn" class="btn btn-outline btn-sm" type="button">Target [Tab]</button>
+      <button id="exit-flight-btn" class="btn btn-emerald btn-sm" type="button">Exit Flight ✕</button>
+    </div>
+    <div class="flight-reticle" aria-hidden="true"></div>
+    <div class="flight-radar-box glass-surface">
+      <canvas id="flight-radar" width="120" height="120"></canvas>
+      <span>TACTICAL RADAR</span>
+    </div>
+  </div>
+
+  <!-- Telemetry HUD (Press V) & Matrix Rain (Press M) & Right-Click Radial Wheel -->
+  <div id="telemetry-hud" class="telemetry-hud glass-surface hidden" role="status"></div>
+  <canvas id="matrix-rain-canvas" class="matrix-rain-canvas hidden" aria-hidden="true"></canvas>
+  <div id="radial-menu" class="radial-menu glass-surface hidden" role="menu" aria-label="Quick Observatory Command Wheel">
+    <button type="button" data-radial="shockwave">⚡ Shockwave</button>
+    <button type="button" data-radial="flight">🛸 Flight Mode</button>
+    <button type="button" data-radial="cad">📐 CAD Lock</button>
+    <button type="button" data-radial="prism">🌈 Prism</button>
+    <button type="button" data-radial="theme">🎨 Cycle Theme</button>
+    <button type="button" data-radial="ai">⌘ Ask AI</button>
+  </div>
 
   <!-- MAIN SCROLLABLE MULTI-CHAPTER WEBSITE -->
   <main id="page-flow" class="page-flow">
@@ -275,8 +309,14 @@
           <button class="wr-tab" data-wr="alm" type="button">02 // Banking NIM Shock</button>
           <button class="wr-tab" data-wr="misgate" type="button">03 // Control-Total MIS Gate</button>
           <button class="wr-tab" data-wr="sql" type="button">04 // Live SQL Sandbox</button>
-          <button class="wr-tab" data-wr="skyline" type="button">05 // 53×7 Velocity (445)</button>
+          <button class="wr-tab" data-wr="skyline" type="button">05 // 3D 53×7 Velocity (445)</button>
           <button class="wr-tab wr-tab-arcade" data-wr="arcade" type="button">06 // 🎮 Dirty-Data Arcade</button>
+          <button class="wr-tab" data-wr="csv3d" type="button">07 // 3D CSV Spatial ML</button>
+          <button class="wr-tab" data-wr="birls" type="button">08 // PVM, RLS &amp; VertiPaq</button>
+          <button class="wr-tab" data-wr="sqlddl" type="button">09 // DDL &amp; SRM χ² Gate</button>
+          <button class="wr-tab" data-wr="msprt" type="button">10 // mSPRT &amp; Parquet X-Ray</button>
+          <button class="wr-tab" data-wr="dbtyaml" type="button">11 // CSV → dbt YAML</button>
+          <button class="wr-tab" data-wr="montecarlo" type="button">12 // Monte Carlo &amp; Tornado</button>
         </div>
         <div id="warroom-stage" class="warroom-stage"></div>
       </div>
@@ -380,6 +420,102 @@
     <a class="dock-item" href="#chapter-connect" title="Hire / Contact">Hire Me</a>
   </nav>
 
-  <script type="module" src="./app.js?v=7"></script>
+  <!-- God-Mode Command Utility Bar -->
+  <div id="godmode-strip" class="godmode-strip glass-surface" aria-label="Observatory God-Mode Controls">
+    <div class="gm-group">
+      <button class="theme-dot gm-theme-chip" data-theme="crimson" type="button" title="Crimson Quantum">🔴 Crimson</button>
+      <button class="theme-dot gm-theme-chip" data-theme="arctic" type="button" title="Arctic Horizon">❄️ Arctic</button>
+      <select id="synth-preset-select" class="gm-select" aria-label="WebAudio Synth Preset">
+        <option value="am9">Synth: Am9 Pad</option>
+        <option value="glass">Synth: Glass Rain</option>
+        <option value="warp">Synth: Sub-Bass</option>
+        <option value="crystal">Synth: Lo-Fi Crystal</option>
+        <option value="clicks">Synth: Telemetry</option>
+      </select>
+      <canvas id="audio-fft-canvas" width="60" height="20" title="Live Audio Spectrum"></canvas>
+    </div>
+    <div class="gm-group">
+      <button id="open-deck-btn" class="btn btn-ghost btn-sm" type="button" title="Executive Pitch Deck (P)">📽 Pitch [P]</button>
+      <button id="open-wb-btn" class="btn btn-ghost btn-sm" type="button" title="Architecture Whiteboard">✏️ Whiteboard</button>
+      <button id="open-recruiter-btn" class="btn btn-outline btn-sm" type="button" title="JD Matcher, .vcf, .ics & CV Studio">💼 Recruiter Studio</button>
+      <button id="toggle-telemetry-btn" class="btn btn-ghost btn-sm" type="button" title="Live Telemetry HUD (V)">📡 HUD [V]</button>
+      <button id="toggle-aaa-btn" class="btn btn-ghost btn-sm" type="button" title="High Contrast AAA">◐ AAA</button>
+      <button id="ai-voice-toggle" class="btn btn-ghost btn-sm" type="button" title="JARVIS Speech Readout">🗣️ Voice</button>
+      <button id="ai-export-btn" class="btn btn-ghost btn-sm" type="button" title="Export AI Transcript">⬇️ AI .md</button>
+      <a class="btn btn-emerald btn-sm" href="https://pritampalit-official.github.io/portfolio-2.0/" target="_blank" rel="noreferrer">✨ Portfolio 2.0 ↗</a>
+    </div>
+  </div>
+
+  <!-- Boardroom Pitch Deck Modal (Press P) -->
+  <div id="deck-modal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-label="Executive Pitch Deck">
+    <div class="ai-terminal-card glass-surface">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <span id="deck-timer" class="tier-pill">⏱ 15:00</span>
+        <span id="deck-indicator" style="font-family:var(--mono);font-size:0.78rem;color:#94a3b8">1 / 6</span>
+        <button id="close-deck" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
+      </div>
+      <div id="deck-slide-body" style="padding:18px 4px;min-height:170px"></div>
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <button id="deck-prev" class="btn btn-outline btn-sm" type="button">← Previous</button>
+        <button id="deck-next" class="btn btn-emerald btn-sm" type="button">Next Slide →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Architecture Whiteboard Modal -->
+  <div id="whiteboard-modal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-label="Architecture Whiteboard">
+    <div class="ai-terminal-card glass-surface" style="width:min(860px,100%)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <strong>Architecture Whiteboard · Stamp Nodes or Draw</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost btn-sm" data-wb-stamp="BigQuery">+ BigQuery</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-wb-stamp="dbt Core">+ dbt</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-wb-stamp="DuckDB">+ DuckDB</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-wb-stamp="Power BI">+ Power BI</button>
+          <button type="button" id="wb-clear-btn" class="btn btn-outline btn-sm">Clear</button>
+          <button type="button" id="wb-export-btn" class="btn btn-emerald btn-sm">Export PNG</button>
+          <button id="close-wb" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
+        </div>
+      </div>
+      <canvas id="wb-canvas" width="800" height="360" style="width:100%;height:340px;border-radius:10px;border:1px solid var(--border);cursor:crosshair;touch-action:none"></canvas>
+    </div>
+  </div>
+
+  <!-- Recruiter Studio Modal -->
+  <div id="recruiter-modal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-label="Recruiter Hub & Tools">
+    <div class="ai-terminal-card glass-surface" style="width:min(780px,100%)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <span class="chapter-kicker">RECRUITER STUDIO // HIRING TELEMETRY</span>
+          <h2>Instant JD Matcher, Custom CV &amp; Exports</h2>
+        </div>
+        <button id="close-recruiter" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
+      </div>
+      <div id="world-clock-strip" style="font-family:var(--mono);font-size:0.74rem;color:#22d3ee"></div>
+      <textarea id="jd-input" class="sql-editor" style="min-height:84px" placeholder="Paste any Job Description (SQL, dbt, Python, Power BI, Tableau, A/B experimentation, Excel MIS)..."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <button id="run-jd-match-btn" class="btn btn-emerald btn-sm" type="button">Score JD Alignment ▶</button>
+        <div id="jd-match-out" style="font-family:var(--mono);font-size:0.76rem;color:#cbd5e1">Ready to evaluate stack alignment</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--border)">
+        <select id="cv-track-select" class="gm-select">
+          <option value="Analytics Engineer">Track: Analytics Engineer</option>
+          <option value="BI and MIS Architect">Track: BI &amp; MIS Architect</option>
+          <option value="Experimentation Data Scientist">Track: Experimentation DS</option>
+        </select>
+        <button id="dl-dossier-btn" class="btn btn-outline btn-sm" type="button">⬇ Dossier (.md)</button>
+        <button id="dl-repos-csv-btn" class="btn btn-outline btn-sm" type="button">⬇ 64 Repos (.csv)</button>
+        <button id="dl-vcf-btn" class="btn btn-ghost btn-sm" type="button">📇 .vcf Card</button>
+        <button id="dl-ics-btn" class="btn btn-ghost btn-sm" type="button">📅 30m .ics Invite</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=8"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>

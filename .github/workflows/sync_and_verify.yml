@@ -1,0 +1,73 @@
+name: Sync & Integrity CI
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate JSON & Module Syntax
+        run: |
+          node -e "
+            const fs = require('fs');
+            JSON.parse(fs.readFileSync('data/repos_catalog.json', 'utf8'));
+            JSON.parse(fs.readFileSync('data/contributions_3d.json', 'utf8'));
+            JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+            if (!fs.existsSync('.nojekyll')) throw new Error('Missing .nojekyll');
+            console.log('JSON and PWA manifest valid');
+          "
+          node --check js/prepaint.js
+          node --check js/godmode_shaders_flight.js
+          node --check js/godmode_skyline_ml.js
+          node --check js/godmode_ai_audio_recruiter.js
+          node --check app.js
+          node --check sw.js
+
+      - name: Install Playwright Chromium
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install chromium
+
+      - name: Multi-Viewport Smoke, Fuzz & Overflow Audit
+        run: |
+          npx http-server -p 4173 &
+          SERVER_PID=$!
+          sleep 2
+          node -e "
+            const { chromium } = require('playwright');
+            (async () => {
+              const browser = await chromium.launch();
+              const errors = [];
+              for (const vp of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }]) {
+                const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+                page.on('pageerror', e => errors.push(vp.name + ' pageerror: ' + e.message));
+                page.on('console', msg => { if (msg.type() === 'error') errors.push(vp.name + ' console.error: ' + msg.text()); });
+                await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+                await page.waitForTimeout(1400);
+                const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+                if (overflow > 2) throw new Error(vp.name + ' horizontal overflow: ' + overflow);
+                await page.click('.wr-tab[data-wr=\"csv3d\"]');
+                await page.waitForTimeout(300);
+                await page.click('.wr-tab[data-wr=\"montecarlo\"]');
+                await page.waitForTimeout(300);
+                await page.goto('http://127.0.0.1:4173/?theme=invalid_fuzz&warroom=none&contrast=bad', { waitUntil: 'domcontentloaded' });
+                await page.waitForTimeout(500);
+                await page.close();
+              }
+              await browser.close();
+              if (errors.length) throw new Error('Runtime errors detected: ' + errors.join(' | '));
+              console.log('ALL MULTI-VIEWPORT & FUZZ CHECKS PASSED (0 errors, 0 overflow)');
+            })().catch(e => { console.error(e); process.exit(1); });
+          "
+          kill $SERVER_PID || true
