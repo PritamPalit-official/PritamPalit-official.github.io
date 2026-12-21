@@ -797,14 +797,22 @@ queueMicrotask(async () => {
       { initAIAudioRecruiter },
       { initOmniverseShadersPhysics },
       { initOmniverseLabs },
-      { initOmniverseStudioA11y }
+      { initOmniverseStudioA11y },
+      { initUltimatumWebGPUDirector },
+      { initUltimatumWarRoomDeep },
+      { initUltimatumVerticalLabs },
+      { initUltimatumSwarmStorageFed }
     ] = await Promise.all([
-      import('./js/godmode_shaders_flight.js?v=15'),
-      import('./js/godmode_skyline_ml.js?v=15'),
-      import('./js/godmode_ai_audio_recruiter.js?v=15'),
-      import('./js/omniverse_shaders_physics.js?v=15'),
-      import('./js/omniverse_labs_arcade.js?v=15'),
-      import('./js/omniverse_studio_a11y.js?v=15')
+      import('./js/godmode_shaders_flight.js?v=16'),
+      import('./js/godmode_skyline_ml.js?v=16'),
+      import('./js/godmode_ai_audio_recruiter.js?v=16'),
+      import('./js/omniverse_shaders_physics.js?v=16'),
+      import('./js/omniverse_labs_arcade.js?v=16'),
+      import('./js/omniverse_studio_a11y.js?v=16'),
+      import('./js/ultimatum_webgpu_director.js?v=16'),
+      import('./js/ultimatum_warroom_deep.js?v=16'),
+      import('./js/ultimatum_labs_verticals.js?v=16'),
+      import('./js/ultimatum_swarm_storage_fed.js?v=16')
     ]);
     initShadersAndFlight(obs);
     initSkylineAndML(obs);
@@ -812,6 +820,10 @@ queueMicrotask(async () => {
     initOmniverseShadersPhysics(obs);
     initOmniverseLabs(obs);
     initOmniverseStudioA11y(obs);
+    initUltimatumWebGPUDirector(obs);
+    initUltimatumWarRoomDeep(obs);
+    initUltimatumVerticalLabs(obs);
+    initUltimatumSwarmStorageFed(obs);
     if (window.__OBS_BOOT?.warroom) {
       const targetTab = document.querySelector(`.wr-tab[data-wr="${window.__OBS_BOOT.warroom}"]`);
       targetTab?.click();
@@ -825,6 +837,10 @@ async function renderWarRoom(tab) {
   if (arcadeCleanup) {
     arcadeCleanup();
     arcadeCleanup = null;
+  }
+  if (window.__OBS?.ultimatumWarRoom1) {
+    const handled3 = await window.__OBS.ultimatumWarRoom1(tab, warroomStage);
+    if (handled3) return;
   }
   if (window.__OBS?.omniverseWarRoom) {
     const handled2 = await window.__OBS.omniverseWarRoom(tab, warroomStage);

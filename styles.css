@@ -1864,6 +1864,20 @@ body.a11y-static * {
   transition: none !important;
 }
 
+body.cinema-letterbox::before,
+body.cinema-letterbox::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: #000000;
+  z-index: 50;
+  pointer-events: none;
+}
+body.cinema-letterbox::before { top: 0; }
+body.cinema-letterbox::after { bottom: 0; }
+
 @media print {
   #scene-canvas, .top-nav, .floating-dock, .godmode-strip, .chapter-rail, #orbit-hud, #flight-canopy {
     display: none !important;

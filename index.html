@@ -45,7 +45,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Pritam Palit","jobTitle":"Analytics Engineer & BI Architect","url":"https://pritampalit-official.github.io/","sameAs":["https://github.com/PritamPalit-official","https://www.linkedin.com/in/pritam-palit-77b2071b4/","https://public.tableau.com/app/profile/pritam.palit/vizzes"]}
   </script>
-  <link rel="stylesheet" href="./styles.css?v=15" />
+  <link rel="stylesheet" href="./styles.css?v=16" />
   <script type="importmap">
     {
       "imports": {
@@ -118,6 +118,8 @@
       <button id="flight-mode-btn" class="btn btn-outline btn-sm" type="button" title="WASD + Shift Warp Flight">🛸 Flight Mode</button>
       <button id="cad-mode-btn" class="btn btn-ghost btn-sm" type="button" title="Top-Down CAD Wireframe (Q)">📐 CAD Lock</button>
       <button id="autopilot-btn" class="btn btn-outline btn-sm" type="button" title="Cinematic Spline Tour">🛸 Autopilot</button>
+      <button id="penteract-btn" class="btn btn-ghost btn-sm" type="button" title="Toggle 5D Penteract Projection">❖ 5D Core</button>
+      <button id="explode-core-btn" class="btn btn-ghost btn-sm" type="button" title="CAD Exploded Shell View">✥ Explode</button>
       <button id="scatter-toggle-btn" class="btn btn-ghost btn-sm" type="button" title="Project 3D CSV Spatial Cloud">✦ 3D Scatter</button>
       <select id="lens-shader-select" class="gm-select" aria-label="Post-Pass Shader Lens">
         <option value="standard">Lens: Standard</option>
@@ -338,6 +340,17 @@
           <button class="wr-tab" data-wr="sqlast" type="button">14 // SQL AST &amp; Live DAG</button>
           <button class="wr-tab" data-wr="fxmis" type="button">15 // FX Seal &amp; Benford</button>
           <button class="wr-tab" data-wr="mlab" type="button">16 // Deep ML: GD &amp; ROC/PR</button>
+          <button class="wr-tab" data-wr="opsresearch" type="button">17 // Simplex LP &amp; VRP</button>
+          <button class="wr-tab" data-wr="timeseries" type="button">18 // Kalman &amp; BOCPD</button>
+          <button class="wr-tab" data-wr="quantrisk" type="button">19 // Greeks &amp; Frontier</button>
+          <button class="wr-tab" data-wr="daxengine" type="button">20 // Live DAX &amp; .tps</button>
+          <button class="wr-tab" data-wr="kafkastream" type="button">21 // Kafka &amp; DLQ Stream</button>
+          <button class="wr-tab" data-wr="observability" type="button">22 // Lineage &amp; Blast</button>
+          <button class="wr-tab" data-wr="syntheafhir" type="button">23 // Synthea FHIR Care-Gap</button>
+          <button class="wr-tab" data-wr="attribution" type="button">24 // Shapley &amp; Markov</button>
+          <button class="wr-tab" data-wr="geospatial" type="button">25 // H3 Geo &amp; Isochrones</button>
+          <button class="wr-tab" data-wr="nlpmicroscope" type="button">26 // NLP BPE &amp; BM25</button>
+          <button class="wr-tab" data-wr="privacylabs" type="button">27 // DP Noise &amp; Merkle</button>
         </div>
         <div id="warroom-stage" class="warroom-stage"></div>
       </div>
@@ -460,6 +473,9 @@
     <div class="gm-group">
       <button id="open-deck-btn" class="btn btn-ghost btn-sm" type="button" title="Executive Pitch Deck (P)">📽 Pitch [P]</button>
       <button id="open-wb-btn" class="btn btn-ghost btn-sm" type="button" title="Architecture Whiteboard">✏️ Whiteboard</button>
+      <button id="open-director-btn" class="btn btn-ghost btn-sm" type="button" title="Cinematic Camera Keyframe Timeline">🎬 Director</button>
+      <button id="open-daw-btn" class="btn btn-ghost btn-sm" type="button" title="16-Step Procedural DAW & WAV Export">🎹 DAW</button>
+      <button id="open-workspace-btn" class="btn btn-ghost btn-sm" type="button" title="IndexedDB Workspace & Backups">💾 Workspace</button>
       <button id="open-recruiter-btn" class="btn btn-outline btn-sm" type="button" title="JD Matcher, .vcf, .ics & CV Studio">💼 Recruiter Studio</button>
       <button id="toggle-telemetry-btn" class="btn btn-ghost btn-sm" type="button" title="Live Telemetry HUD (V)">📡 HUD [V]</button>
       <button id="capture-webgl-btn" class="btn btn-ghost btn-sm" type="button" title="Capture PNG Snapshot (Ctrl+Shift+S)">📷 Snap</button>
@@ -500,6 +516,7 @@
           <button type="button" class="btn btn-ghost btn-sm" data-wb-stamp="Power BI">+ Power BI</button>
           <button type="button" class="btn btn-outline btn-sm" data-wb-tpl="ga4">Tpl: GA4</button>
           <button type="button" class="btn btn-outline btn-sm" data-wb-tpl="mis">Tpl: MIS</button>
+          <button type="button" id="wb-erd-sql-btn" class="btn btn-outline btn-sm">ERD → SQL</button>
           <button type="button" id="wb-clear-btn" class="btn btn-outline btn-sm">Clear</button>
           <button type="button" id="wb-export-btn" class="btn btn-emerald btn-sm">Export PNG</button>
           <button id="close-wb" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
@@ -555,7 +572,7 @@
         </div>
         <button id="close-a11y" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <button id="a11y-dyslexia-btn" class="btn btn-outline btn-sm" type="button">Hyperlegible Spacing</button>
         <button id="a11y-eink-btn" class="btn btn-outline btn-sm" type="button">Monochrome E-Ink Mode</button>
         <button id="a11y-static-btn" class="btn btn-outline btn-sm" type="button">Freeze All Motion</button>
@@ -564,12 +581,78 @@
           <option value="18px">Text Scale: 112% (Large)</option>
           <option value="20px">Text Scale: 125% (XL)</option>
         </select>
+        <select id="atelier-font-pack" class="gm-select" aria-label="Typography System">
+          <option value="editorial">Fonts: Observatory Editorial (Serif+Sans)</option>
+          <option value="swiss">Fonts: Swiss Neo-Grotesk</option>
+          <option value="mono">Fonts: Swiss Laboratory Mono</option>
+        </select>
       </div>
-      <p style="font-size:0.78rem;color:#94a3b8">Gamepad API Dual-Stick Flight is automatically armed whenever a controller connects. Try typing <code>omniverse</code> or <code>neofetch</code> inside <code>Ask AI ⌘J</code>.</p>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <label style="font-size:0.74rem;color:#cbd5e1">Glass Blur: <input id="atelier-blur-in" type="range" min="0" max="24" value="14" /></label>
+        <button id="chaos-test-btn" class="btn btn-amber btn-sm" type="button">Run Chaos &amp; CWV Audit ⚡</button>
+      </div>
+      <div id="chaos-status-out" style="font-family:var(--mono);font-size:0.72rem;color:#34d399"></div>
+      <p style="font-size:0.78rem;color:#94a3b8">Gamepad Dual-Stick Flight is automatically armed whenever a controller connects. Try typing <code>ultimatum</code>, <code>swarm finance</code>, or <code>neofetch</code> inside <code>Ask AI ⌘J</code>.</p>
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=15"></script>
+  <!-- Cinematic Director Keyframe Timeline Modal -->
+  <div id="director-modal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-label="Director Timeline Studio">
+    <div class="ai-terminal-card glass-surface">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <span class="chapter-kicker">DIRECTOR MODE // 20s KEYFRAME REEL</span>
+          <h2>Keyframe Camera Timeline &amp; Letterbox</h2>
+        </div>
+        <button id="close-director" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button id="dir-play-btn" class="btn btn-emerald btn-sm" type="button">▶ Play Reel</button>
+        <button id="dir-letterbox-btn" class="btn btn-outline btn-sm" type="button">2.39:1 Cinema Matte</button>
+        <strong id="dir-time-lbl" style="font-family:var(--mono);font-size:0.78rem;color:#22d3ee">0.0s / 20.0s</strong>
+      </div>
+      <input id="dir-scrub-in" class="wr-slider" type="range" min="0" max="20" step="0.2" value="0" />
+      <p id="dir-shot-cap" style="font-family:var(--mono);font-size:0.75rem;color:#34d399">SHOT 01 // Hero Singularity Horizon</p>
+    </div>
+  </div>
+
+  <!-- 16-Step Procedural DAW & WAV Exporter Modal -->
+  <div id="daw-modal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-label="Observatory DAW Studio">
+    <div class="ai-terminal-card glass-surface">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <span class="chapter-kicker">DAW WORKSTATION // OFFLINEAUDIO SYNTH</span>
+          <h2>16-Step Ambient Sequencer &amp; .WAV Stem Export</h2>
+        </div>
+        <button id="close-daw" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
+      </div>
+      <div id="daw-step-grid"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-size:0.74rem;color:#94a3b8">Toggle steps above &amp; synthesize a crisp 44.1kHz WAV directly in browser.</span>
+        <button id="daw-export-wav-btn" class="btn btn-emerald btn-sm" type="button">⬇ Render &amp; Export .wav</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IndexedDB Workspace & Quota Modal -->
+  <div id="workspace-modal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-label="Offline Workspace Storage">
+    <div class="ai-terminal-card glass-surface">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <span class="chapter-kicker">PWA OFFLINE WORKSPACE // INDEXEDDB + FEDERATION</span>
+          <h2>Local Workspace &amp; Twin-Universe State</h2>
+        </div>
+        <button id="close-workspace" class="btn btn-ghost btn-sm icon-close" type="button">✕</button>
+      </div>
+      <div id="ws-quota-out" class="sql-editor" style="min-height:48px;color:#34d399">Checking storage quota...</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="ws-export-bundle-btn" class="btn btn-emerald btn-sm" type="button">⬇ Export .obsbundle.json</button>
+        <a class="btn btn-outline btn-sm" href="https://pritampalit-official.github.io/portfolio-2.0/" target="_blank" rel="noreferrer">Sync &amp; Open Portfolio 2.0 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=16"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
