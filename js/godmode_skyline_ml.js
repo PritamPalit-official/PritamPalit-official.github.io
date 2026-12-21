@@ -131,11 +131,11 @@ export function initSkylineAndML(obs) {
   if (!obs) return;
 
   // 1. Inject RPG Skill Mastery Tech-Tree inside Story Section
-  const storyContainer = document.querySelector('#chapter-story .story-grid');
+  const storyContainer = document.querySelector('#chapter-story .scroll-cards') || document.querySelector('#chapter-story');
   if (storyContainer && !document.getElementById('rpg-skill-tree')) {
     const tree = document.createElement('div');
     tree.id = 'rpg-skill-tree';
-    tree.className = 'story-card glass-surface span-2 rpg-tree-card';
+    tree.className = 'story-card glass-surface spotlight-card rpg-tree-card';
     const skills = [
       { name: 'SQL & DuckDB Window Pipelines', lv: 96, xp: 'BigQuery Partition Pruning · 92.4% Scan Cut', color: '#10b981' },
       { name: 'Python & Causal Inference', lv: 94, xp: 'CUPED 48.8% Cut · mSPRT · Qini 187.77', color: '#22d3ee' },

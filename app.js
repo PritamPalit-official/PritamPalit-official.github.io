@@ -740,15 +740,15 @@ queueMicrotask(async () => {
   };
   window.__OBS = obs;
 
-  const drawerEl = document.getElementById('project-drawer');
-  if (drawerEl) {
+  const drawerBodyEl = document.getElementById('drawer-body');
+  if (drawerBodyEl) {
     new MutationObserver(() => {
-      if (!drawerEl.classList.contains('hidden')) {
-        const title = document.getElementById('drawer-body')?.querySelector('h2')?.textContent || '';
-        const match = FLAGSHIPS.find((f) => title.includes(f.title)) || { title, kpi: 'Audited Release', stack: ['SQL', 'Python', 'BI'] };
+      if (drawerBodyEl.children.length && !drawerBodyEl.querySelector('.godmode-drawer-extra')) {
+        const heading = drawerBodyEl.querySelector('h2, h3, .drawer-title')?.textContent || '';
+        const match = FLAGSHIPS.find((f) => heading.includes(f.title)) || { title: heading, kpi: 'Audited Release', stack: ['SQL', 'Python', 'BI'] };
         window.dispatchEvent(new CustomEvent('obs:drawer-opened', { detail: match }));
       }
-    }).observe(drawerEl, { attributes: true, attributeFilter: ['class'] });
+    }).observe(drawerBodyEl, { childList: true });
   }
 
   document.getElementById('toggle-audio-btn')?.addEventListener('click', () => {
@@ -1399,6 +1399,8 @@ const THEME_PALETTES = {
   emerald: { colorA: 0x10b981, colorB: 0x22d3ee, wire: 0x34d399, terrain: 0x10b981, light: 0x34d399 },
   violet: { colorA: 0xa855f7, colorB: 0x38bdf8, wire: 0xc084fc, terrain: 0xa855f7, light: 0xc084fc },
   amber: { colorA: 0xf59e0b, colorB: 0xfb7185, wire: 0xfbbf24, terrain: 0xf59e0b, light: 0xfbbf24 },
+  crimson: { colorA: 0xf43f5e, colorB: 0xfb923c, wire: 0xfb7185, terrain: 0xf43f5e, light: 0xfb7185 },
+  arctic: { colorA: 0x38bdf8, colorB: 0xa5f3fc, wire: 0x7dd3fc, terrain: 0x38bdf8, light: 0x7dd3fc },
 };
 
 function applyHologramTheme(themeKey) {

@@ -57,10 +57,22 @@ jobs:
                 await page.waitForTimeout(1400);
                 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
                 if (overflow > 2) throw new Error(vp.name + ' horizontal overflow: ' + overflow);
+                const hasRpg = await page.locator('#rpg-skill-tree .rpg-node').count();
+                if (hasRpg < 5) throw new Error(vp.name + ' RPG skill tree missing');
                 await page.click('.wr-tab[data-wr=\"csv3d\"]');
-                await page.waitForTimeout(300);
+                await page.waitForTimeout(250);
                 await page.click('.wr-tab[data-wr=\"montecarlo\"]');
-                await page.waitForTimeout(300);
+                await page.waitForTimeout(250);
+                if (vp.name === 'desktop') {
+                  await page.click('.theme-dot[data-theme=\"crimson\"]');
+                  await page.click('#toggle-3d-focus');
+                  await page.click('#flight-mode-btn');
+                  await page.click('#flight-lock-btn');
+                  const lockTxt = await page.textContent('#flight-target-lock');
+                  if (!lockTxt || lockTxt.includes('NONE')) throw new Error('Flight target lock failed: ' + lockTxt);
+                  await page.click('#exit-flight-btn');
+                  await page.click('#exit-3d-focus');
+                }
                 await page.goto('http://127.0.0.1:4173/?theme=invalid_fuzz&warroom=none&contrast=bad', { waitUntil: 'domcontentloaded' });
                 await page.waitForTimeout(500);
                 await page.close();

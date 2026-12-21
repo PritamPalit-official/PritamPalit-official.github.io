@@ -1,9 +1,9 @@
-const CACHE_NAME = 'pritam-observatory-godmode-v8';
+const CACHE_NAME = 'pritam-observatory-godmode-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=8',
-  './app.js?v=8',
+  './styles.css?v=9',
+  './app.js?v=9',
   './js/prepaint.js',
   './js/godmode_shaders_flight.js',
   './js/godmode_skyline_ml.js',

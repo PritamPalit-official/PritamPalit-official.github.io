@@ -1686,7 +1686,7 @@ body.swiss-grid-on::after {
 .godmode-strip {
   position: relative;
   z-index: 15;
-  margin: 0 auto 24px;
+  margin: 0 auto 92px;
   width: min(1220px, calc(100% - 32px));
   padding: 10px 14px;
   border-radius: 14px;

@@ -173,15 +173,16 @@ export function initShadersAndFlight(obs) {
     if (EXTRA_THEMES[themeKey]) {
       const t = EXTRA_THEMES[themeKey];
       document.documentElement.setAttribute('data-theme', themeKey);
+      document.body.dataset.theme = themeKey;
       document.documentElement.style.setProperty('--emerald', t.cssE);
       document.documentElement.style.setProperty('--cyan', t.cssC);
       try { localStorage.setItem('obs-theme', themeKey); } catch {}
-      if (obs.holoUniforms) {
-        obs.holoUniforms.uColor1.value.setHex(t.hex);
-        obs.holoUniforms.uColor2.value.setHex(t.cHex);
+      if (obs.holoUniforms?.uColorA && obs.holoUniforms?.uColorB) {
+        obs.holoUniforms.uColorA.value.setHex(t.hex);
+        obs.holoUniforms.uColorB.value.setHex(t.cHex);
       }
-      if (obs.terrainMesh) obs.terrainMesh.material.color.setHex(t.hex);
-      if (obs.scene?.fog) obs.scene.fog.color.setHex(t.fog);
+      if (obs.terrainMesh?.material?.color) obs.terrainMesh.material.color.setHex(t.hex);
+      if (obs.scene?.fog?.color) obs.scene.fog.color.setHex(t.fog);
       document.querySelectorAll('.theme-dot').forEach((d) => d.classList.toggle('active', d.dataset.theme === themeKey));
       obs.showCoreToast?.(`Shader Theme -> ${t.label}`);
       return true;
@@ -261,12 +262,16 @@ export function initShadersAndFlight(obs) {
     if (!nodes.length) return;
     targetLockIdx = (targetLockIdx + 1) % nodes.length;
     const node = nodes[targetLockIdx];
+    const obj = node.group || node.mesh;
+    if (!obj) return;
     const worldPos = new THREE.Vector3();
-    node.mesh.getWorldPosition(worldPos);
+    obj.getWorldPosition(worldPos);
     if (controls) controls.target.copy(worldPos);
-    if (targetHudEl) targetHudEl.textContent = `LOCK: ${node.project.title.toUpperCase()} (${node.project.badge})`;
+    const title = node.flagship?.title || node.project?.title || `Monolith #${targetLockIdx + 1}`;
+    const tag = node.flagship?.kpi || node.project?.badge || 'FLAGSHIP';
+    if (targetHudEl) targetHudEl.textContent = `LOCK: ${title.toUpperCase()} (${tag})`;
     obs.playCyberTone?.(920, 0.05);
-    obs.showCoreToast?.(`Target Locked -> ${node.project.title}`);
+    obs.showCoreToast?.(`Target Locked -> ${title}`);
   }
 
   window.addEventListener('keydown', (e) => {
@@ -448,8 +453,10 @@ export function initShadersAndFlight(obs) {
 
         // Draw monoliths
         (obs.monolithNodes || []).forEach((n, idx) => {
+          const obj = n.group || n.mesh;
+          if (!obj) return;
           const wp = new THREE.Vector3();
-          n.mesh.getWorldPosition(wp);
+          obj.getWorldPosition(wp);
           const rx = rw / 2 + wp.x * 4.5;
           const ry = rh / 2 + wp.z * 4.5;
           radarCtx.fillStyle = idx === targetLockIdx ? '#fbbf24' : '#10b981';
