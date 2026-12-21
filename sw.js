@@ -1,13 +1,13 @@
-const CACHE_NAME = 'pritam-observatory-godmode-v9';
+const CACHE_NAME = 'pritam-observatory-godmode-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=9',
-  './app.js?v=9',
+  './styles.css?v=10',
+  './app.js?v=10',
   './js/prepaint.js',
-  './js/godmode_shaders_flight.js',
-  './js/godmode_skyline_ml.js',
-  './js/godmode_ai_audio_recruiter.js',
+  './js/godmode_shaders_flight.js?v=10',
+  './js/godmode_skyline_ml.js?v=10',
+  './js/godmode_ai_audio_recruiter.js?v=10',
   './data/repos_catalog.json',
   './data/contributions_3d.json',
   './assets/favicon.svg',
@@ -28,10 +28,16 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Network-first so GitHub Pages updates propagate immediately, offline falls back to cache
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).catch(() => caches.match('./404.html'));
-    })
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./404.html')))
   );
 });

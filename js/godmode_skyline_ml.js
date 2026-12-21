@@ -176,10 +176,11 @@ export function initSkylineAndML(obs) {
   }
 
   // 2. Flagship Case-Study Drawer Enhancer (Topology SVG + Time-Travel Scrubber + Before/After Diff)
-  const drawerBody = document.getElementById('drawer-body');
   window.addEventListener('obs:drawer-opened', (ev) => {
     const project = ev.detail;
-    if (!drawerBody || !project || drawerBody.querySelector('.godmode-drawer-extra')) return;
+    const drawerEl = document.getElementById('project-drawer');
+    if (!drawerEl || !project) return;
+    drawerEl.querySelector('.godmode-drawer-extra')?.remove();
     const extra = document.createElement('div');
     extra.className = 'godmode-drawer-extra';
     const stages = [
@@ -221,7 +222,7 @@ export function initSkylineAndML(obs) {
         <input id="tt-scrubber" class="wr-slider" type="range" min="0" max="3" step="1" value="3" />
         <p id="tt-stage-desc" style="font-size:0.78rem;color:#cbd5e1;margin-top:6px">${stages[3].desc}</p>
       </div>`;
-    drawerBody.appendChild(extra);
+    drawerEl.appendChild(extra);
 
     const scrub = document.getElementById('tt-scrubber');
     scrub?.addEventListener('input', () => {

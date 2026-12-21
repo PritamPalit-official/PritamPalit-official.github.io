@@ -64,6 +64,9 @@ jobs:
                 await page.click('.wr-tab[data-wr=\"montecarlo\"]');
                 await page.waitForTimeout(250);
                 if (vp.name === 'desktop') {
+                  await page.click('#flagships-grid article');
+                  await page.waitForSelector('.godmode-drawer-extra');
+                  await page.click('#close-drawer-btn');
                   await page.click('.theme-dot[data-theme=\"crimson\"]');
                   await page.click('#toggle-3d-focus');
                   await page.click('#flight-mode-btn');

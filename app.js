@@ -740,15 +740,19 @@ queueMicrotask(async () => {
   };
   window.__OBS = obs;
 
-  const drawerBodyEl = document.getElementById('drawer-body');
-  if (drawerBodyEl) {
-    new MutationObserver(() => {
-      if (drawerBodyEl.children.length && !drawerBodyEl.querySelector('.godmode-drawer-extra')) {
-        const heading = drawerBodyEl.querySelector('h2, h3, .drawer-title')?.textContent || '';
-        const match = FLAGSHIPS.find((f) => heading.includes(f.title)) || { title: heading, kpi: 'Audited Release', stack: ['SQL', 'Python', 'BI'] };
-        window.dispatchEvent(new CustomEvent('obs:drawer-opened', { detail: match }));
-      }
-    }).observe(drawerBodyEl, { childList: true });
+  const drawerEl = document.getElementById('project-drawer');
+  const drawerTitleEl = document.getElementById('drawer-title');
+  const emitDrawerOpened = () => {
+    if (!drawerEl || drawerEl.classList.contains('hidden')) return;
+    const title = drawerTitleEl?.textContent || '';
+    const match = FLAGSHIPS.find((f) => title.includes(f.title)) || { title, kpi: 'Audited Release', stack: ['SQL', 'Python', 'BI'] };
+    window.dispatchEvent(new CustomEvent('obs:drawer-opened', { detail: match }));
+  };
+  if (drawerEl) {
+    new MutationObserver(emitDrawerOpened).observe(drawerEl, { attributes: true, attributeFilter: ['class'] });
+  }
+  if (drawerTitleEl) {
+    new MutationObserver(emitDrawerOpened).observe(drawerTitleEl, { childList: true, characterData: true, subtree: true });
   }
 
   document.getElementById('toggle-audio-btn')?.addEventListener('click', () => {
@@ -788,9 +792,9 @@ queueMicrotask(async () => {
 
   try {
     const [{ initShadersAndFlight }, { initSkylineAndML }, { initAIAudioRecruiter }] = await Promise.all([
-      import('./js/godmode_shaders_flight.js'),
-      import('./js/godmode_skyline_ml.js'),
-      import('./js/godmode_ai_audio_recruiter.js')
+      import('./js/godmode_shaders_flight.js?v=10'),
+      import('./js/godmode_skyline_ml.js?v=10'),
+      import('./js/godmode_ai_audio_recruiter.js?v=10')
     ]);
     initShadersAndFlight(obs);
     initSkylineAndML(obs);

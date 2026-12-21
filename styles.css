@@ -1739,7 +1739,17 @@ body.swiss-grid-on::after {
   }
   .godmode-strip {
     width: calc(100% - 20px);
-    margin-bottom: 86px;
+    margin-bottom: 92px;
+  }
+  .floating-dock {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .floating-dock .btn,
+  .floating-dock .dock-btn {
+    padding: 6px 9px;
+    font-size: 0.7rem;
+    white-space: nowrap;
   }
 }
 
