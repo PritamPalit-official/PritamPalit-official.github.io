@@ -38,8 +38,8 @@ def main() -> int:
         errors.append(f'Duplicate HTML IDs: {dups}')
 
     wr_tabs = re.findall(r'data-wr="([^"]+)"', html)
-    if len(wr_tabs) != 53 or len(set(wr_tabs)) != 53:
-        errors.append(f'Expected 53 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
+    if len(wr_tabs) != 68 or len(set(wr_tabs)) != 68:
+        errors.append(f'Expected 68 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
 
     # 4. External target="_blank" links missing rel noopener/noreferrer
     for m in re.finditer(r'<a\b[^>]*target="_blank"[^>]*>', html):
@@ -60,11 +60,18 @@ def main() -> int:
             if not (ROOT / clean).exists():
                 errors.append(f'sw.js precache asset missing on disk: {asset}')
 
-    # 6. Check JS modules for forbidden eval/new Function or unguarded innerHTML of user script
-    for js_file in sorted((ROOT / 'js').glob('ascension_*.js')):
-        src = js_file.read_text(encoding='utf-8')
-        if re.search(r'\beval\s*\(|new\s+Function\s*\(', src):
-            errors.append(f'Forbidden eval/Function found in {js_file.name}')
+    # 6. Check JS modules for forbidden eval/new Function patterns
+    for pattern in ['ascension_*.js', 'empyrean_*.js', 'tier10_*.js']:
+        for js_file in sorted((ROOT / 'js').glob(pattern)):
+            src = js_file.read_text(encoding='utf-8')
+            if re.search(r'\beval\s*\(|new\s+Function\s*\(', src):
+                errors.append(f'Forbidden eval/Function found in {js_file.name}')
+
+    # 7. Verify 150 Tier 9-10 Realms (101..250) contiguous in tier10_registry.js
+    reg_src = (ROOT / 'js' / 'tier10_registry.js').read_text(encoding='utf-8')
+    r_ids = [int(m) for m in re.findall(r'^\s*\[(\d+),\s*\'', reg_src, re.M)]
+    if r_ids != list(range(101, 251)):
+        errors.append(f'tier10_registry.js realm IDs mismatch: count={len(r_ids)}')
 
     print(f'HTML_IDS={len(ids)} DUPS={len(dups)} WR_TABS={len(wr_tabs)} ERRORS={len(errors)}')
     if errors:

@@ -6,6 +6,7 @@
  * - Twin-Universe Observatory 1.0 <-> Atelier 2.0 Context Preservation Link
  */
 import { emitAuditEvent, escHtml } from './ascension_shared.js';
+import { TIER10_REALMS, jumpToTier10Realm } from './tier10_registry.js';
 
 const SECTOR_RANGES = {
   all: [1, 99],
@@ -13,7 +14,8 @@ const SECTOR_RANGES = {
   compute: [17, 27],
   physics: [28, 35],
   mlrisk: [36, 43],
-  opseng: [44, 53]
+  opseng: [44, 53],
+  tier10: [54, 68]
 };
 
 export function initAscensionSovereignCodex(obs) {
@@ -28,12 +30,13 @@ export function initAscensionSovereignCodex(obs) {
     rail.setAttribute('role', 'group');
     rail.setAttribute('aria-label', 'War-Room Engine Sectors');
     rail.innerHTML = `
-      <button type="button" class="btn btn-emerald btn-sm wr-sec-btn active" data-sec="all">All 53 Engines</button>
+      <button type="button" class="btn btn-emerald btn-sm wr-sec-btn active" data-sec="all">All 68 Engines</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="core">01-16 Core &amp; SQL</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="compute">17-27 Quant &amp; BI</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="physics">28-35 Physics &amp; CS</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="mlrisk">36-43 ML &amp; Credit/Actuary</button>
-      <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="opseng">44-53 Ops, Mesh, P2P &amp; Codex</button>`;
+      <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="opseng">44-53 Ops, Mesh &amp; Codex</button>
+      <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier10">54-68 Tier-10 Empyrean (R101-R250)</button>`;
     tabsBar.parentNode.insertBefore(rail, tabsBar);
 
     const applySector = (sec) => {
@@ -85,6 +88,13 @@ export function initAscensionSovereignCodex(obs) {
             btn.classList.remove('wr-tab-hidden');
             btn.click();
           }
+        });
+      });
+      TIER10_REALMS.forEach((rm) => {
+        items.push({
+          kind: `REALM ${rm.id}`,
+          title: `${rm.title} (${rm.track})`,
+          action: () => jumpToTier10Realm(rm.id)
         });
       });
       items.push(

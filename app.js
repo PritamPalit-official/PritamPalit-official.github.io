@@ -793,66 +793,50 @@ queueMicrotask(async () => {
   }
 
   try {
-    const [
-      { initShadersAndFlight },
-      { initSkylineAndML },
-      { initAIAudioRecruiter },
-      { initOmniverseShadersPhysics },
-      { initOmniverseLabs },
-      { initOmniverseStudioA11y },
-      { initUltimatumWebGPUDirector },
-      { initUltimatumWarRoomDeep },
-      { initUltimatumVerticalLabs },
-      { initUltimatumSwarmStorageFed },
-      { runAllWarRoomCleanups },
-      { initAscensionShadersPhysics },
-      { initAscensionComputeCore },
-      { initAscensionMLScience },
-      { initAscensionVerticalsBiz },
-      { initAscensionVerticalsOps },
-      { initAscensionDataEngArcade },
-      { initAscensionInfraTrust },
-      { initAscensionSovereignCodex }
-    ] = await Promise.all([
-      import('./js/godmode_shaders_flight.js?v=17'),
-      import('./js/godmode_skyline_ml.js?v=17'),
-      import('./js/godmode_ai_audio_recruiter.js?v=17'),
-      import('./js/omniverse_shaders_physics.js?v=17'),
-      import('./js/omniverse_labs_arcade.js?v=17'),
-      import('./js/omniverse_studio_a11y.js?v=17'),
-      import('./js/ultimatum_webgpu_director.js?v=17'),
-      import('./js/ultimatum_warroom_deep.js?v=17'),
-      import('./js/ultimatum_labs_verticals.js?v=17'),
-      import('./js/ultimatum_swarm_storage_fed.js?v=17'),
-      import('./js/ascension_shared.js?v=17'),
-      import('./js/ascension_shaders_physics.js?v=17'),
-      import('./js/ascension_compute_core.js?v=17'),
-      import('./js/ascension_ml_science.js?v=17'),
-      import('./js/ascension_verticals_biz.js?v=17'),
-      import('./js/ascension_verticals_ops.js?v=17'),
-      import('./js/ascension_data_eng_arcade.js?v=17'),
-      import('./js/ascension_infra_trust.js?v=17'),
-      import('./js/ascension_sovereign_codex.js?v=17')
-    ]);
-    obs.__runWarRoomCleanups = runAllWarRoomCleanups;
-    initShadersAndFlight(obs);
-    initSkylineAndML(obs);
-    initAIAudioRecruiter(obs);
-    initOmniverseShadersPhysics(obs);
-    initOmniverseLabs(obs);
-    initOmniverseStudioA11y(obs);
-    initUltimatumWebGPUDirector(obs);
-    initUltimatumWarRoomDeep(obs);
-    initUltimatumVerticalLabs(obs);
-    initUltimatumSwarmStorageFed(obs);
-    initAscensionShadersPhysics(obs);
-    initAscensionComputeCore(obs);
-    initAscensionMLScience(obs);
-    initAscensionVerticalsBiz(obs);
-    initAscensionVerticalsOps(obs);
-    initAscensionDataEngArcade(obs);
-    initAscensionInfraTrust(obs);
-    initAscensionSovereignCodex(obs);
+    const loaders = [
+      ['godmode_shaders_flight', () => import('./js/godmode_shaders_flight.js?v=17'), (m) => m.initShadersAndFlight(obs)],
+      ['godmode_skyline_ml', () => import('./js/godmode_skyline_ml.js?v=17'), (m) => m.initSkylineAndML(obs)],
+      ['godmode_ai_audio_recruiter', () => import('./js/godmode_ai_audio_recruiter.js?v=17'), (m) => m.initAIAudioRecruiter(obs)],
+      ['omniverse_shaders_physics', () => import('./js/omniverse_shaders_physics.js?v=17'), (m) => m.initOmniverseShadersPhysics(obs)],
+      ['omniverse_labs_arcade', () => import('./js/omniverse_labs_arcade.js?v=17'), (m) => m.initOmniverseLabs(obs)],
+      ['omniverse_studio_a11y', () => import('./js/omniverse_studio_a11y.js?v=17'), (m) => m.initOmniverseStudioA11y(obs)],
+      ['ultimatum_webgpu_director', () => import('./js/ultimatum_webgpu_director.js?v=17'), (m) => m.initUltimatumWebGPUDirector(obs)],
+      ['ultimatum_warroom_deep', () => import('./js/ultimatum_warroom_deep.js?v=17'), (m) => m.initUltimatumWarRoomDeep(obs)],
+      ['ultimatum_labs_verticals', () => import('./js/ultimatum_labs_verticals.js?v=17'), (m) => m.initUltimatumVerticalLabs(obs)],
+      ['ultimatum_swarm_storage_fed', () => import('./js/ultimatum_swarm_storage_fed.js?v=17'), (m) => m.initUltimatumSwarmStorageFed(obs)],
+      ['ascension_shared', () => import('./js/ascension_shared.js?v=17'), (m) => { obs.__runWarRoomCleanups = m.runAllWarRoomCleanups; }],
+      ['ascension_shaders_physics', () => import('./js/ascension_shaders_physics.js?v=17'), (m) => m.initAscensionShadersPhysics(obs)],
+      ['ascension_compute_core', () => import('./js/ascension_compute_core.js?v=17'), (m) => m.initAscensionComputeCore(obs)],
+      ['ascension_ml_science', () => import('./js/ascension_ml_science.js?v=17'), (m) => m.initAscensionMLScience(obs)],
+      ['ascension_verticals_biz', () => import('./js/ascension_verticals_biz.js?v=17'), (m) => m.initAscensionVerticalsBiz(obs)],
+      ['ascension_verticals_ops', () => import('./js/ascension_verticals_ops.js?v=17'), (m) => m.initAscensionVerticalsOps(obs)],
+      ['ascension_data_eng_arcade', () => import('./js/ascension_data_eng_arcade.js?v=17'), (m) => m.initAscensionDataEngArcade(obs)],
+      ['ascension_infra_trust', () => import('./js/ascension_infra_trust.js?v=17'), (m) => m.initAscensionInfraTrust(obs)],
+      ['ascension_sovereign_codex', () => import('./js/ascension_sovereign_codex.js?v=25'), (m) => m.initAscensionSovereignCodex(obs)],
+      ['empyrean_design_os', () => import('./js/empyrean_design_os.js?v=25'), (m) => m.initEmpyreanDesignOS(obs)],
+      ['empyrean_infra_suites', () => import('./js/empyrean_infra_suites.js?v=25'), (m) => m.initEmpyreanInfraSuites(obs)],
+      ['empyrean_physics_neural', () => import('./js/empyrean_physics_neural.js?v=27'), (m) => m.initEmpyreanPhysicsNeural(obs)],
+      ['empyrean_causal_ml', () => import('./js/empyrean_causal_ml.js?v=25'), (m) => m.initEmpyreanCausalML(obs)],
+      ['empyrean_systems_twins', () => import('./js/empyrean_systems_twins.js?v=25'), (m) => m.initEmpyreanSystemsTwins(obs)]
+    ];
+    window.__OBS_LOAD_ERRORS = [];
+    const results = await Promise.allSettled(loaders.map(([, fn]) => fn()));
+    results.forEach((res, idx) => {
+      const [name, , initFn] = loaders[idx];
+      if (res.status === 'rejected') {
+        const msg = `${name}: ${res.reason?.message || res.reason}`;
+        window.__OBS_LOAD_ERRORS.push(msg);
+        console.error('Module import failed:', msg);
+      } else {
+        try {
+          initFn(res.value);
+        } catch (initErr) {
+          const msg = `${name} init: ${initErr?.message || initErr}`;
+          window.__OBS_LOAD_ERRORS.push(msg);
+          console.error('Module init failed:', msg);
+        }
+      }
+    });
 
     document.getElementById('daylight-toggle-btn')?.addEventListener('click', (e) => {
       const nextDay = document.documentElement.getAttribute('data-daylight') !== 'true';
