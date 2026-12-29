@@ -47,9 +47,9 @@ export const I18N_DICT = {
     secStory: '01 // CAREER & GOVERNANCE MANDATE',
     secFlagships: '02 // TOP 6 ARCHITECTURAL MONOLITHS',
     secGalaxy: '03 // COMPLETE 64-APP LIVE ARCHIVE',
-    secWarroom: '04 // INTERACTIVE WAR-ROOM & TIER-10 EMPYREAN OS',
+    secWarroom: '04 // INTERACTIVE WAR-ROOM & TIER-14 ZENITH OS',
     secContact: '05 // DIRECT DISPATCH',
-    footerStatus: '250 REALMS · 25,000-POINT TIER-10 EMPYREAN · 64/64 APPS LIVE',
+    footerStatus: '600 REALMS · 60,000-POINT TIER-14 ZENITH · 64/64 APPS LIVE',
     directorLabel: "🎬 Director's Cut"
   },
   hi: {
@@ -69,9 +69,9 @@ export const I18N_DICT = {
     secStory: '01 // करियर और डेटा गवर्नेंस मानक',
     secFlagships: '02 // शीर्ष 6 प्रमुख एनालिटिक्स प्रणालियाँ',
     secGalaxy: '03 // संपूर्ण 64 लाइव एनालिटिक्स संग्रह',
-    secWarroom: '04 // इंटरैक्टिव वॉर-रूम और टियर-10 ऑब्ज़र्वेटरी',
+    secWarroom: '04 // इंटरैक्टिव वॉर-रूम और टियर-14 ऑब्ज़र्वेटरी',
     secContact: '05 // सीधा संपर्क और साक्षात्कार',
-    footerStatus: '250 रियलम · 25,000-पॉइंट टियर-10 ऑब्ज़र्वेटरी · 64/64 ऐप्स सक्रिय',
+    footerStatus: '600 रियलम · 60,000-पॉइंट टियर-14 ऑब्ज़र्वेटरी · 64/64 ऐप्स सक्रिय',
     directorLabel: '🎬 डायरेक्टर टूर'
   },
   bn: {
@@ -91,9 +91,9 @@ export const I18N_DICT = {
     secStory: '০১ // কর্মজীবন ও ডেটা গভর্নেন্স মানদণ্ড',
     secFlagships: '০২ // শীর্ষ ৬টি প্রধান অ্যানালিটিক্স সিস্টেম',
     secGalaxy: '০৩ // সম্পূর্ণ ৬৪টি লাইভ অ্যাপ আর্কাইভ',
-    secWarroom: '০৪ // ইন্টারঅ্যাক্টিভ ওয়ার-রুম ও টিয়ার-১০ অবজারভেটরি',
+    secWarroom: '০৪ // ইন্টারঅ্যাক্টিভ ওয়ার-রুম ও টিয়ার-১৪ অবজারভেটরি',
     secContact: '০৫ // সরাসরি যোগাযোগ ও সাক্ষাৎকার',
-    footerStatus: '২৫০ রিয়াল্ম · ২৫,০০০-পয়েন্ট টিয়ার-১০ অবজারভেটরি · ৬৪/৬৪ অ্যাপ লাইভ',
+    footerStatus: '৬০০ রিয়াল্ম · ৬০,০০০-পয়েন্ট টিয়ার-১৪ অবজারভেটরি · ৬৪/৬৪ অ্যাপ লাইভ',
     directorLabel: '🎬 ডিরেক্টর কাট'
   }
 };

@@ -38,8 +38,8 @@ def main() -> int:
         errors.append(f'Duplicate HTML IDs: {dups}')
 
     wr_tabs = re.findall(r'data-wr="([^"]+)"', html)
-    if len(wr_tabs) != 68 or len(set(wr_tabs)) != 68:
-        errors.append(f'Expected 68 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
+    if len(wr_tabs) != 86 or len(set(wr_tabs)) != 86:
+        errors.append(f'Expected 86 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
 
     # 4. External target="_blank" links missing rel noopener/noreferrer
     for m in re.finditer(r'<a\b[^>]*target="_blank"[^>]*>', html):
@@ -61,7 +61,7 @@ def main() -> int:
                 errors.append(f'sw.js precache asset missing on disk: {asset}')
 
     # 6. Check JS modules for forbidden eval/new Function patterns
-    for pattern in ['ascension_*.js', 'empyrean_*.js', 'tier10_*.js']:
+    for pattern in ['ascension_*.js', 'empyrean_*.js', 'tier10_*.js', 'tier12_*.js', 'supremacy_*.js', 'tier14_*.js', 'zenith_*.js']:
         for js_file in sorted((ROOT / 'js').glob(pattern)):
             src = js_file.read_text(encoding='utf-8')
             if re.search(r'\beval\s*\(|new\s+Function\s*\(', src):
@@ -72,6 +72,18 @@ def main() -> int:
     r_ids = [int(m) for m in re.findall(r'^\s*\[(\d+),\s*\'', reg_src, re.M)]
     if r_ids != list(range(101, 251)):
         errors.append(f'tier10_registry.js realm IDs mismatch: count={len(r_ids)}')
+
+    # 8. Verify 200 Tier-12 Realms (251..450) contiguous in tier12_registry.js
+    reg12_src = (ROOT / 'js' / 'tier12_registry.js').read_text(encoding='utf-8')
+    r12_ids = [int(m) for m in re.findall(r'^\s*\[(\d+),', reg12_src, re.M)]
+    if r12_ids != list(range(251, 451)):
+        errors.append(f'tier12_registry.js realm IDs mismatch: count={len(r12_ids)}')
+
+    # 9. Verify 150 Tier-14 Realms (451..600) contiguous in tier14_registry.js
+    reg14_src = (ROOT / 'js' / 'tier14_registry.js').read_text(encoding='utf-8')
+    r14_ids = [int(m) for m in re.findall(r'^\s*\[(\d+),', reg14_src, re.M)]
+    if r14_ids != list(range(451, 601)):
+        errors.append(f'tier14_registry.js realm IDs mismatch: count={len(r14_ids)}')
 
     print(f'HTML_IDS={len(ids)} DUPS={len(dups)} WR_TABS={len(wr_tabs)} ERRORS={len(errors)}')
     if errors:

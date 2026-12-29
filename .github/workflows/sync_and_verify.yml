@@ -47,6 +47,17 @@ jobs:
           node --check js/ascension_infra_trust.js
           node --check js/ascension_sovereign_codex.js
           node --check js/ascension_worker.js
+          node --check js/tier12_registry.js
+          node --check js/supremacy_quantum_compilers.js
+          node --check js/supremacy_rl_crypto_phys.js
+          node --check js/supremacy_quant_earth_db.js
+          node --check js/supremacy_geom_mech_res.js
+          node --check js/supremacy_resilience_apex.js
+          node --check js/tier14_registry.js
+          node --check js/zenith_robotics_ca_cat.js
+          node --check js/zenith_relativity_cv_os.js
+          node --check js/zenith_ising_games_worlds.js
+          node --check js/zenith_meta_60k.js
           node --check app.js
           node --check sw.js
 

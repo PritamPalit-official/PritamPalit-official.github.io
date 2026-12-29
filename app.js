@@ -817,7 +817,16 @@ queueMicrotask(async () => {
       ['empyrean_infra_suites', () => import('./js/empyrean_infra_suites.js?v=25'), (m) => m.initEmpyreanInfraSuites(obs)],
       ['empyrean_physics_neural', () => import('./js/empyrean_physics_neural.js?v=27'), (m) => m.initEmpyreanPhysicsNeural(obs)],
       ['empyrean_causal_ml', () => import('./js/empyrean_causal_ml.js?v=25'), (m) => m.initEmpyreanCausalML(obs)],
-      ['empyrean_systems_twins', () => import('./js/empyrean_systems_twins.js?v=25'), (m) => m.initEmpyreanSystemsTwins(obs)]
+      ['empyrean_systems_twins', () => import('./js/empyrean_systems_twins.js?v=25'), (m) => m.initEmpyreanSystemsTwins(obs)],
+      ['supremacy_quantum_compilers', () => import('./js/supremacy_quantum_compilers.js?v=45'), (m) => m.initSupremacyQuantumCompilers(obs)],
+      ['supremacy_rl_crypto_phys', () => import('./js/supremacy_rl_crypto_phys.js?v=45'), (m) => m.initSupremacyRlCryptoPhys(obs)],
+      ['supremacy_quant_earth_db', () => import('./js/supremacy_quant_earth_db.js?v=45'), (m) => m.initSupremacyQuantEarthDb(obs)],
+      ['supremacy_geom_mech_res', () => import('./js/supremacy_geom_mech_res.js?v=45'), (m) => m.initSupremacyGeomMechRes(obs)],
+      ['supremacy_resilience_apex', () => import('./js/supremacy_resilience_apex.js?v=45'), (m) => m.initSupremacyResilienceApex(obs)],
+      ['zenith_robotics_ca_cat', () => import('./js/zenith_robotics_ca_cat.js?v=60'), (m) => m.initZenithRoboticsCaCat(obs)],
+      ['zenith_relativity_cv_os', () => import('./js/zenith_relativity_cv_os.js?v=60'), (m) => m.initZenithRelativityCvOs(obs)],
+      ['zenith_ising_games_worlds', () => import('./js/zenith_ising_games_worlds.js?v=60'), (m) => m.initZenithIsingGamesWorlds(obs)],
+      ['zenith_meta_60k', () => import('./js/zenith_meta_60k.js?v=60'), (m) => m.initZenithMeta60k(obs)]
     ];
     window.__OBS_LOAD_ERRORS = [];
     const results = await Promise.allSettled(loaders.map(([, fn]) => fn()));

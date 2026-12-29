@@ -2400,3 +2400,16 @@ body.obs-8px-grid::after {
   body, html { background: #ffffff !important; color: #000000 !important; }
   .swiss-masthead { margin-top: 0; }
 }
+
+/* Tier-12 Supremacy Realm Strip */
+.sup-realm-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.tier-pill.active-realm {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #34d399;
+  color: #a7f3d0;
+}

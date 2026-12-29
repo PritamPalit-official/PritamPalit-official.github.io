@@ -7,6 +7,8 @@
  */
 import { emitAuditEvent, escHtml } from './ascension_shared.js';
 import { TIER10_REALMS, jumpToTier10Realm } from './tier10_registry.js';
+import { TIER12_REALMS, jumpToTier12Realm } from './tier12_registry.js';
+import { TIER14_REALMS, jumpToTier14Realm } from './tier14_registry.js';
 
 const SECTOR_RANGES = {
   all: [1, 99],
@@ -15,7 +17,9 @@ const SECTOR_RANGES = {
   physics: [28, 35],
   mlrisk: [36, 43],
   opseng: [44, 53],
-  tier10: [54, 68]
+  tier10: [54, 68],
+  tier12: [69, 78],
+  tier14: [79, 86]
 };
 
 export function initAscensionSovereignCodex(obs) {
@@ -30,13 +34,15 @@ export function initAscensionSovereignCodex(obs) {
     rail.setAttribute('role', 'group');
     rail.setAttribute('aria-label', 'War-Room Engine Sectors');
     rail.innerHTML = `
-      <button type="button" class="btn btn-emerald btn-sm wr-sec-btn active" data-sec="all">All 68 Engines</button>
+      <button type="button" class="btn btn-emerald btn-sm wr-sec-btn active" data-sec="all">All 86 Engines</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="core">01-16 Core &amp; SQL</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="compute">17-27 Quant &amp; BI</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="physics">28-35 Physics &amp; CS</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="mlrisk">36-43 ML &amp; Credit/Actuary</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="opseng">44-53 Ops, Mesh &amp; Codex</button>
-      <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier10">54-68 Tier-10 Empyrean (R101-R250)</button>`;
+      <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier10">54-68 Tier-10 Empyrean (R101-R250)</button>
+      <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier12">69-78 Tier-12 Supremacy (R251-R450)</button>
+      <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier14">79-86 Tier-14 Zenith (R451-R600)</button></div>`;
     tabsBar.parentNode.insertBefore(rail, tabsBar);
 
     const applySector = (sec) => {
@@ -95,6 +101,20 @@ export function initAscensionSovereignCodex(obs) {
           kind: `REALM ${rm.id}`,
           title: `${rm.title} (${rm.track})`,
           action: () => jumpToTier10Realm(rm.id)
+        });
+      });
+      TIER12_REALMS.forEach((rm) => {
+        items.push({
+          kind: `REALM ${rm.id}`,
+          title: `${rm.title} (${rm.track})`,
+          action: () => jumpToTier12Realm(rm.id)
+        });
+      });
+      TIER14_REALMS.forEach((rm) => {
+        items.push({
+          kind: `REALM ${rm.id}`,
+          title: `${rm.title} (${rm.track})`,
+          action: () => jumpToTier14Realm(rm.id)
         });
       });
       items.push(
