@@ -58,6 +58,12 @@ jobs:
           node --check js/zenith_relativity_cv_os.js
           node --check js/zenith_ising_games_worlds.js
           node --check js/zenith_meta_60k.js
+          node --check js/tier16_registry.js
+          node --check js/transcendence_worker.js
+          node --check js/transcendence_cfd_fem_plasma.js
+          node --check js/transcendence_space_crypto_chaos.js
+          node --check js/transcendence_math_qec_museum.js
+          node --check js/transcendence_100k_crown.js
           node --check app.js
           node --check sw.js
 

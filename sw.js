@@ -1,9 +1,9 @@
-const CACHE_NAME = 'pritam-observatory-zenith-v60';
+const CACHE_NAME = 'pritam-observatory-transcendence-v100';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=60',
-  './app.js?v=60',
+  './styles.css?v=100',
+  './app.js?v=100',
   './js/prepaint.js',
   './js/godmode_shaders_flight.js?v=17',
   './js/godmode_skyline_ml.js?v=17',
@@ -43,6 +43,13 @@ const CORE_ASSETS = [
   './js/zenith_relativity_cv_os.js?v=60',
   './js/zenith_ising_games_worlds.js?v=60',
   './js/zenith_meta_60k.js?v=60',
+  './js/tier16_registry.js',
+  './js/transcendence_worker.js',
+  './js/transcendence_cfd_fem_plasma.js?v=100',
+  './js/transcendence_space_crypto_chaos.js?v=100',
+  './js/transcendence_math_qec_museum.js?v=100',
+  './js/transcendence_100k_crown.js?v=100',
+  './data/observatory_100k_realms.json',
   './data/repos_catalog.json',
   './data/contributions_3d.json',
   './assets/favicon.svg',

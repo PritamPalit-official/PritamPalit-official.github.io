@@ -38,8 +38,8 @@ def main() -> int:
         errors.append(f'Duplicate HTML IDs: {dups}')
 
     wr_tabs = re.findall(r'data-wr="([^"]+)"', html)
-    if len(wr_tabs) != 86 or len(set(wr_tabs)) != 86:
-        errors.append(f'Expected 86 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
+    if len(wr_tabs) != 94 or len(set(wr_tabs)) != 94:
+        errors.append(f'Expected 94 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
 
     # 4. External target="_blank" links missing rel noopener/noreferrer
     for m in re.finditer(r'<a\b[^>]*target="_blank"[^>]*>', html):
@@ -61,7 +61,7 @@ def main() -> int:
                 errors.append(f'sw.js precache asset missing on disk: {asset}')
 
     # 6. Check JS modules for forbidden eval/new Function patterns
-    for pattern in ['ascension_*.js', 'empyrean_*.js', 'tier10_*.js', 'tier12_*.js', 'supremacy_*.js', 'tier14_*.js', 'zenith_*.js']:
+    for pattern in ['ascension_*.js', 'empyrean_*.js', 'tier10_*.js', 'tier12_*.js', 'supremacy_*.js', 'tier14_*.js', 'zenith_*.js', 'tier16_*.js', 'transcendence_*.js']:
         for js_file in sorted((ROOT / 'js').glob(pattern)):
             src = js_file.read_text(encoding='utf-8')
             if re.search(r'\beval\s*\(|new\s+Function\s*\(', src):
@@ -84,6 +84,15 @@ def main() -> int:
     r14_ids = [int(m) for m in re.findall(r'^\s*\[(\d+),', reg14_src, re.M)]
     if r14_ids != list(range(451, 601)):
         errors.append(f'tier14_registry.js realm IDs mismatch: count={len(r14_ids)}')
+
+    # 10. Verify 400 Tier-16 Realms (601..1000) contiguous in data/observatory_100k_realms.json
+    shard_path = ROOT / 'data' / 'observatory_100k_realms.json'
+    if not shard_path.exists():
+        errors.append('Missing data/observatory_100k_realms.json')
+    else:
+        shard_ids = [int(r['id']) for r in json.loads(shard_path.read_text(encoding='utf-8'))]
+        if shard_ids != list(range(601, 1001)):
+            errors.append(f'observatory_100k_realms.json IDs mismatch: count={len(shard_ids)}')
 
     print(f'HTML_IDS={len(ids)} DUPS={len(dups)} WR_TABS={len(wr_tabs)} ERRORS={len(errors)}')
     if errors:
