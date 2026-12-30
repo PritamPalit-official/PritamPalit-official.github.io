@@ -1,9 +1,9 @@
-const CACHE_NAME = 'pritam-observatory-absolute-v200';
+const CACHE_NAME = 'pritam-observatory-infinity-v500';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=200',
-  './app.js?v=200',
+  './styles.css?v=500',
+  './app.js?v=500',
   './js/prepaint.js',
   './js/godmode_shaders_flight.js?v=17',
   './js/godmode_skyline_ml.js?v=17',
@@ -62,6 +62,14 @@ const CORE_ASSETS = [
   './js/absolute_optics_astro_econ.js?v=200',
   './js/absolute_200k_crown.js?v=200',
   './data/observatory_200k_realms.json',
+  './js/tier30_infinity_registry.js',
+  './js/infinity_gauge_topo_optics.js?v=500',
+  './js/infinity_climate_byz_turbulence.js?v=500',
+  './js/infinity_neuro_active_inf.js?v=500',
+  './js/infinity_500k_crown.js?v=500',
+  './data/observatory_300k_realms.json',
+  './data/observatory_400k_realms.json',
+  './data/observatory_500k_realms.json',
   './data/repos_catalog.json',
   './data/contributions_3d.json',
   './assets/favicon.svg',

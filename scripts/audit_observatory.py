@@ -38,8 +38,8 @@ def main() -> int:
         errors.append(f'Duplicate HTML IDs: {dups}')
 
     wr_tabs = re.findall(r'data-wr="([^"]+)"', html)
-    if len(wr_tabs) != 114 or len(set(wr_tabs)) != 114:
-        errors.append(f'Expected 114 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
+    if len(wr_tabs) != 124 or len(set(wr_tabs)) != 124:
+        errors.append(f'Expected 124 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
 
     # 4. External target="_blank" links missing rel noopener/noreferrer
     for m in re.finditer(r'<a\b[^>]*target="_blank"[^>]*>', html):
@@ -61,7 +61,7 @@ def main() -> int:
                 errors.append(f'sw.js precache asset missing on disk: {asset}')
 
     # 6. Check JS modules for forbidden eval/new Function patterns
-    for pattern in ['ascension_*.js', 'empyrean_*.js', 'tier10_*.js', 'tier12_*.js', 'supremacy_*.js', 'tier14_*.js', 'zenith_*.js', 'tier16_*.js', 'transcendence_*.js', 'tier18_*.js', 'omniscience_*.js', 'tier20_*.js', 'absolute_*.js']:
+    for pattern in ['ascension_*.js', 'empyrean_*.js', 'tier10_*.js', 'tier12_*.js', 'supremacy_*.js', 'tier14_*.js', 'zenith_*.js', 'tier16_*.js', 'transcendence_*.js', 'tier18_*.js', 'omniscience_*.js', 'tier20_*.js', 'absolute_*.js', 'tier30_*.js', 'infinity_*.js']:
         for js_file in sorted((ROOT / 'js').glob(pattern)):
             src = js_file.read_text(encoding='utf-8')
             if re.search(r'\beval\s*\(|new\s+Function\s*\(', src):
@@ -111,6 +111,20 @@ def main() -> int:
         shard20_ids = [int(r['id']) for r in json.loads(shard20_path.read_text(encoding='utf-8'))]
         if shard20_ids != list(range(1501, 2001)):
             errors.append(f'observatory_200k_realms.json IDs mismatch: count={len(shard20_ids)}')
+
+    # 13. Verify 3,000 Tier-30 Infinity Realms (2001..5000) across 300k/400k/500k JSON shards
+    for fname, lo, hi in [
+        ('observatory_300k_realms.json', 2001, 3001),
+        ('observatory_400k_realms.json', 3001, 4001),
+        ('observatory_500k_realms.json', 4001, 5001),
+    ]:
+        sp = ROOT / 'data' / fname
+        if not sp.exists():
+            errors.append(f'Missing data/{fname}')
+        else:
+            s_ids = [int(r['id']) for r in json.loads(sp.read_text(encoding='utf-8'))]
+            if s_ids != list(range(lo, hi)):
+                errors.append(f'{fname} IDs mismatch: count={len(s_ids)} (expected {lo}..{hi - 1})')
 
     print(f'HTML_IDS={len(ids)} DUPS={len(dups)} WR_TABS={len(wr_tabs)} ERRORS={len(errors)}')
     if errors:

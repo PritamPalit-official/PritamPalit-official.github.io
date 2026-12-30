@@ -838,7 +838,11 @@ queueMicrotask(async () => {
       ['absolute_qed_acoustics_topo', () => import('./js/absolute_qed_acoustics_topo.js?v=200'), (m) => m.initAbsoluteQedAcousticsTopo(obs)],
       ['absolute_dynamo_compiler_mhd', () => import('./js/absolute_dynamo_compiler_mhd.js?v=200'), (m) => m.initAbsoluteDynamoCompilerMhd(obs)],
       ['absolute_optics_astro_econ', () => import('./js/absolute_optics_astro_econ.js?v=200'), (m) => m.initAbsoluteOpticsAstroEcon(obs)],
-      ['absolute_200k_crown', () => import('./js/absolute_200k_crown.js?v=200'), (m) => m.initAbsolute200kCrown(obs)]
+      ['absolute_200k_crown', () => import('./js/absolute_200k_crown.js?v=200'), (m) => m.initAbsolute200kCrown(obs)],
+      ['infinity_gauge_topo_optics', () => import('./js/infinity_gauge_topo_optics.js?v=500'), (m) => m.initInfinityGaugeTopoOptics(obs)],
+      ['infinity_climate_byz_turbulence', () => import('./js/infinity_climate_byz_turbulence.js?v=500'), (m) => m.initInfinityClimateByzTurbulence(obs)],
+      ['infinity_neuro_active_inf', () => import('./js/infinity_neuro_active_inf.js?v=500'), (m) => m.initInfinityNeuroActiveInf(obs)],
+      ['infinity_500k_crown', () => import('./js/infinity_500k_crown.js?v=500'), (m) => m.initInfinity500kCrown(obs)]
     ];
     window.__OBS_LOAD_ERRORS = [];
     const results = await Promise.allSettled(loaders.map(([, fn]) => fn()));

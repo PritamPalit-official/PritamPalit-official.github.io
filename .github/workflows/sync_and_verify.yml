@@ -74,6 +74,11 @@ jobs:
           node --check js/absolute_dynamo_compiler_mhd.js
           node --check js/absolute_optics_astro_econ.js
           node --check js/absolute_200k_crown.js
+          node --check js/tier30_infinity_registry.js
+          node --check js/infinity_gauge_topo_optics.js
+          node --check js/infinity_climate_byz_turbulence.js
+          node --check js/infinity_neuro_active_inf.js
+          node --check js/infinity_500k_crown.js
           node --check app.js
           node --check sw.js
 
