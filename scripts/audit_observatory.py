@@ -38,8 +38,8 @@ def main() -> int:
         errors.append(f'Duplicate HTML IDs: {dups}')
 
     wr_tabs = re.findall(r'data-wr="([^"]+)"', html)
-    if len(wr_tabs) != 94 or len(set(wr_tabs)) != 94:
-        errors.append(f'Expected 94 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
+    if len(wr_tabs) != 104 or len(set(wr_tabs)) != 104:
+        errors.append(f'Expected 104 unique War-Room tabs, found {len(wr_tabs)} ({len(set(wr_tabs))} unique)')
 
     # 4. External target="_blank" links missing rel noopener/noreferrer
     for m in re.finditer(r'<a\b[^>]*target="_blank"[^>]*>', html):
@@ -61,7 +61,7 @@ def main() -> int:
                 errors.append(f'sw.js precache asset missing on disk: {asset}')
 
     # 6. Check JS modules for forbidden eval/new Function patterns
-    for pattern in ['ascension_*.js', 'empyrean_*.js', 'tier10_*.js', 'tier12_*.js', 'supremacy_*.js', 'tier14_*.js', 'zenith_*.js', 'tier16_*.js', 'transcendence_*.js']:
+    for pattern in ['ascension_*.js', 'empyrean_*.js', 'tier10_*.js', 'tier12_*.js', 'supremacy_*.js', 'tier14_*.js', 'zenith_*.js', 'tier16_*.js', 'transcendence_*.js', 'tier18_*.js', 'omniscience_*.js']:
         for js_file in sorted((ROOT / 'js').glob(pattern)):
             src = js_file.read_text(encoding='utf-8')
             if re.search(r'\beval\s*\(|new\s+Function\s*\(', src):
@@ -93,6 +93,15 @@ def main() -> int:
         shard_ids = [int(r['id']) for r in json.loads(shard_path.read_text(encoding='utf-8'))]
         if shard_ids != list(range(601, 1001)):
             errors.append(f'observatory_100k_realms.json IDs mismatch: count={len(shard_ids)}')
+
+    # 11. Verify 500 Tier-18 Realms (1001..1500) contiguous in data/observatory_150k_realms.json
+    shard18_path = ROOT / 'data' / 'observatory_150k_realms.json'
+    if not shard18_path.exists():
+        errors.append('Missing data/observatory_150k_realms.json')
+    else:
+        shard18_ids = [int(r['id']) for r in json.loads(shard18_path.read_text(encoding='utf-8'))]
+        if shard18_ids != list(range(1001, 1501)):
+            errors.append(f'observatory_150k_realms.json IDs mismatch: count={len(shard18_ids)}')
 
     print(f'HTML_IDS={len(ids)} DUPS={len(dups)} WR_TABS={len(wr_tabs)} ERRORS={len(errors)}')
     if errors:

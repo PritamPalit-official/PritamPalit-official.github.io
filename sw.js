@@ -1,9 +1,9 @@
-const CACHE_NAME = 'pritam-observatory-transcendence-v100';
+const CACHE_NAME = 'pritam-observatory-omniscience-v150';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=100',
-  './app.js?v=100',
+  './styles.css?v=150',
+  './app.js?v=150',
   './js/prepaint.js',
   './js/godmode_shaders_flight.js?v=17',
   './js/godmode_skyline_ml.js?v=17',
@@ -50,6 +50,12 @@ const CORE_ASSETS = [
   './js/transcendence_math_qec_museum.js?v=100',
   './js/transcendence_100k_crown.js?v=100',
   './data/observatory_100k_realms.json',
+  './js/tier18_registry.js',
+  './js/omniscience_aero_nuclear_meta.js?v=150',
+  './js/omniscience_hott_soft_bio.js?v=150',
+  './js/omniscience_geodesy_vsa_formal.js?v=150',
+  './js/omniscience_150k_crown.js?v=150',
+  './data/observatory_150k_realms.json',
   './data/repos_catalog.json',
   './data/contributions_3d.json',
   './assets/favicon.svg',

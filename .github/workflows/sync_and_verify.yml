@@ -64,6 +64,11 @@ jobs:
           node --check js/transcendence_space_crypto_chaos.js
           node --check js/transcendence_math_qec_museum.js
           node --check js/transcendence_100k_crown.js
+          node --check js/tier18_registry.js
+          node --check js/omniscience_aero_nuclear_meta.js
+          node --check js/omniscience_hott_soft_bio.js
+          node --check js/omniscience_geodesy_vsa_formal.js
+          node --check js/omniscience_150k_crown.js
           node --check app.js
           node --check sw.js
 
