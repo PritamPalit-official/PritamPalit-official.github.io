@@ -1,9 +1,9 @@
-const CACHE_NAME = 'pritam-observatory-omniscience-v150';
+const CACHE_NAME = 'pritam-observatory-absolute-v200';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=150',
-  './app.js?v=150',
+  './styles.css?v=200',
+  './app.js?v=200',
   './js/prepaint.js',
   './js/godmode_shaders_flight.js?v=17',
   './js/godmode_skyline_ml.js?v=17',
@@ -56,6 +56,12 @@ const CORE_ASSETS = [
   './js/omniscience_geodesy_vsa_formal.js?v=150',
   './js/omniscience_150k_crown.js?v=150',
   './data/observatory_150k_realms.json',
+  './js/tier20_registry.js',
+  './js/absolute_qed_acoustics_topo.js?v=200',
+  './js/absolute_dynamo_compiler_mhd.js?v=200',
+  './js/absolute_optics_astro_econ.js?v=200',
+  './js/absolute_200k_crown.js?v=200',
+  './data/observatory_200k_realms.json',
   './data/repos_catalog.json',
   './data/contributions_3d.json',
   './assets/favicon.svg',

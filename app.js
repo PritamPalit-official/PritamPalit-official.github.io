@@ -834,7 +834,11 @@ queueMicrotask(async () => {
       ['omniscience_aero_nuclear_meta', () => import('./js/omniscience_aero_nuclear_meta.js?v=150'), (m) => m.initOmniscienceAeroNuclearMeta(obs)],
       ['omniscience_hott_soft_bio', () => import('./js/omniscience_hott_soft_bio.js?v=150'), (m) => m.initOmniscienceHottSoftBio(obs)],
       ['omniscience_geodesy_vsa_formal', () => import('./js/omniscience_geodesy_vsa_formal.js?v=150'), (m) => m.initOmniscienceGeodesyVsaFormal(obs)],
-      ['omniscience_150k_crown', () => import('./js/omniscience_150k_crown.js?v=150'), (m) => m.initOmniscience150kCrown(obs)]
+      ['omniscience_150k_crown', () => import('./js/omniscience_150k_crown.js?v=150'), (m) => m.initOmniscience150kCrown(obs)],
+      ['absolute_qed_acoustics_topo', () => import('./js/absolute_qed_acoustics_topo.js?v=200'), (m) => m.initAbsoluteQedAcousticsTopo(obs)],
+      ['absolute_dynamo_compiler_mhd', () => import('./js/absolute_dynamo_compiler_mhd.js?v=200'), (m) => m.initAbsoluteDynamoCompilerMhd(obs)],
+      ['absolute_optics_astro_econ', () => import('./js/absolute_optics_astro_econ.js?v=200'), (m) => m.initAbsoluteOpticsAstroEcon(obs)],
+      ['absolute_200k_crown', () => import('./js/absolute_200k_crown.js?v=200'), (m) => m.initAbsolute200kCrown(obs)]
     ];
     window.__OBS_LOAD_ERRORS = [];
     const results = await Promise.allSettled(loaders.map(([, fn]) => fn()));

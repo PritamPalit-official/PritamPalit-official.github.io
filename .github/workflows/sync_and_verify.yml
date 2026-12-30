@@ -69,6 +69,11 @@ jobs:
           node --check js/omniscience_hott_soft_bio.js
           node --check js/omniscience_geodesy_vsa_formal.js
           node --check js/omniscience_150k_crown.js
+          node --check js/tier20_registry.js
+          node --check js/absolute_qed_acoustics_topo.js
+          node --check js/absolute_dynamo_compiler_mhd.js
+          node --check js/absolute_optics_astro_econ.js
+          node --check js/absolute_200k_crown.js
           node --check app.js
           node --check sw.js
 

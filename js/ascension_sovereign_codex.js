@@ -11,6 +11,7 @@ import { TIER12_REALMS, jumpToTier12Realm } from './tier12_registry.js';
 import { TIER14_REALMS, jumpToTier14Realm } from './tier14_registry.js';
 import { jumpToTier16Realm, loadTier16Realms } from './tier16_registry.js';
 import { jumpToTier18Realm, loadTier18Realms } from './tier18_registry.js';
+import { jumpToTier20Realm, loadTier20Realms } from './tier20_registry.js';
 
 const SECTOR_RANGES = {
   all: [1, 199],
@@ -23,13 +24,16 @@ const SECTOR_RANGES = {
   tier12: [69, 78],
   tier14: [79, 86],
   tier16: [87, 94],
-  tier18: [95, 104]
+  tier18: [95, 104],
+  tier20: [105, 114]
 };
 
 let _cachedT16Realms = [];
 let _cachedT18Realms = [];
+let _cachedT20Realms = [];
 loadTier16Realms().then((arr) => { _cachedT16Realms = arr || []; }).catch(() => {});
 loadTier18Realms().then((arr) => { _cachedT18Realms = arr || []; }).catch(() => {});
+loadTier20Realms().then((arr) => { _cachedT20Realms = arr || []; }).catch(() => {});
 
 export function initAscensionSovereignCodex(obs) {
   if (!obs) return;
@@ -43,7 +47,7 @@ export function initAscensionSovereignCodex(obs) {
     rail.setAttribute('role', 'group');
     rail.setAttribute('aria-label', 'War-Room Engine Sectors');
     rail.innerHTML = `
-      <button type="button" class="btn btn-emerald btn-sm wr-sec-btn active" data-sec="all">All 104 Engines</button>
+      <button type="button" class="btn btn-emerald btn-sm wr-sec-btn active" data-sec="all">All 114 Engines</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="core">01-16 Core &amp; SQL</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="compute">17-27 Quant &amp; BI</button>
       <button type="button" class="btn btn-ghost btn-sm wr-sec-btn" data-sec="physics">28-35 Physics &amp; CS</button>
@@ -53,7 +57,8 @@ export function initAscensionSovereignCodex(obs) {
       <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier12">69-78 Tier-12 Supremacy (R251-R450)</button>
       <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier14">79-86 Tier-14 Zenith (R451-R600)</button>
       <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier16">87-94 Tier-16 Transcendence (R601-R1000)</button>
-      <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier18">95-104 Tier-18 Omniscience (R1001-R1500)</button></div>`;
+      <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier18">95-104 Tier-18 Omniscience (R1001-R1500)</button>
+      <button type="button" class="btn btn-outline btn-sm wr-sec-btn" data-sec="tier20">105-114 Tier-20 Absolute (R1501-R2000)</button></div>`;
     tabsBar.parentNode.insertBefore(rail, tabsBar);
 
     const applySector = (sec) => {
@@ -140,6 +145,13 @@ export function initAscensionSovereignCodex(obs) {
           kind: `REALM ${rm.id}`,
           title: `${rm.title} (${rm.track})`,
           action: () => jumpToTier18Realm(rm.id)
+        });
+      });
+      _cachedT20Realms.forEach((rm) => {
+        items.push({
+          kind: `REALM ${rm.id}`,
+          title: `${rm.title} (${rm.track})`,
+          action: () => jumpToTier20Realm(rm.id)
         });
       });
       items.push(
